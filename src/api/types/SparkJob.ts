@@ -28,6 +28,8 @@ export interface SparkJob {
     retries?: number;
     /** Service Account */
     serviceAccount?: string;
+    /** Configure alerts to be sent when the spark job starts/fails/completes */
+    alerts?: TrueFoundry.JobAlert[];
     /** Fully qualified name of the workspace */
     workspaceFqn?: string;
 }

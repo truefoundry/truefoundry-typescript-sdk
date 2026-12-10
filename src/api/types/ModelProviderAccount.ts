@@ -31,6 +31,9 @@ export type ModelProviderAccount =
     | TrueFoundry.AwsSagemakerProviderAccount
     | TrueFoundry.CerebrasProviderAccount
     | TrueFoundry.WaferProviderAccount
+    | TrueFoundry.AlibabaCloudProviderAccount
+    | TrueFoundry.FireworksAiProviderAccount
+    | TrueFoundry.TypeSafeProviderAccount
     | TrueFoundry.SnowflakeCortexProviderAccount
     | TrueFoundry.ElevenLabsProviderAccount
     | TrueFoundry.DeepgramProviderAccount
@@ -39,4 +42,5 @@ export type ModelProviderAccount =
     | TrueFoundry.AwsClaudePlatformProviderAccount
     | TrueFoundry.AwsBedrockMantleProviderAccount
     | TrueFoundry.VirtualModelProviderAccount
-    | TrueFoundry.CustomEndpointProviderAccount;
+    | TrueFoundry.CustomEndpointProviderAccount
+    | TrueFoundry.TrueFoundryManagedProviderAccount;

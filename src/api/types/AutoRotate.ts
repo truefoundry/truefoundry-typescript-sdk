@@ -4,7 +4,7 @@
  * Enable Auto Rotation to automatically rotate the token
  */
 export interface AutoRotate {
-    /** Rotation Interval in days after which the token will be rotated. Minimum value is 30. */
+    /** Rotation Interval in days after which the token will be rotated. Minimum value is 2. */
     autoRotateInterval: number;
     /** Grace Period in days for which the token will be valid after rotation interval. Minimum value is 1. */
     gracePeriod: number;

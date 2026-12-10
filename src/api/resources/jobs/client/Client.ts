@@ -114,7 +114,7 @@ export class JobsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)),
-                        `api/svc/v1/jobs/${core.url.encodePathParam(jobId)}/runs`,
+                        `api/svc/v1/jobs/${core.url.encodePathParam(jobId, errors.TrueFoundryError)}/runs`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -193,8 +193,15 @@ export class JobsClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -237,7 +244,7 @@ export class JobsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/jobs/${core.url.encodePathParam(jobId)}/runs/${core.url.encodePathParam(jobRunName)}`,
+                `api/svc/v1/jobs/${core.url.encodePathParam(jobId, errors.TrueFoundryError)}/runs/${core.url.encodePathParam(jobRunName, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -332,7 +339,7 @@ export class JobsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/jobs/${core.url.encodePathParam(jobId)}/runs/${core.url.encodePathParam(jobRunName)}`,
+                `api/svc/v1/jobs/${core.url.encodePathParam(jobId, errors.TrueFoundryError)}/runs/${core.url.encodePathParam(jobRunName, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,

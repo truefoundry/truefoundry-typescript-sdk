@@ -7,4 +7,6 @@ export interface ListAgentSkillsResponse {
     data: TrueFoundry.AgentSkill[];
     /** Pagination information for the response. */
     pagination: TrueFoundry.Pagination;
+    /** Status options for filtering agent skills, in lifecycle order. */
+    statusFilterOptions: TrueFoundry.AgentSkillStatusFilterOption[];
 }

@@ -18,6 +18,8 @@ export interface CrowdStrikeAidrGuardrailConfig {
     authData: TrueFoundry.CrowdStrikeAidrKeyAuth;
     /** The operation type to use for the Guardrail. Validate guardrails check for blocked content. Mutate guardrails additionally redact sensitive content (PII) and support unredaction on output. */
     operation: TrueFoundry.CrowdStrikeAidrGuardrailConfigOperation;
+    /** When enabled, the gateway treats any detector firing as a violation even when AIDR returns blocked=false. Set to false to follow AIDR's policy verdict. */
+    enforceOnDetection?: boolean;
     /** Execution order for mutate guardrails. Lower values run first. Only applicable when operation is mutate. */
     priority?: number;
     enforcingStrategy: TrueFoundry.EnforcingStrategy;

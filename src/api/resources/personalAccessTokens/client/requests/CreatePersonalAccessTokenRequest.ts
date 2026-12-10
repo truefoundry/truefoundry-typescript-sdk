@@ -11,7 +11,7 @@ import type * as TrueFoundry from "../../../../index.js";
 export interface CreatePersonalAccessTokenRequest {
     /** Name for the personal access token. Must be 3-36 characters, start with a lowercase letter, end with a lowercase alphanumeric character, and contain only lowercase letters, numbers, and hyphens. */
     name: string;
-    /** Expiration date in ISO format. The token becomes invalid after this date. */
+    /** Expiration date in ISO format. The token becomes invalid after this date. If omitted, the tenant's maximum personal access token expiry is used. */
     expirationDate?: string | null;
     /** Account name that owns this personal access token. */
     accountName?: string | null;

@@ -16,6 +16,6 @@ export interface Workflow {
     workflowFilePath: string;
     /** Flyte Entities */
     flyteEntities?: TrueFoundry.WorkflowFlyteEntitiesItem[];
-    /** Alerts */
+    /** Configure alerts to be sent when the workflow completes or fails */
     alerts?: TrueFoundry.WorkflowAlert[];
 }

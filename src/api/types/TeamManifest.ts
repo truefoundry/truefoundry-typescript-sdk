@@ -11,10 +11,10 @@ export interface TeamManifest {
     displayName?: string;
     /** A short description of the team and its purpose. */
     description?: string;
-    /** Emails of each of the user who can manage the members of the team. Any tenant admin is by default a team manager. */
+    /** Emails of each of the user who can manage the members of the team. Any tenant admin is by default a team manager. Still applied from YAML/manifests when present; omit to leave managers unchanged. Dedicated manager endpoints are also available. */
     managers?: string[];
-    /** Enter email of each user to add to the team. Use an empty list for a team with no members yet. */
-    members: string[];
+    /** Enter email of each user to add to the team. Use an empty list for a team with no members yet. Still applied from YAML/manifests when present; omit to leave membership unchanged. Dedicated member endpoints are also available. */
+    members?: string[];
     ownedBy?: TrueFoundry.TeamOwnedBy;
     /** Key-value pairs to categorize this Team (e.g., by owner or environment). */
     tags?: Record<string, unknown>;

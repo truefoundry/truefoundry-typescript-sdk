@@ -4,7 +4,6 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { Email } from "./Email.js";
-import { MsTeamsWebhook } from "./MsTeamsWebhook.js";
 import { PagerDuty } from "./PagerDuty.js";
 import { SlackBot } from "./SlackBot.js";
 import { SlackWebhook } from "./SlackWebhook.js";
@@ -12,8 +11,8 @@ import { SlackWebhook } from "./SlackWebhook.js";
 export const NotificationTargetForAlertRule: core.serialization.Schema<
     serializers.NotificationTargetForAlertRule.Raw,
     TrueFoundry.NotificationTargetForAlertRule
-> = core.serialization.undiscriminatedUnion([Email, SlackWebhook, SlackBot, PagerDuty, MsTeamsWebhook]);
+> = core.serialization.undiscriminatedUnion([Email, SlackWebhook, SlackBot, PagerDuty]);
 
 export declare namespace NotificationTargetForAlertRule {
-    export type Raw = Email.Raw | SlackWebhook.Raw | SlackBot.Raw | PagerDuty.Raw | MsTeamsWebhook.Raw;
+    export type Raw = Email.Raw | SlackWebhook.Raw | SlackBot.Raw | PagerDuty.Raw;
 }

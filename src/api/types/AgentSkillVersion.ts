@@ -21,4 +21,10 @@ export interface AgentSkillVersion {
     agentSkillId: string;
     /** Code snippets showing how to use the agent skill version. */
     usageCodeSnippets?: TrueFoundry.UsageCodeSnippet[];
+    /** Current lifecycle status of the agent skill version. */
+    currentStatus?: TrueFoundry.AgentSkillVersionStatus;
+    /** Status history of the agent skill version, oldest first; the last entry is the current status. */
+    versionStatuses?: TrueFoundry.AgentSkillVersionStatus[];
+    /** Summary of the latest security scan of the agent skill version. Absent when it has not been scanned. */
+    scanResult?: TrueFoundry.AgentSkillVersionScanResult;
 }

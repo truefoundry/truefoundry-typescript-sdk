@@ -6,7 +6,7 @@ import type * as serializers from "../index.js";
 import { AzureCertificateAuth } from "./AzureCertificateAuth.js";
 import { AzureClientSecretAuth } from "./AzureClientSecretAuth.js";
 import { AzureKeyAuth } from "./AzureKeyAuth.js";
-import { AzureWorkloadIdentityAuth } from "./AzureWorkloadIdentityAuth.js";
+import { AzureModelWorkloadIdentityAuth } from "./AzureModelWorkloadIdentityAuth.js";
 
 export const AzureFoundryModelAuthData: core.serialization.Schema<
     serializers.AzureFoundryModelAuthData.Raw,
@@ -15,7 +15,7 @@ export const AzureFoundryModelAuthData: core.serialization.Schema<
     AzureKeyAuth,
     AzureCertificateAuth,
     AzureClientSecretAuth,
-    AzureWorkloadIdentityAuth,
+    AzureModelWorkloadIdentityAuth,
 ]);
 
 export declare namespace AzureFoundryModelAuthData {
@@ -23,5 +23,5 @@ export declare namespace AzureFoundryModelAuthData {
         | AzureKeyAuth.Raw
         | AzureCertificateAuth.Raw
         | AzureClientSecretAuth.Raw
-        | AzureWorkloadIdentityAuth.Raw;
+        | AzureModelWorkloadIdentityAuth.Raw;
 }

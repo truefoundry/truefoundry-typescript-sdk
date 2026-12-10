@@ -9,6 +9,7 @@ import { AzureContentSafetyGuardrailConfig } from "./AzureContentSafetyGuardrail
 import { AzurePiiGuardrailConfig } from "./AzurePiiGuardrailConfig.js";
 import { AzurePromptShieldGuardrailConfig } from "./AzurePromptShieldGuardrailConfig.js";
 import { CalypsoAiGuardrailConfig } from "./CalypsoAiGuardrailConfig.js";
+import { CatoNetworksGuardrailConfig } from "./CatoNetworksGuardrailConfig.js";
 import { CedarGuardrailConfig } from "./CedarGuardrailConfig.js";
 import { CiscoAiDefenseGuardrailConfig } from "./CiscoAiDefenseGuardrailConfig.js";
 import { CodeSafetyLinterGuardrailConfig } from "./CodeSafetyLinterGuardrailConfig.js";
@@ -16,8 +17,10 @@ import { CrowdStrikeAidrGuardrailConfig } from "./CrowdStrikeAidrGuardrailConfig
 import { CustomGuardrailConfig } from "./CustomGuardrailConfig.js";
 import { EnkryptAiGuardrailConfig } from "./EnkryptAiGuardrailConfig.js";
 import { FiddlerGuardrailConfig } from "./FiddlerGuardrailConfig.js";
+import { FireworksGuardrailConfig } from "./FireworksGuardrailConfig.js";
 import { GoogleModelArmorGuardrailConfig } from "./GoogleModelArmorGuardrailConfig.js";
 import { GraySwanCygnalGuardrailConfig } from "./GraySwanCygnalGuardrailConfig.js";
+import { HiddenLayerGuardrailConfig } from "./HiddenLayerGuardrailConfig.js";
 import { NomaSecurityGuardrailConfig } from "./NomaSecurityGuardrailConfig.js";
 import { OpaGuardrailConfig } from "./OpaGuardrailConfig.js";
 import { OpenAiModerationsGuardrailConfig } from "./OpenAiModerationsGuardrailConfig.js";
@@ -27,10 +30,14 @@ import { RegexGuardrailConfig } from "./RegexGuardrailConfig.js";
 import { SecretDetectionGuardrailConfig } from "./SecretDetectionGuardrailConfig.js";
 import { SqlSanitizerGuardrailConfig } from "./SqlSanitizerGuardrailConfig.js";
 import { TfyContentModerationGuardrailConfig } from "./TfyContentModerationGuardrailConfig.js";
+import { TfyContentModerationPaidGuardrailConfig } from "./TfyContentModerationPaidGuardrailConfig.js";
 import { TfyMetadataGuardrailConfig } from "./TfyMetadataGuardrailConfig.js";
 import { TfyPiiGuardrailConfig } from "./TfyPiiGuardrailConfig.js";
+import { TfyPiiPaidGuardrailConfig } from "./TfyPiiPaidGuardrailConfig.js";
 import { TfyPromptInjectionGuardrailConfig } from "./TfyPromptInjectionGuardrailConfig.js";
+import { TfyPromptInjectionPaidGuardrailConfig } from "./TfyPromptInjectionPaidGuardrailConfig.js";
 import { TrojAiGuardrailConfig } from "./TrojAiGuardrailConfig.js";
+import { ZscalerAiGuardGuardrailConfig } from "./ZscalerAiGuardGuardrailConfig.js";
 
 export const GuardrailConfigIntegrations: core.serialization.Schema<
     serializers.GuardrailConfigIntegrations.Raw,
@@ -55,15 +62,22 @@ export const GuardrailConfigIntegrations: core.serialization.Schema<
     TfyContentModerationGuardrailConfig,
     TfyPiiGuardrailConfig,
     TfyPromptInjectionGuardrailConfig,
+    TfyContentModerationPaidGuardrailConfig,
+    TfyPiiPaidGuardrailConfig,
+    TfyPromptInjectionPaidGuardrailConfig,
     TfyMetadataGuardrailConfig,
     CedarGuardrailConfig,
     OpaGuardrailConfig,
     GoogleModelArmorGuardrailConfig,
     GraySwanCygnalGuardrailConfig,
+    CatoNetworksGuardrailConfig,
     NomaSecurityGuardrailConfig,
     CalypsoAiGuardrailConfig,
     AktoGuardrailConfig,
     TrojAiGuardrailConfig,
+    HiddenLayerGuardrailConfig,
+    FireworksGuardrailConfig,
+    ZscalerAiGuardGuardrailConfig,
 ]);
 
 export declare namespace GuardrailConfigIntegrations {
@@ -87,13 +101,20 @@ export declare namespace GuardrailConfigIntegrations {
         | TfyContentModerationGuardrailConfig.Raw
         | TfyPiiGuardrailConfig.Raw
         | TfyPromptInjectionGuardrailConfig.Raw
+        | TfyContentModerationPaidGuardrailConfig.Raw
+        | TfyPiiPaidGuardrailConfig.Raw
+        | TfyPromptInjectionPaidGuardrailConfig.Raw
         | TfyMetadataGuardrailConfig.Raw
         | CedarGuardrailConfig.Raw
         | OpaGuardrailConfig.Raw
         | GoogleModelArmorGuardrailConfig.Raw
         | GraySwanCygnalGuardrailConfig.Raw
+        | CatoNetworksGuardrailConfig.Raw
         | NomaSecurityGuardrailConfig.Raw
         | CalypsoAiGuardrailConfig.Raw
         | AktoGuardrailConfig.Raw
-        | TrojAiGuardrailConfig.Raw;
+        | TrojAiGuardrailConfig.Raw
+        | HiddenLayerGuardrailConfig.Raw
+        | FireworksGuardrailConfig.Raw
+        | ZscalerAiGuardGuardrailConfig.Raw;
 }

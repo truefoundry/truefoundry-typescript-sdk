@@ -11,6 +11,7 @@ export interface GcpGsm {
     /** The name of the integration that will be displayed in the TrueFoundry UI. */
     name: string;
     authData?: TrueFoundry.GcpKeyFileAuth;
+    replicationLocation?: TrueFoundry.GcpRegion;
     /** List of subjects that are authorized to access this integration. List of user fqn in format <user_type>:<username>. */
     authorizedSubjects?: string[];
 }

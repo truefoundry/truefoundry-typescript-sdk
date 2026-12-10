@@ -12,4 +12,5 @@ export interface GatewayOtelConfig {
     otelTracesExporterConfig?: TrueFoundry.GatewayOtelConfigOtelTracesExporterConfig;
     /** Set this configuration to export LLM gateway OTEL metrics to an external platform. Note that we only export OTEL metrics via this configuration. */
     otelMetricsExporterConfig?: TrueFoundry.GatewayOtelConfigOtelMetricsExporterConfig;
+    otelMetricConfig?: TrueFoundry.OtelMetricConfig;
 }

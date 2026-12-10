@@ -25,12 +25,19 @@ export type GuardrailConfigIntegrations =
     | TrueFoundry.TfyContentModerationGuardrailConfig
     | TrueFoundry.TfyPiiGuardrailConfig
     | TrueFoundry.TfyPromptInjectionGuardrailConfig
+    | TrueFoundry.TfyContentModerationPaidGuardrailConfig
+    | TrueFoundry.TfyPiiPaidGuardrailConfig
+    | TrueFoundry.TfyPromptInjectionPaidGuardrailConfig
     | TrueFoundry.TfyMetadataGuardrailConfig
     | TrueFoundry.CedarGuardrailConfig
     | TrueFoundry.OpaGuardrailConfig
     | TrueFoundry.GoogleModelArmorGuardrailConfig
     | TrueFoundry.GraySwanCygnalGuardrailConfig
+    | TrueFoundry.CatoNetworksGuardrailConfig
     | TrueFoundry.NomaSecurityGuardrailConfig
     | TrueFoundry.CalypsoAiGuardrailConfig
     | TrueFoundry.AktoGuardrailConfig
-    | TrueFoundry.TrojAiGuardrailConfig;
+    | TrueFoundry.TrojAiGuardrailConfig
+    | TrueFoundry.HiddenLayerGuardrailConfig
+    | TrueFoundry.FireworksGuardrailConfig
+    | TrueFoundry.ZscalerAiGuardGuardrailConfig;

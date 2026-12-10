@@ -6,7 +6,8 @@ import type * as TrueFoundry from "../../../../index.js";
  * @example
  *     {
  *         limit: 10,
- *         offset: 0
+ *         offset: 0,
+ *         filter: "{\"op\":\"and\",\"values\":[{\"field\":\"source\",\"op\":\"EQUAL\",\"value\":\"truefoundry\"}]}"
  *     }
  */
 export interface ListAgentsRequest {
@@ -20,6 +21,8 @@ export interface ListAgentsRequest {
     namePrefix?: string | null;
     /** Filter by latest manifest discriminator (`remote-agent`, `truefoundry-agent`, or `agent`). NOTE: `agent` is a legacy type and will be removed in the future. */
     type?: TrueFoundry.ListAgentsRequestType | null;
+    /** JSON string. Group: {"op":"and"|"or","values":[...]} (lowercase op). Field leaf: {"field":"<field>","op":"<OPERATOR>","value":...} with operators such as EQUAL, IN or STRING_CONTAINS. json_map leaf: {"kind":"json_map","column":"manifest","path":[...],"key":"<key>","op":"EQUAL","value":...}. Fields: `name`, `source`, `controlMode`, `state`. json_map: `manifest` key `display_name`, `manifest.tags`, `manifest.source` key `type`. */
+    filter?: string | null;
     /** Comma-separated list of attributes to return (e.g. id,name). When provided, only the specified fields are fetched. `id` is always included. */
     attributes?: string[] | null;
 }

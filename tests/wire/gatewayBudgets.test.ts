@@ -238,7 +238,9 @@ describe("GatewayBudgetsClient", () => {
                     entities: [
                         {
                             entity: "{user:alice@co.com}",
-                            periods: { key: { limit: 1.1, used: 1.1, percentage: 1.1, start: 1.1, end: 1.1 } },
+                            periods: {
+                                key: { limit: 1.1, used: 1.1, percentage: 1.1, start: 1.1, end: 1.1, is_blocked: true },
+                            },
                         },
                     ],
                 },
@@ -272,6 +274,7 @@ describe("GatewayBudgetsClient", () => {
                                     percentage: 1.1,
                                     start: 1.1,
                                     end: 1.1,
+                                    isBlocked: true,
                                 },
                             },
                         },
@@ -296,7 +299,9 @@ describe("GatewayBudgetsClient", () => {
                     entities: [
                         {
                             entity: "{user:alice@co.com}",
-                            periods: { key: { limit: 1.1, used: 1.1, percentage: 1.1, start: 1.1, end: 1.1 } },
+                            periods: {
+                                key: { limit: 1.1, used: 1.1, percentage: 1.1, start: 1.1, end: 1.1, is_blocked: true },
+                            },
                         },
                     ],
                 },
@@ -331,6 +336,7 @@ describe("GatewayBudgetsClient", () => {
                                     percentage: 1.1,
                                     start: 1.1,
                                     end: 1.1,
+                                    isBlocked: true,
                                 },
                             },
                         },
@@ -503,7 +509,9 @@ describe("GatewayBudgetsClient", () => {
                     entities: [
                         {
                             entity: "{user:alice@co.com}",
-                            periods: { key: { limit: 1.1, used: 1.1, percentage: 1.1, start: 1.1, end: 1.1 } },
+                            periods: {
+                                key: { limit: 1.1, used: 1.1, percentage: 1.1, start: 1.1, end: 1.1, is_blocked: true },
+                            },
                         },
                     ],
                 },
@@ -539,6 +547,7 @@ describe("GatewayBudgetsClient", () => {
                                     percentage: 1.1,
                                     start: 1.1,
                                     end: 1.1,
+                                    isBlocked: true,
                                 },
                             },
                         },

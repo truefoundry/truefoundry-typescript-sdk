@@ -55,6 +55,17 @@
             },
             "default": "./dist/cjs/api/resources/users/exports.js"
         },
+        "./identityProviders": {
+            "import": {
+                "types": "./dist/esm/api/resources/identityProviders/exports.d.mts",
+                "default": "./dist/esm/api/resources/identityProviders/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/identityProviders/exports.d.ts",
+                "default": "./dist/cjs/api/resources/identityProviders/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/identityProviders/exports.js"
+        },
         "./teams": {
             "import": {
                 "types": "./dist/esm/api/resources/teams/exports.d.mts",
@@ -76,6 +87,17 @@
                 "default": "./dist/cjs/api/resources/gatewayBudgets/exports.js"
             },
             "default": "./dist/cjs/api/resources/gatewayBudgets/exports.js"
+        },
+        "./gatewayInstallations": {
+            "import": {
+                "types": "./dist/esm/api/resources/gatewayInstallations/exports.d.mts",
+                "default": "./dist/esm/api/resources/gatewayInstallations/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/gatewayInstallations/exports.d.ts",
+                "default": "./dist/cjs/api/resources/gatewayInstallations/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/gatewayInstallations/exports.js"
         },
         "./personalAccessTokens": {
             "import": {
@@ -187,28 +209,6 @@
             },
             "default": "./dist/cjs/api/resources/secretGroups/exports.js"
         },
-        "./events": {
-            "import": {
-                "types": "./dist/esm/api/resources/events/exports.d.mts",
-                "default": "./dist/esm/api/resources/events/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/events/exports.d.ts",
-                "default": "./dist/cjs/api/resources/events/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/events/exports.js"
-        },
-        "./alerts": {
-            "import": {
-                "types": "./dist/esm/api/resources/alerts/exports.d.mts",
-                "default": "./dist/esm/api/resources/alerts/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/alerts/exports.d.ts",
-                "default": "./dist/cjs/api/resources/alerts/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/alerts/exports.js"
-        },
         "./agents": {
             "import": {
                 "types": "./dist/esm/api/resources/agents/exports.d.mts",
@@ -296,6 +296,28 @@
                 "default": "./dist/cjs/api/resources/dataDirectories/exports.js"
             },
             "default": "./dist/cjs/api/resources/dataDirectories/exports.js"
+        },
+        "./events": {
+            "import": {
+                "types": "./dist/esm/api/resources/events/exports.d.mts",
+                "default": "./dist/esm/api/resources/events/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/events/exports.d.ts",
+                "default": "./dist/cjs/api/resources/events/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/events/exports.js"
+        },
+        "./alerts": {
+            "import": {
+                "types": "./dist/esm/api/resources/alerts/exports.d.mts",
+                "default": "./dist/esm/api/resources/alerts/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/alerts/exports.d.ts",
+                "default": "./dist/cjs/api/resources/alerts/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/alerts/exports.js"
         },
         "./runs": {
             "import": {
@@ -429,6 +451,17 @@
             },
             "default": "./dist/cjs/api/resources/internal/resources/applications/exports.js"
         },
+        "./internal/artifactVersions": {
+            "import": {
+                "types": "./dist/esm/api/resources/internal/resources/artifactVersions/exports.d.mts",
+                "default": "./dist/esm/api/resources/internal/resources/artifactVersions/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/internal/resources/artifactVersions/exports.d.ts",
+                "default": "./dist/cjs/api/resources/internal/resources/artifactVersions/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/internal/resources/artifactVersions/exports.js"
+        },
         "./internal/metrics": {
             "import": {
                 "types": "./dist/esm/api/resources/internal/resources/metrics/exports.d.mts",
@@ -450,17 +483,6 @@
                 "default": "./dist/cjs/api/resources/internal/resources/vcs/exports.js"
             },
             "default": "./dist/cjs/api/resources/internal/resources/vcs/exports.js"
-        },
-        "./internal/artifactVersions": {
-            "import": {
-                "types": "./dist/esm/api/resources/internal/resources/artifactVersions/exports.d.mts",
-                "default": "./dist/esm/api/resources/internal/resources/artifactVersions/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/internal/resources/artifactVersions/exports.d.ts",
-                "default": "./dist/cjs/api/resources/internal/resources/artifactVersions/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/internal/resources/artifactVersions/exports.js"
         },
         "./internal/dockerRegistries": {
             "import": {

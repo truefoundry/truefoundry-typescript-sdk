@@ -6,12 +6,15 @@ import type * as TrueFoundry from "../index.js";
  * +discriminator=type
  */
 export type GatewayConfig =
+    | TrueFoundry.TenantModelRateLimitConfig
+    | TrueFoundry.TenantMcpRateLimitConfig
     | TrueFoundry.RateLimitConfig
     | TrueFoundry.LoadBalancingConfig
     | TrueFoundry.GuardrailsConfig
     | TrueFoundry.BudgetConfig
     | TrueFoundry.TenantBudgetConfig
     | TrueFoundry.TeamBudgetConfig
+    | TrueFoundry.UserBudgetConfig
     | TrueFoundry.GatewayOtelConfig
     | TrueFoundry.GatewayMetadataConfig
     | TrueFoundry.GlobalSettings

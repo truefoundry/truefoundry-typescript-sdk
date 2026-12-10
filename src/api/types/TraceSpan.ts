@@ -9,6 +9,8 @@ export interface TraceSpan {
     traceId: string;
     /** Identifier of the parent span in the trace hierarchy. */
     parentSpanId: string;
+    /** Identifier of the effective parent span in the trace hierarchy. */
+    tfyParentSpanId: string;
     /** Name of the service that generated this span. */
     serviceName: string;
     /** Name of the span */

@@ -118,12 +118,15 @@ describe("ClustersClient", () => {
                     default_registry_fqn: "default_registry_fqn",
                     spark_config: { ui_base_domain: "ui_base_domain" },
                     ingress_controller_config: { ingress_class_name: "ingress_class_name" },
+                    gateway_api_config: { gateway_name: "gateway_name" },
                     cluster_integration_fqn: "cluster_integration_fqn",
                     workflow_storage_integration_fqn: "workflow_storage_integration_fqn",
                     supported_nodepools: [{ name: "name" }],
                     node_label_keys: { nodepool_selector_label: "nodepool_selector_label" },
                     collaborators: [{ subject: "subject", role_id: "role_id" }],
                     ownedBy: { account: "account" },
+                    allowed_ip_cidrs: ["allowed_ip_cidrs"],
+                    identity_provider_mapping: { identity_provider: "identity_provider", claims: { key: "value" } },
                 },
                 tenantName: "tenantName",
                 accountId: "accountId",
@@ -176,6 +179,9 @@ describe("ClustersClient", () => {
                     ingressControllerConfig: {
                         ingressClassName: "ingress_class_name",
                     },
+                    gatewayApiConfig: {
+                        gatewayName: "gateway_name",
+                    },
                     clusterIntegrationFqn: "cluster_integration_fqn",
                     workflowStorageIntegrationFqn: "workflow_storage_integration_fqn",
                     supportedNodepools: [
@@ -194,6 +200,13 @@ describe("ClustersClient", () => {
                     ],
                     ownedBy: {
                         account: "account",
+                    },
+                    allowedIpCidrs: ["allowed_ip_cidrs"],
+                    identityProviderMapping: {
+                        identityProvider: "identity_provider",
+                        claims: {
+                            key: "value",
+                        },
                     },
                 },
                 tenantName: "tenantName",
@@ -333,12 +346,15 @@ describe("ClustersClient", () => {
                     default_registry_fqn: "default_registry_fqn",
                     spark_config: { ui_base_domain: "ui_base_domain" },
                     ingress_controller_config: { ingress_class_name: "ingress_class_name" },
+                    gateway_api_config: { gateway_name: "gateway_name" },
                     cluster_integration_fqn: "cluster_integration_fqn",
                     workflow_storage_integration_fqn: "workflow_storage_integration_fqn",
                     supported_nodepools: [{ name: "name" }],
                     node_label_keys: { nodepool_selector_label: "nodepool_selector_label" },
                     collaborators: [{ subject: "subject", role_id: "role_id" }],
                     ownedBy: { account: "account" },
+                    allowed_ip_cidrs: ["allowed_ip_cidrs"],
+                    identity_provider_mapping: { identity_provider: "identity_provider", claims: { key: "value" } },
                 },
                 tenantName: "tenantName",
                 accountId: "accountId",
@@ -383,6 +399,9 @@ describe("ClustersClient", () => {
                     ingressControllerConfig: {
                         ingressClassName: "ingress_class_name",
                     },
+                    gatewayApiConfig: {
+                        gatewayName: "gateway_name",
+                    },
                     clusterIntegrationFqn: "cluster_integration_fqn",
                     workflowStorageIntegrationFqn: "workflow_storage_integration_fqn",
                     supportedNodepools: [
@@ -401,6 +420,13 @@ describe("ClustersClient", () => {
                     ],
                     ownedBy: {
                         account: "account",
+                    },
+                    allowedIpCidrs: ["allowed_ip_cidrs"],
+                    identityProviderMapping: {
+                        identityProvider: "identity_provider",
+                        claims: {
+                            key: "value",
+                        },
                     },
                 },
                 tenantName: "tenantName",
@@ -534,10 +560,8 @@ describe("ClustersClient", () => {
                     installed: true,
                     status: { installed: true },
                     version: "version",
-                    manifest: { key: "value" },
                     installationSource: "installationSource",
                     unsupportedClusterTypes: ["aws-eks"],
-                    required: true,
                     knownCRDs: ["knownCRDs"],
                     source: { repo_url: "repo_url", chart: "chart" },
                     labels: ["labels"],
@@ -582,12 +606,8 @@ describe("ClustersClient", () => {
                         installed: true,
                     },
                     version: "version",
-                    manifest: {
-                        key: "value",
-                    },
                     installationSource: "installationSource",
                     unsupportedClusterTypes: ["aws-eks"],
-                    required: true,
                     knownCrDs: ["knownCRDs"],
                     source: {
                         repoUrl: "repo_url",

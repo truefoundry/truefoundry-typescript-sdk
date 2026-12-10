@@ -26,6 +26,10 @@ export const NvidiaMiggpuProfile: core.serialization.Schema<
     "4g.47gb",
     "3g.48gb",
     "4g.48gb",
+    "2g.48gb",
+    "4g.96gb",
+    "1g.16gb",
+    "2g.32gb",
     "1g.18gb",
     "1g.35gb",
     "2g.35gb",
@@ -41,6 +45,7 @@ export const NvidiaMiggpuProfile: core.serialization.Schema<
     "7g.80gb",
     "7g.94gb",
     "7g.96gb",
+    "7g.141gb",
     "7g.180gb",
 ]);
 
@@ -64,6 +69,10 @@ export declare namespace NvidiaMiggpuProfile {
         | "4g.47gb"
         | "3g.48gb"
         | "4g.48gb"
+        | "2g.48gb"
+        | "4g.96gb"
+        | "1g.16gb"
+        | "2g.32gb"
         | "1g.18gb"
         | "1g.35gb"
         | "2g.35gb"
@@ -79,5 +88,6 @@ export declare namespace NvidiaMiggpuProfile {
         | "7g.80gb"
         | "7g.94gb"
         | "7g.96gb"
+        | "7g.141gb"
         | "7g.180gb";
 }

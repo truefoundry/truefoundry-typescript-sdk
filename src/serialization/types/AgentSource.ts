@@ -3,12 +3,25 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
-import { HostedA2AAgent } from "./HostedA2AAgent.js";
-import { PromptSource } from "./PromptSource.js";
 
 export const AgentSource: core.serialization.Schema<serializers.AgentSource.Raw, TrueFoundry.AgentSource> =
-    core.serialization.undiscriminatedUnion([PromptSource, HostedA2AAgent]);
+    core.serialization.enum_([
+        "truefoundry",
+        "trueforge",
+        "aws-agentcore-runtime",
+        "aws-agentcore-harness",
+        "microsoft-copilot-studio",
+        "microsoft-foundry",
+        "snowflake-cortex-agent",
+    ]);
 
 export declare namespace AgentSource {
-    export type Raw = PromptSource.Raw | HostedA2AAgent.Raw;
+    export type Raw =
+        | "truefoundry"
+        | "trueforge"
+        | "aws-agentcore-runtime"
+        | "aws-agentcore-harness"
+        | "microsoft-copilot-studio"
+        | "microsoft-foundry"
+        | "snowflake-cortex-agent";
 }

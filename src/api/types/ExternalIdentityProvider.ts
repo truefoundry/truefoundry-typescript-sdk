@@ -7,9 +7,11 @@ export interface ExternalIdentityProvider {
     fqn: string;
     tenantName: string;
     /** External identity provider manifest */
-    manifest: Record<string, unknown>;
+    manifest: TrueFoundry.IdentityProviderManifest;
     createdBySubject: TrueFoundry.Subject;
     createdAt?: Date | null;
     updatedAt?: Date | null;
     accountId: string;
+    /** Whether the signed-in user has a usable stored IdP login for this identity provider (OIDC Connect). Present only when IdP inbound auth is enabled. */
+    connected?: boolean;
 }

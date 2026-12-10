@@ -9,7 +9,7 @@ import { QuerySpansRequestFiltersItem } from "../../types/QuerySpansRequestFilte
 
 export const QuerySpansRequest: core.serialization.Schema<
     serializers.QuerySpansRequest.Raw,
-    TrueFoundry.QuerySpansRequest
+    Omit<TrueFoundry.QuerySpansRequest, "includeInputAndOutput">
 > = core.serialization.object({
     startTime: core.serialization.string(),
     endTime: core.serialization.string().optionalNullable(),
@@ -26,6 +26,7 @@ export const QuerySpansRequest: core.serialization.Schema<
     dataRoutingDestination: core.serialization.string().optionalNullable(),
     filters: core.serialization.list(QuerySpansRequestFiltersItem).optionalNullable(),
     includeFeedbacks: core.serialization.boolean().optionalNullable(),
+    showVerbose: core.serialization.boolean().optionalNullable(),
 });
 
 export declare namespace QuerySpansRequest {
@@ -45,5 +46,6 @@ export declare namespace QuerySpansRequest {
         dataRoutingDestination?: (string | null | undefined) | null;
         filters?: (QuerySpansRequestFiltersItem.Raw[] | null | undefined) | null;
         includeFeedbacks?: (boolean | null | undefined) | null;
+        showVerbose?: (boolean | null | undefined) | null;
     }
 }

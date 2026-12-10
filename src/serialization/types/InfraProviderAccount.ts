@@ -17,6 +17,7 @@ import { MsTeamsProviderAccount } from "./MsTeamsProviderAccount.js";
 import { PagerDutyProviderAccount } from "./PagerDutyProviderAccount.js";
 import { QuayProviderAccount } from "./QuayProviderAccount.js";
 import { SlackProviderAccount } from "./SlackProviderAccount.js";
+import { SnowflakeProviderAccount } from "./SnowflakeProviderAccount.js";
 import { TrueFoundryProviderAccount } from "./TrueFoundryProviderAccount.js";
 import { TtlProviderAccount } from "./TtlProviderAccount.js";
 import { WebhookProviderAccount } from "./WebhookProviderAccount.js";
@@ -26,6 +27,7 @@ export const InfraProviderAccount: core.serialization.Schema<
     TrueFoundry.InfraProviderAccount
 > = core.serialization.undiscriminatedUnion([
     AwsProviderAccount,
+    SnowflakeProviderAccount,
     AzureProviderAccount,
     GcpProviderAccount,
     DockerhubProviderAccount,
@@ -47,6 +49,7 @@ export const InfraProviderAccount: core.serialization.Schema<
 export declare namespace InfraProviderAccount {
     export type Raw =
         | AwsProviderAccount.Raw
+        | SnowflakeProviderAccount.Raw
         | AzureProviderAccount.Raw
         | GcpProviderAccount.Raw
         | DockerhubProviderAccount.Raw

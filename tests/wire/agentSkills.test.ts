@@ -43,6 +43,16 @@ describe("AgentSkillsClient", () => {
                     ml_repo_id: "ml_repo_id",
                     agent_skill_id: "agent_skill_id",
                     usage_code_snippets: [{ display_name: "display_name", language: "language", code: "code" }],
+                    current_status: {
+                        state: "PUBLISHED",
+                        display_name: "display_name",
+                        is_terminal_state: true,
+                        type: "success",
+                    },
+                    version_statuses: [
+                        { state: "PUBLISHED", display_name: "display_name", is_terminal_state: true, type: "success" },
+                    ],
+                    scan_result: { findings_count: 1.1 },
                 },
             },
         };
@@ -104,6 +114,23 @@ describe("AgentSkillsClient", () => {
                             code: "code",
                         },
                     ],
+                    currentStatus: {
+                        state: "PUBLISHED",
+                        displayName: "display_name",
+                        isTerminalState: true,
+                        type: "success",
+                    },
+                    versionStatuses: [
+                        {
+                            state: "PUBLISHED",
+                            displayName: "display_name",
+                            isTerminalState: true,
+                            type: "success",
+                        },
+                    ],
+                    scanResult: {
+                        findingsCount: 1.1,
+                    },
                 },
             },
         });
@@ -197,6 +224,9 @@ describe("AgentSkillsClient", () => {
                 },
             ],
             pagination: { total: 100, offset: 0, limit: 10 },
+            status_filter_options: [
+                { display_name: "display_name", filters: [{ state: "PUBLISHED", transition: null }] },
+            ],
         };
 
         server
@@ -250,10 +280,22 @@ describe("AgentSkillsClient", () => {
                 offset: 0,
                 limit: 10,
             },
+            statusFilterOptions: [
+                {
+                    displayName: "display_name",
+                    filters: [
+                        {
+                            state: "PUBLISHED",
+                            transition: null,
+                        },
+                    ],
+                },
+            ],
         };
         const page = await client.agentSkills.list({
             limit: 10,
             offset: 0,
+            versionStatuses: '[{"state":"CERTIFIED","transition":null},{"state":"SCAN_COMPLETED","transition":null}]',
         });
 
         expect(expected.data).toEqual(page.data);
@@ -297,6 +339,28 @@ describe("AgentSkillsClient", () => {
                 ml_repo_id: "ml_repo_id",
                 agent_skill_id: "agent_skill_id",
                 usage_code_snippets: [{ display_name: "display_name", language: "language", code: "code" }],
+                current_status: {
+                    state: "PUBLISHED",
+                    transition: "WAITING_FOR_REVIEW",
+                    display_name: "display_name",
+                    is_terminal_state: true,
+                    type: "success",
+                    reason: "MANUAL",
+                    message: "message",
+                    updated_by_subject: { subjectId: "subjectId", subjectType: "user" },
+                    created_at: "2024-01-15T09:30:00Z",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+                version_statuses: [
+                    { state: "PUBLISHED", display_name: "display_name", is_terminal_state: true, type: "success" },
+                ],
+                scan_result: {
+                    status: "clean",
+                    max_severity: "INFO",
+                    findings_count: 1.1,
+                    block_on_severity: "INFO",
+                    scanned_at: "2024-01-15T09:30:00Z",
+                },
             },
         };
 
@@ -360,6 +424,36 @@ describe("AgentSkillsClient", () => {
                         code: "code",
                     },
                 ],
+                currentStatus: {
+                    state: "PUBLISHED",
+                    transition: "WAITING_FOR_REVIEW",
+                    displayName: "display_name",
+                    isTerminalState: true,
+                    type: "success",
+                    reason: "MANUAL",
+                    message: "message",
+                    updatedBySubject: {
+                        subjectId: "subjectId",
+                        subjectType: "user",
+                    },
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                versionStatuses: [
+                    {
+                        state: "PUBLISHED",
+                        displayName: "display_name",
+                        isTerminalState: true,
+                        type: "success",
+                    },
+                ],
+                scanResult: {
+                    status: "clean",
+                    maxSeverity: "INFO",
+                    findingsCount: 1.1,
+                    blockOnSeverity: "INFO",
+                    scannedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
             },
         });
     });

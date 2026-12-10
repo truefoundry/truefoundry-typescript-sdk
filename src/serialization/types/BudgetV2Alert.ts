@@ -3,20 +3,20 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
-import { NotificationTarget } from "./NotificationTarget.js";
+import { NotificationTargetForBudget } from "./NotificationTargetForBudget.js";
 
 export const BudgetV2Alert: core.serialization.ObjectSchema<serializers.BudgetV2Alert.Raw, TrueFoundry.BudgetV2Alert> =
     core.serialization.object({
         thresholds: core.serialization.list(core.serialization.number()),
         notificationTarget: core.serialization.property(
             "notification_target",
-            core.serialization.list(NotificationTarget).optional(),
+            core.serialization.list(NotificationTargetForBudget).optional(),
         ),
     });
 
 export declare namespace BudgetV2Alert {
     export interface Raw {
         thresholds: number[];
-        notification_target?: NotificationTarget.Raw[] | null;
+        notification_target?: NotificationTargetForBudget.Raw[] | null;
     }
 }

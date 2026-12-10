@@ -24,6 +24,7 @@ describe("TrueFoundryClient", () => {
                 id: "jqfwg345gi25n5ju2yz5iz6m",
                 fqn: "fqn",
                 provider: "aws",
+                category: "model-provider-accounts",
                 manifest: { key: "value" },
                 integrations: [
                     {
@@ -89,6 +90,7 @@ describe("TrueFoundryClient", () => {
                 id: "jqfwg345gi25n5ju2yz5iz6m",
                 fqn: "fqn",
                 provider: "aws",
+                category: "model-provider-accounts",
                 manifest: {
                     key: "value",
                 },

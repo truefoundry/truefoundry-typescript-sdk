@@ -16,6 +16,7 @@ export interface TfyManagedMcpServerManifest {
     description: string;
     /** Catalog slug of the TrueFoundry-managed MCP server to connect to. Used to resolve the hosted endpoint and available tools. */
     serverIdentifier: string;
+    region?: TrueFoundry.AwsmcpRegion;
     /** Customize tool descriptions or enable/disable specific tools from the MCP Server. */
     toolSettings?: TrueFoundry.McpToolSetting[];
     toolPolicy?: TrueFoundry.McpToolPolicy;

@@ -117,8 +117,15 @@ export class SecretGroupsClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -401,7 +408,7 @@ export class SecretGroupsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/secret-groups/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/secret-groups/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -501,7 +508,7 @@ export class SecretGroupsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/secret-groups/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/secret-groups/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -624,7 +631,7 @@ export class SecretGroupsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/secret-groups/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/secret-groups/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,

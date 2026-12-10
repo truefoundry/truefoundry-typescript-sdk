@@ -64,7 +64,7 @@ export class ApplicationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/x/apps/${core.url.encodePathParam(id)}/rollout/promote`,
+                `api/svc/v1/x/apps/${core.url.encodePathParam(id, errors.TrueFoundryError)}/rollout/promote`,
             ),
             method: "POST",
             headers: _headers,
@@ -149,7 +149,7 @@ export class ApplicationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/x/apps/${core.url.encodePathParam(id)}/pod-template-hash-deployment-version-map`,
+                `api/svc/v1/x/apps/${core.url.encodePathParam(id, errors.TrueFoundryError)}/pod-template-hash-deployment-version-map`,
             ),
             method: "GET",
             headers: _headers,

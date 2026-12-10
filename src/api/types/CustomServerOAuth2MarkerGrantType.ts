@@ -4,6 +4,7 @@
 export const CustomServerOAuth2MarkerGrantType = {
     ClientCredentials: "client_credentials",
     JwtBearer: "jwt_bearer",
+    TokenExchange: "token_exchange",
 } as const;
 export type CustomServerOAuth2MarkerGrantType =
     (typeof CustomServerOAuth2MarkerGrantType)[keyof typeof CustomServerOAuth2MarkerGrantType];

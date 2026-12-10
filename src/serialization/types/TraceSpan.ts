@@ -10,6 +10,7 @@ export const TraceSpan: core.serialization.ObjectSchema<serializers.TraceSpan.Ra
         spanId: core.serialization.string(),
         traceId: core.serialization.string(),
         parentSpanId: core.serialization.string(),
+        tfyParentSpanId: core.serialization.string(),
         serviceName: core.serialization.string(),
         spanName: core.serialization.string(),
         spanKind: core.serialization.string(),
@@ -32,6 +33,7 @@ export declare namespace TraceSpan {
         spanId: string;
         traceId: string;
         parentSpanId: string;
+        tfyParentSpanId: string;
         serviceName: string;
         spanName: string;
         spanKind: string;

@@ -3,19 +3,43 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
-import { GuardrailsRule } from "./GuardrailsRule.js";
+import { GuardrailsWhen } from "./GuardrailsWhen.js";
 
 export const GuardrailsConfig: core.serialization.ObjectSchema<
     serializers.GuardrailsConfig.Raw,
     TrueFoundry.GuardrailsConfig
 > = core.serialization.object({
     type: core.serialization.stringLiteral("gateway-guardrails-config"),
-    rules: core.serialization.list(GuardrailsRule),
+    name: core.serialization.string(),
+    when: GuardrailsWhen,
+    llmInputGuardrails: core.serialization.property(
+        "llm_input_guardrails",
+        core.serialization.list(core.serialization.string()),
+    ),
+    llmOutputGuardrails: core.serialization.property(
+        "llm_output_guardrails",
+        core.serialization.list(core.serialization.string()),
+    ),
+    mcpToolPreInvokeGuardrails: core.serialization.property(
+        "mcp_tool_pre_invoke_guardrails",
+        core.serialization.list(core.serialization.string()),
+    ),
+    mcpToolPostInvokeGuardrails: core.serialization.property(
+        "mcp_tool_post_invoke_guardrails",
+        core.serialization.list(core.serialization.string()),
+    ),
+    customErrorMessage: core.serialization.property("custom_error_message", core.serialization.string().optional()),
 });
 
 export declare namespace GuardrailsConfig {
     export interface Raw {
         type: "gateway-guardrails-config";
-        rules: GuardrailsRule.Raw[];
+        name: string;
+        when: GuardrailsWhen.Raw;
+        llm_input_guardrails: string[];
+        llm_output_guardrails: string[];
+        mcp_tool_pre_invoke_guardrails: string[];
+        mcp_tool_post_invoke_guardrails: string[];
+        custom_error_message?: string | null;
     }
 }

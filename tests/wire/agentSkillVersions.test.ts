@@ -27,6 +27,16 @@ describe("AgentSkillVersionsClient", () => {
                     ml_repo_id: "ml_repo_id",
                     agent_skill_id: "agent_skill_id",
                     usage_code_snippets: [{ display_name: "display_name", language: "language", code: "code" }],
+                    current_status: {
+                        state: "PUBLISHED",
+                        display_name: "display_name",
+                        is_terminal_state: true,
+                        type: "success",
+                    },
+                    version_statuses: [
+                        { state: "PUBLISHED", display_name: "display_name", is_terminal_state: true, type: "success" },
+                    ],
+                    scan_result: { findings_count: 1.1 },
                 },
             ],
             pagination: { total: 100, offset: 0, limit: 10 },
@@ -72,6 +82,23 @@ describe("AgentSkillVersionsClient", () => {
                             code: "code",
                         },
                     ],
+                    currentStatus: {
+                        state: "PUBLISHED",
+                        displayName: "display_name",
+                        isTerminalState: true,
+                        type: "success",
+                    },
+                    versionStatuses: [
+                        {
+                            state: "PUBLISHED",
+                            displayName: "display_name",
+                            isTerminalState: true,
+                            type: "success",
+                        },
+                    ],
+                    scanResult: {
+                        findingsCount: 1.1,
+                    },
                 },
             ],
             pagination: {
@@ -118,6 +145,28 @@ describe("AgentSkillVersionsClient", () => {
                 ml_repo_id: "ml_repo_id",
                 agent_skill_id: "agent_skill_id",
                 usage_code_snippets: [{ display_name: "display_name", language: "language", code: "code" }],
+                current_status: {
+                    state: "PUBLISHED",
+                    transition: "WAITING_FOR_REVIEW",
+                    display_name: "display_name",
+                    is_terminal_state: true,
+                    type: "success",
+                    reason: "MANUAL",
+                    message: "message",
+                    updated_by_subject: { subjectId: "subjectId", subjectType: "user" },
+                    created_at: "2024-01-15T09:30:00Z",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+                version_statuses: [
+                    { state: "PUBLISHED", display_name: "display_name", is_terminal_state: true, type: "success" },
+                ],
+                scan_result: {
+                    status: "clean",
+                    max_severity: "INFO",
+                    findings_count: 1.1,
+                    block_on_severity: "INFO",
+                    scanned_at: "2024-01-15T09:30:00Z",
+                },
             },
         };
 
@@ -167,6 +216,36 @@ describe("AgentSkillVersionsClient", () => {
                         code: "code",
                     },
                 ],
+                currentStatus: {
+                    state: "PUBLISHED",
+                    transition: "WAITING_FOR_REVIEW",
+                    displayName: "display_name",
+                    isTerminalState: true,
+                    type: "success",
+                    reason: "MANUAL",
+                    message: "message",
+                    updatedBySubject: {
+                        subjectId: "subjectId",
+                        subjectType: "user",
+                    },
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                versionStatuses: [
+                    {
+                        state: "PUBLISHED",
+                        displayName: "display_name",
+                        isTerminalState: true,
+                        type: "success",
+                    },
+                ],
+                scanResult: {
+                    status: "clean",
+                    maxSeverity: "INFO",
+                    findingsCount: 1.1,
+                    blockOnSeverity: "INFO",
+                    scannedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
             },
         });
     });
@@ -225,5 +304,522 @@ describe("AgentSkillVersionsClient", () => {
         await expect(async () => {
             return await client.agentSkillVersions.delete("agent_skill_version_id");
         }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("get_status (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = {
+            data: [
+                {
+                    state: "PUBLISHED",
+                    transition: "WAITING_FOR_REVIEW",
+                    display_name: "display_name",
+                    is_terminal_state: true,
+                    type: "success",
+                    reason: "MANUAL",
+                    message: "message",
+                    updated_by_subject: { subjectId: "subjectId", subjectType: "user" },
+                    created_at: "2024-01-15T09:30:00Z",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/agent-skill-versions/agent_skill_version_id/status")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.agentSkillVersions.getStatus("agent_skill_version_id");
+        expect(response).toEqual({
+            data: [
+                {
+                    state: "PUBLISHED",
+                    transition: "WAITING_FOR_REVIEW",
+                    displayName: "display_name",
+                    isTerminalState: true,
+                    type: "success",
+                    reason: "MANUAL",
+                    message: "message",
+                    updatedBySubject: {
+                        subjectId: "subjectId",
+                        subjectType: "user",
+                    },
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+            ],
+        });
+    });
+
+    test("get_status (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/agent-skill-versions/agent_skill_version_id/status")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.getStatus("agent_skill_version_id");
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("get_scan_report (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { data: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/agent-skill-versions/agent_skill_version_id/scan-report")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.agentSkillVersions.getScanReport("agent_skill_version_id");
+        expect(response).toEqual({
+            data: {
+                key: "value",
+            },
+        });
+    });
+
+    test("get_scan_report (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/agent-skill-versions/agent_skill_version_id/scan-report")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.getScanReport("agent_skill_version_id");
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("certify (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            state: "PUBLISHED",
+            transition: "WAITING_FOR_REVIEW",
+            display_name: "display_name",
+            is_terminal_state: true,
+            type: "success",
+            reason: "MANUAL",
+            message: "message",
+            updated_by_subject: {
+                subjectId: "subjectId",
+                subjectType: "user",
+                subjectSlug: "subjectSlug",
+                subjectDisplayName: "subjectDisplayName",
+                subjectPatName: "subjectPatName",
+                subjectControllerName: "subjectControllerName",
+                subjectExternalIdentitySlug: "subjectExternalIdentitySlug",
+            },
+            created_at: "2024-01-15T09:30:00Z",
+            updated_at: "2024-01-15T09:30:00Z",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/certify")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.agentSkillVersions.certify("agent_skill_version_id", {});
+        expect(response).toEqual({
+            state: "PUBLISHED",
+            transition: "WAITING_FOR_REVIEW",
+            displayName: "display_name",
+            isTerminalState: true,
+            type: "success",
+            reason: "MANUAL",
+            message: "message",
+            updatedBySubject: {
+                subjectId: "subjectId",
+                subjectType: "user",
+                subjectSlug: "subjectSlug",
+                subjectDisplayName: "subjectDisplayName",
+                subjectPatName: "subjectPatName",
+                subjectControllerName: "subjectControllerName",
+                subjectExternalIdentitySlug: "subjectExternalIdentitySlug",
+            },
+            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+        });
+    });
+
+    test("certify (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/certify")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.certify("agent_skill_version_id", {});
+        }).rejects.toThrow(TrueFoundry.BadRequestError);
+    });
+
+    test("certify (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/certify")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.certify("agent_skill_version_id", {});
+        }).rejects.toThrow(TrueFoundry.ForbiddenError);
+    });
+
+    test("certify (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/certify")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.certify("agent_skill_version_id", {});
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("certify (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/certify")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.certify("agent_skill_version_id", {});
+        }).rejects.toThrow(TrueFoundry.ConflictError);
+    });
+
+    test("reject (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            state: "PUBLISHED",
+            transition: "WAITING_FOR_REVIEW",
+            display_name: "display_name",
+            is_terminal_state: true,
+            type: "success",
+            reason: "MANUAL",
+            message: "message",
+            updated_by_subject: {
+                subjectId: "subjectId",
+                subjectType: "user",
+                subjectSlug: "subjectSlug",
+                subjectDisplayName: "subjectDisplayName",
+                subjectPatName: "subjectPatName",
+                subjectControllerName: "subjectControllerName",
+                subjectExternalIdentitySlug: "subjectExternalIdentitySlug",
+            },
+            created_at: "2024-01-15T09:30:00Z",
+            updated_at: "2024-01-15T09:30:00Z",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/reject")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.agentSkillVersions.reject("agent_skill_version_id", {});
+        expect(response).toEqual({
+            state: "PUBLISHED",
+            transition: "WAITING_FOR_REVIEW",
+            displayName: "display_name",
+            isTerminalState: true,
+            type: "success",
+            reason: "MANUAL",
+            message: "message",
+            updatedBySubject: {
+                subjectId: "subjectId",
+                subjectType: "user",
+                subjectSlug: "subjectSlug",
+                subjectDisplayName: "subjectDisplayName",
+                subjectPatName: "subjectPatName",
+                subjectControllerName: "subjectControllerName",
+                subjectExternalIdentitySlug: "subjectExternalIdentitySlug",
+            },
+            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+        });
+    });
+
+    test("reject (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/reject")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.reject("agent_skill_version_id", {});
+        }).rejects.toThrow(TrueFoundry.BadRequestError);
+    });
+
+    test("reject (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/reject")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.reject("agent_skill_version_id", {});
+        }).rejects.toThrow(TrueFoundry.ForbiddenError);
+    });
+
+    test("reject (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/reject")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.reject("agent_skill_version_id", {});
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("reject (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/reject")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.reject("agent_skill_version_id", {});
+        }).rejects.toThrow(TrueFoundry.ConflictError);
+    });
+
+    test("scan (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = {
+            state: "PUBLISHED",
+            transition: "WAITING_FOR_REVIEW",
+            display_name: "display_name",
+            is_terminal_state: true,
+            type: "success",
+            reason: "MANUAL",
+            message: "message",
+            updated_by_subject: {
+                subjectId: "subjectId",
+                subjectType: "user",
+                subjectSlug: "subjectSlug",
+                subjectDisplayName: "subjectDisplayName",
+                subjectPatName: "subjectPatName",
+                subjectControllerName: "subjectControllerName",
+                subjectExternalIdentitySlug: "subjectExternalIdentitySlug",
+            },
+            created_at: "2024-01-15T09:30:00Z",
+            updated_at: "2024-01-15T09:30:00Z",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/scans")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.agentSkillVersions.scan("agent_skill_version_id");
+        expect(response).toEqual({
+            state: "PUBLISHED",
+            transition: "WAITING_FOR_REVIEW",
+            displayName: "display_name",
+            isTerminalState: true,
+            type: "success",
+            reason: "MANUAL",
+            message: "message",
+            updatedBySubject: {
+                subjectId: "subjectId",
+                subjectType: "user",
+                subjectSlug: "subjectSlug",
+                subjectDisplayName: "subjectDisplayName",
+                subjectPatName: "subjectPatName",
+                subjectControllerName: "subjectControllerName",
+                subjectExternalIdentitySlug: "subjectExternalIdentitySlug",
+            },
+            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+        });
+    });
+
+    test("scan (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/scans")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.scan("agent_skill_version_id");
+        }).rejects.toThrow(TrueFoundry.BadRequestError);
+    });
+
+    test("scan (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/scans")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.scan("agent_skill_version_id");
+        }).rejects.toThrow(TrueFoundry.ForbiddenError);
+    });
+
+    test("scan (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/scans")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.scan("agent_skill_version_id");
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("scan (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/agent-skill-versions/agent_skill_version_id/scans")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentSkillVersions.scan("agent_skill_version_id");
+        }).rejects.toThrow(TrueFoundry.ConflictError);
     });
 });

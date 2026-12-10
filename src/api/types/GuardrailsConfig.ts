@@ -8,9 +8,20 @@ import type * as TrueFoundry from "../index.js";
 export interface GuardrailsConfig {
     /**
      * +value=gateway-guardrails-config
-     * +sort=2
+     * +sort=1
      */
     type: "gateway-guardrails-config";
-    /** List of guardrail rules */
-    rules: TrueFoundry.GuardrailsRule[];
+    /** Unique name for this guardrails configuration */
+    name: string;
+    when: TrueFoundry.GuardrailsWhen;
+    /** Guardrail selectors of the guardrails to apply to the input (format: groupName/guardrailName) */
+    llmInputGuardrails: string[];
+    /** Guardrail selectors of the guardrails to apply to the output (format: groupName/guardrailName) */
+    llmOutputGuardrails: string[];
+    /** Guardrail selectors of the guardrails to apply to the MCP tool pre invoke (format: groupName/guardrailName) */
+    mcpToolPreInvokeGuardrails: string[];
+    /** Guardrail selectors of the guardrails to apply to the MCP tool post invoke (format: groupName/guardrailName) */
+    mcpToolPostInvokeGuardrails: string[];
+    /** Optional message returned to the client when a guardrail in this config blocks a request. Supported placeholders: {{guardrail_message}} (default guardrail failure detail), {{failed_guardrails}} (comma-separated list of the guardrails that failed). */
+    customErrorMessage?: string;
 }

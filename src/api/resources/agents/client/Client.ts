@@ -37,7 +37,8 @@ export class AgentsClient {
      * @example
      *     await client.agents.list({
      *         limit: 10,
-     *         offset: 0
+     *         offset: 0,
+     *         filter: "{\"op\":\"and\",\"values\":[{\"field\":\"source\",\"op\":\"EQUAL\",\"value\":\"truefoundry\"}]}"
      *     })
      */
     public async list(
@@ -48,7 +49,7 @@ export class AgentsClient {
             async (
                 request: TrueFoundry.ListAgentsRequest,
             ): Promise<core.WithRawResponse<TrueFoundry.ListAgentsResponse>> => {
-                const { limit = 100, offset = 0, name, namePrefix, type: type_, attributes } = request;
+                const { limit = 100, offset = 0, name, namePrefix, type: type_, filter, attributes } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     offset,
@@ -63,6 +64,7 @@ export class AgentsClient {
                                   omitUndefined: true,
                               })
                             : undefined,
+                    filter,
                     attributes: attributes !== undefined ? toJson(attributes) : undefined,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -136,8 +138,15 @@ export class AgentsClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -159,11 +168,11 @@ export class AgentsClient {
      * @example
      *     await client.agents.createOrUpdate({
      *         manifest: {
-     *             type: "truefoundry-agent",
+     *             type: "agent/remote",
      *             name: "name",
      *             description: "description",
-     *             model: {
-     *                 name: "name"
+     *             proxyViaGateway: {
+     *                 enabled: true
      *             }
      *         }
      *     })
@@ -310,7 +319,7 @@ export class AgentsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/agents/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/agents/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -395,7 +404,7 @@ export class AgentsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/agents/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/agents/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -460,7 +469,7 @@ export class AgentsClient {
     }
 
     /**
-     * Returns the stored TrueFoundry-backed token for the agent's linked identity. Only valid for agents whose identity is TrueFoundry-backed. Requires manage access on the agent since the token authenticates as it. Use the create-token endpoint to issue one.
+     * Returns the stored TrueFoundry-backed token for the agent's linked identity. Only valid for agents whose identity is TrueFoundry-backed. Refuses when the agent is blocked. Requires manage access on the agent since the token authenticates as it. Use the create-token endpoint to issue one.
      *
      * @param {string} id - System-generated agent ID.
      * @param {AgentsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -496,7 +505,7 @@ export class AgentsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/agents/${core.url.encodePathParam(id)}/token`,
+                `api/svc/v1/agents/${core.url.encodePathParam(id, errors.TrueFoundryError)}/token`,
             ),
             method: "GET",
             headers: _headers,
@@ -570,7 +579,7 @@ export class AgentsClient {
     }
 
     /**
-     * Issues a new TrueFoundry-backed token for the agent's linked identity. Fails with 409 when a valid token already exists — use the get-token endpoint to retrieve it. An expired token is replaced by a new one. An optional expirationDate (yyyy-mm-dd) sets the token's expiry; the identity manifest is not modified. Requires manage access on the agent since the token authenticates as it.
+     * Issues a new TrueFoundry-backed token for the agent's linked identity. Fails with 409 when a valid token already exists — use the get-token endpoint to retrieve it. An expired token is replaced by a new one. An optional expirationDate (yyyy-mm-dd) sets the token's expiry; the identity manifest is not modified. Refuses when the agent is blocked. Requires manage access on the agent since the token authenticates as it.
      *
      * @param {string} id - System-generated agent ID.
      * @param {TrueFoundry.CreateAgentIdentityTokenRequest} request
@@ -610,7 +619,7 @@ export class AgentsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/agents/${core.url.encodePathParam(id)}/token`,
+                `api/svc/v1/agents/${core.url.encodePathParam(id, errors.TrueFoundryError)}/token`,
             ),
             method: "POST",
             headers: _headers,
@@ -711,7 +720,7 @@ export class AgentsClient {
     }
 
     /**
-     * Regenerates the TrueFoundry-backed token for the agent's linked identity. The old token remains valid for the specified grace period. Fails when a previous token is still in its grace window. An optional expirationDate (yyyy-mm-dd) sets the new token's expiry; the identity manifest is not modified. Requires manage access on the agent since the token authenticates as it.
+     * Regenerates the TrueFoundry-backed token for the agent's linked identity. The old token remains valid for the specified grace period. Fails when a previous token is still in its grace window. An optional expirationDate (yyyy-mm-dd) sets the new token's expiry; the identity manifest is not modified. Refuses when the agent is blocked. Requires manage access on the agent since the token authenticates as it.
      *
      * @param {string} id - System-generated agent ID.
      * @param {TrueFoundry.RegenerateAgentIdentityTokenRequest} request
@@ -753,7 +762,7 @@ export class AgentsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/agents/${core.url.encodePathParam(id)}/regenerate-token`,
+                `api/svc/v1/agents/${core.url.encodePathParam(id, errors.TrueFoundryError)}/regenerate-token`,
             ),
             method: "POST",
             headers: _headers,
@@ -842,5 +851,134 @@ export class AgentsClient {
             "POST",
             "/api/svc/v1/agents/{id}/regenerate-token",
         );
+    }
+
+    /**
+     * Update `state` for an agent (`state`: active or blocked).
+     *
+     * @param {string} id - System-generated agent ID.
+     * @param {TrueFoundry.UpdateAgentStateRequest} request
+     * @param {AgentsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.BadRequestError}
+     * @throws {@link TrueFoundry.UnauthorizedError}
+     * @throws {@link TrueFoundry.ForbiddenError}
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link TrueFoundry.InternalServerError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.agents.updateState("jqfwg345gi25n5ju2yz5iz6m", {
+     *         state: "active"
+     *     })
+     */
+    public updateState(
+        id: string,
+        request: TrueFoundry.UpdateAgentStateRequest,
+        requestOptions?: AgentsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.GetAgentEntityResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__updateState(id, request, requestOptions));
+    }
+
+    private async __updateState(
+        id: string,
+        request: TrueFoundry.UpdateAgentStateRequest,
+        requestOptions?: AgentsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.GetAgentEntityResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/agents/${core.url.encodePathParam(id, errors.TrueFoundryError)}/state`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.UpdateAgentStateRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    omitUndefined: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.GetAgentEntityResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new TrueFoundry.BadRequestError(_response.error.body, _response.rawResponse);
+                case 401:
+                    throw new TrueFoundry.UnauthorizedError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new TrueFoundry.ForbiddenError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                case 500:
+                    throw new TrueFoundry.InternalServerError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/api/svc/v1/agents/{id}/state");
     }
 }

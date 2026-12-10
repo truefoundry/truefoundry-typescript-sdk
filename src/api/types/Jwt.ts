@@ -11,4 +11,6 @@ export interface Jwt {
     tokenType: TrueFoundry.JwtTokenType;
     createdAt: Date;
     updatedAt: Date;
+    /** Last authentication time for this specific token. Null until the first access event lands. */
+    lastAccessedAt?: Date | null;
 }

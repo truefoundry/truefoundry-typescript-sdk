@@ -33,9 +33,9 @@ export class InternalClient {
     protected _clusters: ClustersClient | undefined;
     protected _deployments: DeploymentsClient | undefined;
     protected _applications: ApplicationsClient | undefined;
+    protected _artifactVersions: ArtifactVersionsClient | undefined;
     protected _metrics: MetricsClient | undefined;
     protected _vcs: VcsClient | undefined;
-    protected _artifactVersions: ArtifactVersionsClient | undefined;
     protected _dockerRegistries: DockerRegistriesClient | undefined;
     protected _workflows: WorkflowsClient | undefined;
     protected _buildLogs: BuildLogsClient | undefined;
@@ -64,16 +64,16 @@ export class InternalClient {
         return (this._applications ??= new ApplicationsClient(this._options));
     }
 
+    public get artifactVersions(): ArtifactVersionsClient {
+        return (this._artifactVersions ??= new ArtifactVersionsClient(this._options));
+    }
+
     public get metrics(): MetricsClient {
         return (this._metrics ??= new MetricsClient(this._options));
     }
 
     public get vcs(): VcsClient {
         return (this._vcs ??= new VcsClient(this._options));
-    }
-
-    public get artifactVersions(): ArtifactVersionsClient {
-        return (this._artifactVersions ??= new ArtifactVersionsClient(this._options));
     }
 
     public get dockerRegistries(): DockerRegistriesClient {
@@ -132,7 +132,7 @@ export class InternalClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/fqn/${core.url.encodePathParam(type)}`,
+                `api/svc/v1/fqn/${core.url.encodePathParam(type, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,

@@ -4,7 +4,7 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { AnthropicIntegrations } from "./AnthropicIntegrations.js";
-import { AnthropicKeyAuth } from "./AnthropicKeyAuth.js";
+import { AnthropicProviderAccountAuthData } from "./AnthropicProviderAccountAuthData.js";
 import { Collaborator } from "./Collaborator.js";
 import { OwnedBy } from "./OwnedBy.js";
 
@@ -14,7 +14,7 @@ export const AnthropicProviderAccount: core.serialization.ObjectSchema<
 > = core.serialization.object({
     type: core.serialization.stringLiteral("provider-account/anthropic"),
     name: core.serialization.string(),
-    authData: core.serialization.property("auth_data", AnthropicKeyAuth.optional()),
+    authData: core.serialization.property("auth_data", AnthropicProviderAccountAuthData.optional()),
     baseUrl: core.serialization.property("base_url", core.serialization.string().optional()),
     integrations: core.serialization.list(AnthropicIntegrations).optional(),
     collaborators: core.serialization.list(Collaborator).optional(),
@@ -26,7 +26,7 @@ export declare namespace AnthropicProviderAccount {
     export interface Raw {
         type: "provider-account/anthropic";
         name: string;
-        auth_data?: AnthropicKeyAuth.Raw | null;
+        auth_data?: AnthropicProviderAccountAuthData.Raw | null;
         base_url?: string | null;
         integrations?: AnthropicIntegrations.Raw[] | null;
         collaborators?: Collaborator.Raw[] | null;

@@ -13,6 +13,8 @@ export const BudgetV2WhenTenantScoped: core.serialization.ObjectSchema<
     subjects: BudgetV2SubjectsTenantScoped.optional(),
     models: BudgetV2InNotInFilter.optional(),
     providerAccounts: core.serialization.property("provider_accounts", BudgetV2InNotInFilter.optional()),
+    virtualModels: core.serialization.property("virtual_models", BudgetV2InNotInFilter.optional()),
+    virtualProviderAccounts: core.serialization.property("virtual_provider_accounts", BudgetV2InNotInFilter.optional()),
     metadata: core.serialization.record(core.serialization.string(), BudgetV2InNotInFilter).optional(),
 });
 
@@ -21,6 +23,8 @@ export declare namespace BudgetV2WhenTenantScoped {
         subjects?: BudgetV2SubjectsTenantScoped.Raw | null;
         models?: BudgetV2InNotInFilter.Raw | null;
         provider_accounts?: BudgetV2InNotInFilter.Raw | null;
+        virtual_models?: BudgetV2InNotInFilter.Raw | null;
+        virtual_provider_accounts?: BudgetV2InNotInFilter.Raw | null;
         metadata?: Record<string, BudgetV2InNotInFilter.Raw> | null;
     }
 }

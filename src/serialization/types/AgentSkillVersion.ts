@@ -4,6 +4,8 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { AgentSkillManifest } from "./AgentSkillManifest.js";
+import { AgentSkillVersionScanResult } from "./AgentSkillVersionScanResult.js";
+import { AgentSkillVersionStatus } from "./AgentSkillVersionStatus.js";
 import { Subject } from "./Subject.js";
 import { UsageCodeSnippet } from "./UsageCodeSnippet.js";
 
@@ -23,6 +25,12 @@ export const AgentSkillVersion: core.serialization.ObjectSchema<
         "usage_code_snippets",
         core.serialization.list(UsageCodeSnippet).optional(),
     ),
+    currentStatus: core.serialization.property("current_status", AgentSkillVersionStatus.optional()),
+    versionStatuses: core.serialization.property(
+        "version_statuses",
+        core.serialization.list(AgentSkillVersionStatus).optional(),
+    ),
+    scanResult: core.serialization.property("scan_result", AgentSkillVersionScanResult.optional()),
 });
 
 export declare namespace AgentSkillVersion {
@@ -36,5 +44,8 @@ export declare namespace AgentSkillVersion {
         ml_repo_id: string;
         agent_skill_id: string;
         usage_code_snippets?: UsageCodeSnippet.Raw[] | null;
+        current_status?: AgentSkillVersionStatus.Raw | null;
+        version_statuses?: AgentSkillVersionStatus.Raw[] | null;
+        scan_result?: AgentSkillVersionScanResult.Raw | null;
     }
 }

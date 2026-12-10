@@ -4,21 +4,26 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { AgentSkillManifestSource } from "./AgentSkillManifestSource.js";
-import { BaseArtifactVersion } from "./BaseArtifactVersion.js";
 
 export const AgentSkillManifest: core.serialization.ObjectSchema<
     serializers.AgentSkillManifest.Raw,
     TrueFoundry.AgentSkillManifest
-> = core.serialization
-    .object({
-        type: core.serialization.stringLiteral("agent-skill"),
-        source: AgentSkillManifestSource,
-    })
-    .extend(BaseArtifactVersion);
+> = core.serialization.object({
+    type: core.serialization.stringLiteral("agent-skill"),
+    name: core.serialization.string(),
+    source: AgentSkillManifestSource,
+    mlRepo: core.serialization.property("ml_repo", core.serialization.string()),
+    metadata: core.serialization.record(core.serialization.string(), core.serialization.unknown()),
+    version: core.serialization.number().optional(),
+});
 
 export declare namespace AgentSkillManifest {
-    export interface Raw extends BaseArtifactVersion.Raw {
+    export interface Raw {
         type: "agent-skill";
+        name: string;
         source: AgentSkillManifestSource.Raw;
+        ml_repo: string;
+        metadata: Record<string, unknown>;
+        version?: number | null;
     }
 }

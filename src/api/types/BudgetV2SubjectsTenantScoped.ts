@@ -9,4 +9,5 @@ export interface BudgetV2SubjectsTenantScoped {
     users?: TrueFoundry.BudgetV2InNotInFilter;
     teams?: TrueFoundry.BudgetV2InNotInFilter;
     virtualAccounts?: TrueFoundry.BudgetV2InNotInFilter;
+    agents?: TrueFoundry.BudgetV2InNotInFilter;
 }

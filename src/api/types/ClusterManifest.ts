@@ -24,6 +24,7 @@ export interface ClusterManifest {
     workbenchConfig?: TrueFoundry.ClusterManifestWorkbenchConfig;
     sparkConfig?: TrueFoundry.SparkConfig;
     ingressControllerConfig?: TrueFoundry.IngressControllerConfig;
+    gatewayApiConfig?: TrueFoundry.GatewayApiConfig;
     /** Cluster Integration FQN */
     clusterIntegrationFqn?: string;
     /** Workflow Storage Integration */
@@ -42,4 +43,7 @@ export interface ClusterManifest {
     /** Collaborators who can access this cluster */
     collaborators?: TrueFoundry.Collaborator[];
     ownedBy?: TrueFoundry.OwnedBy;
+    /** IPs and CIDRs this cluster's tfy-agent connects to the control plane from. Applies only to the agent's control-plane calls (NATS credentials, secrets, remotedialer auth). Leave empty to allow any IP. If set, the agent's control-plane calls must come from one of these addresses or they are denied. */
+    allowedIpCidrs?: string[];
+    identityProviderMapping?: TrueFoundry.ClusterIdentityProviderMapping;
 }

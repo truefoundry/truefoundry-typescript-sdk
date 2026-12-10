@@ -5,9 +5,17 @@ import type * as TrueFoundry from "../index.js";
 /**
  * Agent skill version.
  */
-export interface AgentSkillManifest extends TrueFoundry.BaseArtifactVersion {
+export interface AgentSkillManifest {
     /** Type */
     type: "agent-skill";
+    /** Name of the skill. */
+    name: string;
     /** Source */
     source: TrueFoundry.AgentSkillManifestSource;
+    /** Name of the repository. */
+    mlRepo: string;
+    /** Key value metadata. Should be valid JSON. For e.g. `{"business-unit": "sales", "quality": "good", "rating": 4.5}` */
+    metadata: Record<string, unknown>;
+    /** Version of the entity */
+    version?: number;
 }

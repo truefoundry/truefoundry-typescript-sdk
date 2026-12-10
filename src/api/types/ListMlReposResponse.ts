@@ -7,4 +7,6 @@ export interface ListMlReposResponse {
     data: TrueFoundry.MlRepo[];
     /** Pagination Information */
     pagination: TrueFoundry.Pagination;
+    /** Asset totals keyed by asset type. Present when `include_asset_counts` is true. */
+    assetCounts?: Record<string, number | null> | null;
 }

@@ -8,6 +8,8 @@ import { AzureBlobStorage } from "./AzureBlobStorage.js";
 import { AzureContainerRegistry } from "./AzureContainerRegistry.js";
 import { AzureReposIntegration } from "./AzureReposIntegration.js";
 import { AzureVault } from "./AzureVault.js";
+import { MicrosoftCopilotStudio } from "./MicrosoftCopilotStudio.js";
+import { MicrosoftFoundry } from "./MicrosoftFoundry.js";
 
 export const AzureIntegrations: core.serialization.Schema<
     serializers.AzureIntegrations.Raw,
@@ -18,6 +20,8 @@ export const AzureIntegrations: core.serialization.Schema<
     AzureBlobStorage,
     AzureVault,
     AzureReposIntegration,
+    MicrosoftCopilotStudio,
+    MicrosoftFoundry,
 ]);
 
 export declare namespace AzureIntegrations {
@@ -26,5 +30,7 @@ export declare namespace AzureIntegrations {
         | AzureContainerRegistry.Raw
         | AzureBlobStorage.Raw
         | AzureVault.Raw
-        | AzureReposIntegration.Raw;
+        | AzureReposIntegration.Raw
+        | MicrosoftCopilotStudio.Raw
+        | MicrosoftFoundry.Raw;
 }

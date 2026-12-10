@@ -12,7 +12,7 @@ export interface CreatePersonalAccessTokenForUserRequest {
     name: string;
     /** Email of the user in the current tenant who will own the personal access token. */
     userEmail: string;
-    /** Expiration date in ISO format. The token becomes invalid after this date. */
+    /** Expiration date in ISO format. The token becomes invalid after this date. If omitted, the tenant's maximum personal access token expiry is used. */
     expirationDate?: string | null;
     /** Team to attribute this token cost to. The token owner must be a member of this team. */
     teamName?: string | null;

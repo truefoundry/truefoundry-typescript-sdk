@@ -18,6 +18,7 @@ export interface VirtualMcpServerManifest {
     bestEffortMode?: boolean;
     /** List of source MCP servers to include in this virtual server. */
     servers: TrueFoundry.McpServerSource[];
+    toolAccessPolicy?: TrueFoundry.VirtualMcpToolAccessPolicy;
     /** Users and Teams that have access to this Virtual MCP Server */
     collaborators?: TrueFoundry.Collaborator[];
     ownedBy?: TrueFoundry.OwnedBy;

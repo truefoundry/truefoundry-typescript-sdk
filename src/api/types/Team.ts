@@ -6,7 +6,7 @@ export interface Team {
     /** System-generated team ID. */
     id: string;
     /** A short description of the team. */
-    description: string;
+    description?: string;
     /** Tenant the team belongs to. */
     tenantName: string;
     /** System-generated ID of the account that owns the team. */
@@ -19,7 +19,7 @@ export interface Team {
     createdAt: Date;
     /** Timestamp when the team was last updated. */
     updatedAt: Date;
-    /** The team manifest defining name, members, managers, and ownership. */
+    /** The team manifest defining name, managers, and ownership. */
     manifest: TrueFoundry.TeamManifest;
     /** SCIM-related metadata for the team. */
     metadata?: TrueFoundry.TeamMetadata | null;

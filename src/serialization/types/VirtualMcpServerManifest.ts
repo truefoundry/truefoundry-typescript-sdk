@@ -6,6 +6,7 @@ import type * as serializers from "../index.js";
 import { Collaborator } from "./Collaborator.js";
 import { McpServerSource } from "./McpServerSource.js";
 import { OwnedBy } from "./OwnedBy.js";
+import { VirtualMcpToolAccessPolicy } from "./VirtualMcpToolAccessPolicy.js";
 
 export const VirtualMcpServerManifest: core.serialization.ObjectSchema<
     serializers.VirtualMcpServerManifest.Raw,
@@ -17,6 +18,7 @@ export const VirtualMcpServerManifest: core.serialization.ObjectSchema<
     description: core.serialization.string(),
     bestEffortMode: core.serialization.property("best_effort_mode", core.serialization.boolean().optional()),
     servers: core.serialization.list(McpServerSource),
+    toolAccessPolicy: core.serialization.property("tool_access_policy", VirtualMcpToolAccessPolicy.optional()),
     collaborators: core.serialization.list(Collaborator).optional(),
     ownedBy: OwnedBy.optional(),
     tags: core.serialization.record(core.serialization.string(), core.serialization.unknown()).optional(),
@@ -30,6 +32,7 @@ export declare namespace VirtualMcpServerManifest {
         description: string;
         best_effort_mode?: boolean | null;
         servers: McpServerSource.Raw[];
+        tool_access_policy?: VirtualMcpToolAccessPolicy.Raw | null;
         collaborators?: Collaborator.Raw[] | null;
         ownedBy?: OwnedBy.Raw | null;
         tags?: Record<string, unknown> | null;

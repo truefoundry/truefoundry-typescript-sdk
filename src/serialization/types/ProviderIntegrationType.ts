@@ -19,6 +19,8 @@ export const ProviderIntegrationType: core.serialization.Schema<
     "jwt-auth",
     "mcp-server",
     "guardrail-config",
+    "agent-registry",
+    "tfy-otel-collector",
 ]);
 
 export declare namespace ProviderIntegrationType {
@@ -33,5 +35,7 @@ export declare namespace ProviderIntegrationType {
         | "helm-repo"
         | "jwt-auth"
         | "mcp-server"
-        | "guardrail-config";
+        | "guardrail-config"
+        | "agent-registry"
+        | "tfy-otel-collector";
 }

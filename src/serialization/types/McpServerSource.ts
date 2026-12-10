@@ -3,7 +3,6 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
-import { McpServerHeaderOverrideAuth } from "./McpServerHeaderOverrideAuth.js";
 
 export const McpServerSource: core.serialization.ObjectSchema<
     serializers.McpServerSource.Raw,
@@ -14,13 +13,13 @@ export const McpServerSource: core.serialization.ObjectSchema<
         "enabled_tools",
         core.serialization.list(core.serialization.string()).optional(),
     ),
-    authData: core.serialization.property("auth_data", McpServerHeaderOverrideAuth.optional()),
+    toolSlug: core.serialization.property("tool_slug", core.serialization.string().optional()),
 });
 
 export declare namespace McpServerSource {
     export interface Raw {
         name: string;
         enabled_tools?: string[] | null;
-        auth_data?: McpServerHeaderOverrideAuth.Raw | null;
+        tool_slug?: string | null;
     }
 }

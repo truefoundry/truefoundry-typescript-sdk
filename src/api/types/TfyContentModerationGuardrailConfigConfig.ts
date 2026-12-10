@@ -7,8 +7,12 @@ import type * as TrueFoundry from "../index.js";
  * +uiProps={"forwardJsonKey": true}
  */
 export interface TfyContentModerationGuardrailConfigConfig {
-    /** Minimum severity level (0-6) to flag content. Lower values are more restrictive (more content is blocked). 0=Safe, 2=Low risk, 4=Medium risk, 6=High risk */
-    severityThreshold: number;
-    /** Types of harmful content to detect: Hate (hate speech), SelfHarm (self-injury), Sexual (sexual content), Violence (violent content) */
-    categories: TrueFoundry.AzureContentSafetyCategory[];
+    /** Types of harmful content to detect: Hate (hate speech, harassment and threats), SelfHarm (self-injury), Sexual (sexual content), Violence (violent content and instructions for wrongdoing) */
+    categories: TrueFoundry.TfyContentModerationCategory[];
+    /** Score (0-1) at or above which a selected category is flagged. Lower values are more restrictive (more content is blocked). Defaults to 0.5. Category Thresholds under Advanced override it per category. */
+    threshold?: number;
+    /** +uiType=Hidden */
+    severityThreshold?: number;
+    /** Per-category score (0-1) that overrides Threshold for that category. */
+    categoryThresholds?: TrueFoundry.TfyContentModerationGuardrailConfigConfigCategoryThresholds;
 }

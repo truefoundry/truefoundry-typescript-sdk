@@ -4,7 +4,8 @@
  * @example
  *     {
  *         limit: 10,
- *         offset: 0
+ *         offset: 0,
+ *         versionStatuses: "[{\"state\":\"CERTIFIED\",\"transition\":null},{\"state\":\"SCAN_COMPLETED\",\"transition\":null}]"
  *     }
  */
 export interface ListAgentSkillsRequest {
@@ -20,4 +21,8 @@ export interface ListAgentSkillsRequest {
     name?: string | null;
     /** Whether to include agent skills that have no versions. */
     includeEmptyAgentSkills?: boolean | null;
+    /** JSON-encoded array of `{ state, transition }` pairs; `transition` is required and may be null. Keeps skills whose absolute latest committed version current status equals at least one pair. Omit to skip this filter. */
+    versionStatuses?: string | null;
+    /** When true (default) and `version_statuses` is omitted, and the tenant disallows uncertified downloads, only skills whose latest version is CERTIFIED are returned. Ignored when `version_statuses` is provided (registry status filtering). */
+    downloadableOnly?: boolean | null;
 }

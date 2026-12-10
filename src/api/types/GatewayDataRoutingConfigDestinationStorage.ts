@@ -7,4 +7,6 @@ export interface GatewayDataRoutingConfigDestinationStorage {
     storage: TrueFoundry.GatewayDataRoutingConfigDestinationStorageStorage;
     /** Number of days to retain traces (this does not affect metrics storage) */
     tracesRetentionPeriodDays?: number;
+    /** Number of days to retain metrics (this does not affect traces storage) */
+    metricsRetentionPeriodDays?: number;
 }

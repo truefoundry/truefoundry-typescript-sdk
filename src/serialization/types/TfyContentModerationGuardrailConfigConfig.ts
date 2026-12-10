@@ -3,19 +3,27 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
-import { AzureContentSafetyCategory } from "./AzureContentSafetyCategory.js";
+import { TfyContentModerationCategory } from "./TfyContentModerationCategory.js";
+import { TfyContentModerationGuardrailConfigConfigCategoryThresholds } from "./TfyContentModerationGuardrailConfigConfigCategoryThresholds.js";
 
 export const TfyContentModerationGuardrailConfigConfig: core.serialization.ObjectSchema<
     serializers.TfyContentModerationGuardrailConfigConfig.Raw,
     TrueFoundry.TfyContentModerationGuardrailConfigConfig
 > = core.serialization.object({
-    severityThreshold: core.serialization.property("severity_threshold", core.serialization.number()),
-    categories: core.serialization.list(AzureContentSafetyCategory),
+    categories: core.serialization.list(TfyContentModerationCategory),
+    threshold: core.serialization.number().optional(),
+    severityThreshold: core.serialization.property("severity_threshold", core.serialization.number().optional()),
+    categoryThresholds: core.serialization.property(
+        "category_thresholds",
+        TfyContentModerationGuardrailConfigConfigCategoryThresholds.optional(),
+    ),
 });
 
 export declare namespace TfyContentModerationGuardrailConfigConfig {
     export interface Raw {
-        severity_threshold: number;
-        categories: AzureContentSafetyCategory.Raw[];
+        categories: TfyContentModerationCategory.Raw[];
+        threshold?: number | null;
+        severity_threshold?: number | null;
+        category_thresholds?: TfyContentModerationGuardrailConfigConfigCategoryThresholds.Raw | null;
     }
 }

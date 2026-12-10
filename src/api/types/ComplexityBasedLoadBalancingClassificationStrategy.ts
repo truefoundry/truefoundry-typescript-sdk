@@ -7,4 +7,6 @@ import type * as TrueFoundry from "../index.js";
  */
 export type ComplexityBasedLoadBalancingClassificationStrategy =
     | TrueFoundry.HeuristicClassificationStrategy
-    | TrueFoundry.LlmClassificationStrategy;
+    | TrueFoundry.LlmClassificationStrategy
+    | TrueFoundry.CustomClassificationStrategy
+    | TrueFoundry.DecisionClassificationStrategy;

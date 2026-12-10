@@ -5,7 +5,6 @@ import * as core from "../../core/index.js";
 import * as serializers from "../index.js";
 import { Agent } from "./Agent.js";
 import { AgentChannel } from "./AgentChannel.js";
-import { AgentIdentity } from "./AgentIdentity.js";
 import { AgentSkillVersion } from "./AgentSkillVersion.js";
 import { AlertConfigEntity } from "./AlertConfigEntity.js";
 import { ArtifactVersion } from "./ArtifactVersion.js";
@@ -17,7 +16,7 @@ import { ExternalIdentityProvider } from "./ExternalIdentityProvider.js";
 import { GatewayBudget } from "./GatewayBudget.js";
 import { GatewayConfiguration } from "./GatewayConfiguration.js";
 import { GatewayInstallation } from "./GatewayInstallation.js";
-import { McpServer } from "./McpServer.js";
+import { McpServerV2 } from "./McpServerV2.js";
 import { MlRepo } from "./MlRepo.js";
 import { ModelVersion } from "./ModelVersion.js";
 import { Policy } from "./Policy.js";
@@ -50,10 +49,9 @@ export const TrueFoundryApplyResponseData: core.serialization.Schema<
     Agent,
     Environment,
     TracingProject,
-    McpServer,
+    McpServerV2,
     RoleBinding,
     SecretGroup,
-    AgentIdentity,
     ExternalIdentityProvider,
     GatewayInstallation,
     GatewayBudget,
@@ -82,10 +80,9 @@ export declare namespace TrueFoundryApplyResponseData {
         | Agent.Raw
         | Environment.Raw
         | TracingProject.Raw
-        | McpServer.Raw
+        | McpServerV2.Raw
         | RoleBinding.Raw
         | SecretGroup.Raw
-        | AgentIdentity.Raw
         | ExternalIdentityProvider.Raw
         | GatewayInstallation.Raw
         | GatewayBudget.Raw

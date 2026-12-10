@@ -22,6 +22,10 @@ export const SpanFieldFilterSpanFieldName: core.serialization.Schema<
     "scopeName",
     "environment",
     "feedbacks",
+    "tfyActorSlug",
+    "tfyActorType",
+    "clientApp",
+    "clientAppVersion",
 ]);
 
 export declare namespace SpanFieldFilterSpanFieldName {
@@ -39,5 +43,9 @@ export declare namespace SpanFieldFilterSpanFieldName {
         | "tag"
         | "scopeName"
         | "environment"
-        | "feedbacks";
+        | "feedbacks"
+        | "tfyActorSlug"
+        | "tfyActorType"
+        | "clientApp"
+        | "clientAppVersion";
 }

@@ -21,10 +21,9 @@ export type TrueFoundryApplyResponseData =
     | TrueFoundry.Agent
     | TrueFoundry.Environment
     | TrueFoundry.TracingProject
-    | TrueFoundry.McpServer
+    | TrueFoundry.McpServerV2
     | TrueFoundry.RoleBinding
     | TrueFoundry.SecretGroup
-    | TrueFoundry.AgentIdentity
     | TrueFoundry.ExternalIdentityProvider
     | TrueFoundry.GatewayInstallation
     | TrueFoundry.GatewayBudget

@@ -3,6 +3,7 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { JobAlert } from "./JobAlert.js";
 import { SparkJobDriverConfig } from "./SparkJobDriverConfig.js";
 import { SparkJobEntrypoint } from "./SparkJobEntrypoint.js";
 import { SparkJobExecutorConfig } from "./SparkJobExecutorConfig.js";
@@ -29,6 +30,7 @@ export const SparkJob: core.serialization.ObjectSchema<serializers.SparkJob.Raw,
         mounts: core.serialization.list(VolumeMount).optional(),
         retries: core.serialization.number().optional(),
         serviceAccount: core.serialization.property("service_account", core.serialization.string().optional()),
+        alerts: core.serialization.list(JobAlert).optional(),
         workspaceFqn: core.serialization.property("workspace_fqn", core.serialization.string().optional()),
     });
 
@@ -46,6 +48,7 @@ export declare namespace SparkJob {
         mounts?: VolumeMount.Raw[] | null;
         retries?: number | null;
         service_account?: string | null;
+        alerts?: JobAlert.Raw[] | null;
         workspace_fqn?: string | null;
     }
 }

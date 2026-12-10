@@ -3,11 +3,13 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { ClusterIdentityProviderMapping } from "./ClusterIdentityProviderMapping.js";
 import { ClusterManifestClusterType } from "./ClusterManifestClusterType.js";
 import { ClusterManifestMonitoring } from "./ClusterManifestMonitoring.js";
 import { ClusterManifestNodeLabelKeys } from "./ClusterManifestNodeLabelKeys.js";
 import { ClusterManifestWorkbenchConfig } from "./ClusterManifestWorkbenchConfig.js";
 import { Collaborator } from "./Collaborator.js";
+import { GatewayApiConfig } from "./GatewayApiConfig.js";
 import { IngressControllerConfig } from "./IngressControllerConfig.js";
 import { Nodepool } from "./Nodepool.js";
 import { OwnedBy } from "./OwnedBy.js";
@@ -36,6 +38,7 @@ export const ClusterManifest: core.serialization.ObjectSchema<
         "ingress_controller_config",
         IngressControllerConfig.optional(),
     ),
+    gatewayApiConfig: core.serialization.property("gateway_api_config", GatewayApiConfig.optional()),
     clusterIntegrationFqn: core.serialization.property(
         "cluster_integration_fqn",
         core.serialization.string().optional(),
@@ -51,6 +54,14 @@ export const ClusterManifest: core.serialization.ObjectSchema<
     nodeLabelKeys: core.serialization.property("node_label_keys", ClusterManifestNodeLabelKeys.optional()),
     collaborators: core.serialization.list(Collaborator).optional(),
     ownedBy: OwnedBy.optional(),
+    allowedIpCidrs: core.serialization.property(
+        "allowed_ip_cidrs",
+        core.serialization.list(core.serialization.string()).optional(),
+    ),
+    identityProviderMapping: core.serialization.property(
+        "identity_provider_mapping",
+        ClusterIdentityProviderMapping.optional(),
+    ),
 });
 
 export declare namespace ClusterManifest {
@@ -65,11 +76,14 @@ export declare namespace ClusterManifest {
         workbench_config?: ClusterManifestWorkbenchConfig.Raw | null;
         spark_config?: SparkConfig.Raw | null;
         ingress_controller_config?: IngressControllerConfig.Raw | null;
+        gateway_api_config?: GatewayApiConfig.Raw | null;
         cluster_integration_fqn?: string | null;
         workflow_storage_integration_fqn?: string | null;
         supported_nodepools?: Nodepool.Raw[] | null;
         node_label_keys?: ClusterManifestNodeLabelKeys.Raw | null;
         collaborators?: Collaborator.Raw[] | null;
         ownedBy?: OwnedBy.Raw | null;
+        allowed_ip_cidrs?: string[] | null;
+        identity_provider_mapping?: ClusterIdentityProviderMapping.Raw | null;
     }
 }

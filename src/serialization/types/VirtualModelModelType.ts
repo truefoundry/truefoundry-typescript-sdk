@@ -18,6 +18,9 @@ export const VirtualModelModelType: core.serialization.Schema<
     "text_to_speech",
     "image",
     "responses",
+    "video",
+    "decision",
+    "ocr",
 ]);
 
 export declare namespace VirtualModelModelType {
@@ -31,5 +34,8 @@ export declare namespace VirtualModelModelType {
         | "audio_translation"
         | "text_to_speech"
         | "image"
-        | "responses";
+        | "responses"
+        | "video"
+        | "decision"
+        | "ocr";
 }

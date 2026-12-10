@@ -10,10 +10,10 @@ export interface MicrosoftFoundryProviderAccount {
     type: "provider-account/microsoft-foundry";
     /** The name of the Microsoft Foundry model account */
     name: string;
-    /** The classic Azure OpenAI endpoint, e.g. https://{resource-name}.openai.azure.com (the /openai or /openai/v1 suffix is optional and stripped automatically). Provide this, the project endpoint below, or both. */
-    openaiEndpoint?: string;
-    /** The Microsoft Foundry project endpoint, e.g. https://{resource-name}.services.ai.azure.com/api/projects/{project-name}. Provide this, the Azure OpenAI endpoint above, or both. */
-    projectEndpoint?: string;
+    /** The classic Azure OpenAI endpoint, e.g. https://{resource-name}.openai.azure.com (the /openai or /openai/v1 suffix is optional and stripped automatically). */
+    openaiEndpoint: string;
+    /** The Microsoft Foundry project endpoint, e.g. https://{resource-name}.services.ai.azure.com/api/projects/{project-name}. */
+    projectEndpoint: string;
     /** Azure authentication credentials */
     authData: TrueFoundry.MicrosoftFoundryProviderAccountAuthData;
     /** List of integrations that are associated with this model account. Populate by fetching deployed models from Azure, then reviewing and selecting which ones to add. */

@@ -17,6 +17,7 @@ export const CrowdStrikeAidrGuardrailConfig: core.serialization.ObjectSchema<
     type: core.serialization.stringLiteral("integration/guardrail-config/crowdstrike-aidr"),
     authData: core.serialization.property("auth_data", CrowdStrikeAidrKeyAuth),
     operation: CrowdStrikeAidrGuardrailConfigOperation,
+    enforceOnDetection: core.serialization.property("enforce_on_detection", core.serialization.boolean().optional()),
     priority: core.serialization.number().optional(),
     enforcingStrategy: core.serialization.property("enforcing_strategy", EnforcingStrategy),
     config: CrowdStrikeAidrGuardrailConfigConfig,
@@ -29,6 +30,7 @@ export declare namespace CrowdStrikeAidrGuardrailConfig {
         type: "integration/guardrail-config/crowdstrike-aidr";
         auth_data: CrowdStrikeAidrKeyAuth.Raw;
         operation: CrowdStrikeAidrGuardrailConfigOperation.Raw;
+        enforce_on_detection?: boolean | null;
         priority?: number | null;
         enforcing_strategy: EnforcingStrategy.Raw;
         config: CrowdStrikeAidrGuardrailConfigConfig.Raw;

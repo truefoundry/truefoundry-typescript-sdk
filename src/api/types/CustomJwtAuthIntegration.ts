@@ -14,6 +14,8 @@ export interface CustomJwtAuthIntegration {
     issuer: string;
     /** The JSON Web Key Set URI for JWT verification. */
     jwksUri: string;
+    /** One or more audience values that must be present in the `aud` claim of incoming JWT tokens. Tokens with an audience not listed here will be rejected. When unset, the login provider client ID is used if configured. */
+    audiences?: string[];
     loginProvider?: TrueFoundry.OAuth2LoginProvider;
     /** List of subjects that are authorized to access this integration. List of user fqn in format <user_type>:<username>. */
     authorizedSubjects?: string[];

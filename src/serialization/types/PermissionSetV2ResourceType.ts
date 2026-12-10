@@ -36,18 +36,19 @@ export const PermissionSetV2ResourceType: core.serialization.Schema<
     "gateway-config",
     "gateway-controls",
     "gateway-budget",
+    "gateway-rate-limit",
     "gateway-policy",
     "gateway-approval-request",
     "tracing-project",
     "tracing-application",
     "agent",
-    "agent-app",
     "agent-channel",
     "gateway-installation",
     "virtual-account",
     "mcp-server",
     "external-identity-provider",
     "agent-identity",
+    "oidc-client",
 ]);
 
 export declare namespace PermissionSetV2ResourceType {
@@ -80,16 +81,17 @@ export declare namespace PermissionSetV2ResourceType {
         | "gateway-config"
         | "gateway-controls"
         | "gateway-budget"
+        | "gateway-rate-limit"
         | "gateway-policy"
         | "gateway-approval-request"
         | "tracing-project"
         | "tracing-application"
         | "agent"
-        | "agent-app"
         | "agent-channel"
         | "gateway-installation"
         | "virtual-account"
         | "mcp-server"
         | "external-identity-provider"
-        | "agent-identity";
+        | "agent-identity"
+        | "oidc-client";
 }

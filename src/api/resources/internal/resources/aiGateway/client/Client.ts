@@ -55,7 +55,7 @@ export class AiGatewayClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/llm-gateway/config/${core.url.encodePathParam(serializers.internal.GetGatewayConfigAiGatewayRequestType.jsonOrThrow(type, { omitUndefined: true }))}`,
+                `api/svc/v1/llm-gateway/config/${core.url.encodePathParam(serializers.internal.GetGatewayConfigAiGatewayRequestType.jsonOrThrow(type, { omitUndefined: true }), errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,

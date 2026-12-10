@@ -34,6 +34,10 @@ export const RemoteMcpServerManifest: core.serialization.ObjectSchema<
         "additional_headers",
         core.serialization.record(core.serialization.string(), core.serialization.unknown()).optional(),
     ),
+    forwardedHeaders: core.serialization.property(
+        "forwarded_headers",
+        core.serialization.list(core.serialization.string()).optional(),
+    ),
     tags: core.serialization.record(core.serialization.string(), core.serialization.unknown()).optional(),
 });
 
@@ -52,6 +56,7 @@ export declare namespace RemoteMcpServerManifest {
         collaborators?: Collaborator.Raw[] | null;
         ownedBy?: OwnedBy.Raw | null;
         additional_headers?: Record<string, unknown> | null;
+        forwarded_headers?: string[] | null;
         tags?: Record<string, unknown> | null;
     }
 }

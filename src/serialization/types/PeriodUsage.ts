@@ -11,6 +11,7 @@ export const PeriodUsage: core.serialization.ObjectSchema<serializers.PeriodUsag
         percentage: core.serialization.number(),
         start: core.serialization.number(),
         end: core.serialization.number(),
+        isBlocked: core.serialization.property("is_blocked", core.serialization.boolean()),
     });
 
 export declare namespace PeriodUsage {
@@ -20,5 +21,6 @@ export declare namespace PeriodUsage {
         percentage: number;
         start: number;
         end: number;
+        is_blocked: boolean;
     }
 }

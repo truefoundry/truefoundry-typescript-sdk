@@ -20,12 +20,16 @@ export interface SelfHostedModel {
     tfyApplicationId?: string;
     /** Specify the type of the model */
     modelTypes: TrueFoundry.ModelType[];
+    /** Reasoning effort values the model accepts. A requested value outside this list is mapped to the nearest supported value. Leave empty to forward the requested value as is. */
+    supportedReasoningEfforts?: TrueFoundry.SelfHostedModelReasoningEffort[];
+    /** Maximum number of tokens the model can hold in its context at once */
+    contextWindow?: number;
     tlsSettings?: TrueFoundry.CustomTlsSettings;
     /** Self Hosted Model authentication data for the integration. */
     authData?: TrueFoundry.SelfHostedModelAuthData;
     /** Self Hosted Model headers for the integration. Forwarded to the provider as is. For example: `{"Authorization": "APIKey <token>"}` */
     headers?: Record<string, string>;
-    cost?: TrueFoundry.ModelCostMetric;
+    cost?: TrueFoundry.SelfHostedModelCostMetric;
     /** List of subjects that are authorized to access this integration. List of user fqn in format <user_type>:<username>. */
     authorizedSubjects?: string[];
 }

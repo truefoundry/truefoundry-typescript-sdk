@@ -4,10 +4,11 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { CustomTlsSettings } from "./CustomTlsSettings.js";
-import { ModelCostMetric } from "./ModelCostMetric.js";
 import { ModelType } from "./ModelType.js";
 import { SelfHostedModelAuthData } from "./SelfHostedModelAuthData.js";
+import { SelfHostedModelCostMetric } from "./SelfHostedModelCostMetric.js";
 import { SelfHostedModelModelServer } from "./SelfHostedModelModelServer.js";
+import { SelfHostedModelReasoningEffort } from "./SelfHostedModelReasoningEffort.js";
 
 export const SelfHostedModel: core.serialization.ObjectSchema<
     serializers.SelfHostedModel.Raw,
@@ -20,10 +21,15 @@ export const SelfHostedModel: core.serialization.ObjectSchema<
     modelServer: core.serialization.property("model_server", SelfHostedModelModelServer),
     tfyApplicationId: core.serialization.property("tfy_application_id", core.serialization.string().optional()),
     modelTypes: core.serialization.property("model_types", core.serialization.list(ModelType)),
+    supportedReasoningEfforts: core.serialization.property(
+        "supported_reasoning_efforts",
+        core.serialization.list(SelfHostedModelReasoningEffort).optional(),
+    ),
+    contextWindow: core.serialization.property("context_window", core.serialization.number().optional()),
     tlsSettings: core.serialization.property("tls_settings", CustomTlsSettings.optional()),
     authData: core.serialization.property("auth_data", SelfHostedModelAuthData.optional()),
     headers: core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
-    cost: ModelCostMetric.optional(),
+    cost: SelfHostedModelCostMetric.optional(),
     authorizedSubjects: core.serialization.property(
         "authorized_subjects",
         core.serialization.list(core.serialization.string()).optional(),
@@ -39,10 +45,12 @@ export declare namespace SelfHostedModel {
         model_server: SelfHostedModelModelServer.Raw;
         tfy_application_id?: string | null;
         model_types: ModelType.Raw[];
+        supported_reasoning_efforts?: SelfHostedModelReasoningEffort.Raw[] | null;
+        context_window?: number | null;
         tls_settings?: CustomTlsSettings.Raw | null;
         auth_data?: SelfHostedModelAuthData.Raw | null;
         headers?: Record<string, string> | null;
-        cost?: ModelCostMetric.Raw | null;
+        cost?: SelfHostedModelCostMetric.Raw | null;
         authorized_subjects?: string[] | null;
     }
 }

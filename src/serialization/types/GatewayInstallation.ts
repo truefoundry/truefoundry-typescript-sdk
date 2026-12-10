@@ -3,6 +3,7 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { GatewayInstallationManifest } from "./GatewayInstallationManifest.js";
 import { Subject } from "./Subject.js";
 
 export const GatewayInstallation: core.serialization.ObjectSchema<
@@ -11,8 +12,7 @@ export const GatewayInstallation: core.serialization.ObjectSchema<
 > = core.serialization.object({
     id: core.serialization.string(),
     serviceAccountId: core.serialization.string().optionalNullable(),
-    manifest: core.serialization.record(core.serialization.string(), core.serialization.unknown()),
-    enabled: core.serialization.boolean(),
+    manifest: GatewayInstallationManifest,
     tenantName: core.serialization.string(),
     createdBySubject: Subject.optionalNullable(),
     createdAt: core.serialization.date(),
@@ -25,8 +25,7 @@ export declare namespace GatewayInstallation {
     export interface Raw {
         id: string;
         serviceAccountId?: (string | null | undefined) | null;
-        manifest: Record<string, unknown>;
-        enabled: boolean;
+        manifest: GatewayInstallationManifest.Raw;
         tenantName: string;
         createdBySubject?: (Subject.Raw | null | undefined) | null;
         createdAt: string;

@@ -7,5 +7,7 @@ export interface IdentityProviderMapping {
     /** Must already be configured under Platform → Identity Providers. Choosing a SPIRE provider means this agent's credential is an attested JWT-SVID from its runtime. */
     identityProvider: string;
     /** The value that must appear in the subject claim of the IdP token for this mapping to match. For example, a service account email or a group name. */
-    value: string;
+    value?: string;
+    /** Add a subject key and the value that must match on the token. The keys shown are required for this provider. */
+    claims?: Record<string, string>;
 }

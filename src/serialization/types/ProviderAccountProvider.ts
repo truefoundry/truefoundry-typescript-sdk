@@ -53,8 +53,12 @@ export const ProviderAccountProvider: core.serialization.Schema<
     "aws-sagemaker",
     "cerebras",
     "wafer",
+    "alibaba-cloud",
+    "fireworks-ai",
+    "typesafe",
     "hashicorp",
     "snowflake-cortex",
+    "snowflake",
     "cloudera",
     "xai",
     "baseten",
@@ -66,6 +70,7 @@ export const ProviderAccountProvider: core.serialization.Schema<
     "smallest-ai",
     "aws-claude-platform",
     "aws-bedrock-mantle",
+    "truefoundry-managed",
 ]);
 
 export declare namespace ProviderAccountProvider {
@@ -115,8 +120,12 @@ export declare namespace ProviderAccountProvider {
         | "aws-sagemaker"
         | "cerebras"
         | "wafer"
+        | "alibaba-cloud"
+        | "fireworks-ai"
+        | "typesafe"
         | "hashicorp"
         | "snowflake-cortex"
+        | "snowflake"
         | "cloudera"
         | "xai"
         | "baseten"
@@ -127,5 +136,6 @@ export declare namespace ProviderAccountProvider {
         | "custom-endpoint"
         | "smallest-ai"
         | "aws-claude-platform"
-        | "aws-bedrock-mantle";
+        | "aws-bedrock-mantle"
+        | "truefoundry-managed";
 }

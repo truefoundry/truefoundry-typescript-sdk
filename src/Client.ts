@@ -15,6 +15,8 @@ import { DataDirectoriesClient } from "./api/resources/dataDirectories/client/Cl
 import { EnvironmentsClient } from "./api/resources/environments/client/Client.js";
 import { EventsClient } from "./api/resources/events/client/Client.js";
 import { GatewayBudgetsClient } from "./api/resources/gatewayBudgets/client/Client.js";
+import { GatewayInstallationsClient } from "./api/resources/gatewayInstallations/client/Client.js";
+import { IdentityProvidersClient } from "./api/resources/identityProviders/client/Client.js";
 import { InternalClient } from "./api/resources/internal/client/Client.js";
 import { JobsClient } from "./api/resources/jobs/client/Client.js";
 import { LogsClient } from "./api/resources/logs/client/Client.js";
@@ -51,8 +53,10 @@ export class TrueFoundryClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<TrueFoundryClient.Options>;
     protected _internal: InternalClient | undefined;
     protected _users: UsersClient | undefined;
+    protected _identityProviders: IdentityProvidersClient | undefined;
     protected _teams: TeamsClient | undefined;
     protected _gatewayBudgets: GatewayBudgetsClient | undefined;
+    protected _gatewayInstallations: GatewayInstallationsClient | undefined;
     protected _personalAccessTokens: PersonalAccessTokensClient | undefined;
     protected _virtualAccounts: VirtualAccountsClient | undefined;
     protected _clusters: ClustersClient | undefined;
@@ -63,8 +67,6 @@ export class TrueFoundryClient {
     protected _environments: EnvironmentsClient | undefined;
     protected _secrets: SecretsClient | undefined;
     protected _secretGroups: SecretGroupsClient | undefined;
-    protected _events: EventsClient | undefined;
-    protected _alerts: AlertsClient | undefined;
     protected _agents: AgentsClient | undefined;
     protected _agentVersions: AgentVersionsClient | undefined;
     protected _prompts: PromptsClient | undefined;
@@ -73,6 +75,8 @@ export class TrueFoundryClient {
     protected _artifactVersions: ArtifactVersionsClient | undefined;
     protected _mlRepos: MlReposClient | undefined;
     protected _dataDirectories: DataDirectoriesClient | undefined;
+    protected _events: EventsClient | undefined;
+    protected _alerts: AlertsClient | undefined;
     protected _runs: RunsClient | undefined;
     protected _models: ModelsClient | undefined;
     protected _modelVersions: ModelVersionsClient | undefined;
@@ -93,12 +97,20 @@ export class TrueFoundryClient {
         return (this._users ??= new UsersClient(this._options));
     }
 
+    public get identityProviders(): IdentityProvidersClient {
+        return (this._identityProviders ??= new IdentityProvidersClient(this._options));
+    }
+
     public get teams(): TeamsClient {
         return (this._teams ??= new TeamsClient(this._options));
     }
 
     public get gatewayBudgets(): GatewayBudgetsClient {
         return (this._gatewayBudgets ??= new GatewayBudgetsClient(this._options));
+    }
+
+    public get gatewayInstallations(): GatewayInstallationsClient {
+        return (this._gatewayInstallations ??= new GatewayInstallationsClient(this._options));
     }
 
     public get personalAccessTokens(): PersonalAccessTokensClient {
@@ -141,14 +153,6 @@ export class TrueFoundryClient {
         return (this._secretGroups ??= new SecretGroupsClient(this._options));
     }
 
-    public get events(): EventsClient {
-        return (this._events ??= new EventsClient(this._options));
-    }
-
-    public get alerts(): AlertsClient {
-        return (this._alerts ??= new AlertsClient(this._options));
-    }
-
     public get agents(): AgentsClient {
         return (this._agents ??= new AgentsClient(this._options));
     }
@@ -179,6 +183,14 @@ export class TrueFoundryClient {
 
     public get dataDirectories(): DataDirectoriesClient {
         return (this._dataDirectories ??= new DataDirectoriesClient(this._options));
+    }
+
+    public get events(): EventsClient {
+        return (this._events ??= new EventsClient(this._options));
+    }
+
+    public get alerts(): AlertsClient {
+        return (this._alerts ??= new AlertsClient(this._options));
     }
 
     public get runs(): RunsClient {

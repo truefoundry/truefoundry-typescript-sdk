@@ -8,6 +8,6 @@ import type * as TrueFoundry from "../index.js";
 export interface VertexKeyFileAuth {
     /** +value=key-file */
     type: "key-file";
-    /** JSON from a downloadable Google Cloud service account key (type service_account). Not for Workload Identity Federation; use authentication type Workload Identity Federation file (workload-identity-federation-file) for gcloud iam workload-identity-pools create-cred-config output. */
+    /** JSON from a downloadable Google Cloud service account key (type service_account). Not for Workload Identity Federation; use authentication type Workload Identity Federation (workload-identity-federation) on TrueFoundry SaaS gateways, or Workload Identity Federation file (workload-identity-federation-file) for gcloud iam workload-identity-pools create-cred-config output. */
     keyFileContent: TrueFoundry.VertexKeyFileAuthKeyFileContent;
 }

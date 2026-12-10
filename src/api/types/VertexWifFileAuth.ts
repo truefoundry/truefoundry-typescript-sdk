@@ -3,7 +3,7 @@
 import type * as TrueFoundry from "../index.js";
 
 /**
- * Workload Identity Federation file
+ * Workload Identity Federation file (Kubernetes or AWS)
  */
 export interface VertexWifFileAuth {
     /** +value=workload-identity-federation-file */

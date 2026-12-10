@@ -39,6 +39,18 @@ describe("PersonalAccessTokensClient", () => {
                     rolesWithResource: [
                         { roleId: "roleId", resourceType: "role", resourceId: "resourceId", roleName: "roleName" },
                     ],
+                    permissionPreviews: {
+                        permissionsSummary: {
+                            "provider-account/model-provider-accounts": 1,
+                            "provider-account/guardrail-config-group": 6,
+                            "provider-integration/docker-registry": "all",
+                            "provider-integration/model": 2,
+                            "mcp-server": 1,
+                            workspace: 4,
+                            customRoles: 2,
+                        },
+                        isTenantAdmin: false,
+                    },
                     createdBy: "createdBy",
                     nextScheduledRotation: "nextScheduledRotation",
                 },
@@ -97,6 +109,18 @@ describe("PersonalAccessTokensClient", () => {
                             roleName: "roleName",
                         },
                     ],
+                    permissionPreviews: {
+                        permissionsSummary: {
+                            "provider-account/model-provider-accounts": 1,
+                            "provider-account/guardrail-config-group": 6,
+                            "provider-integration/docker-registry": "all",
+                            "provider-integration/model": 2,
+                            "mcp-server": 1,
+                            workspace: 4,
+                            customRoles: 2,
+                        },
+                        isTenantAdmin: false,
+                    },
                     createdBy: "createdBy",
                     nextScheduledRotation: "nextScheduledRotation",
                 },
@@ -181,6 +205,163 @@ describe("PersonalAccessTokensClient", () => {
                 name: "name",
             });
         }).rejects.toThrow(TrueFoundry.ConflictError);
+    });
+
+    test("listForUser (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = {
+            data: [
+                {
+                    id: "jqfwg345gi25n5ju2yz5iz6m",
+                    type: "type",
+                    tenantName: "tenantName",
+                    manifest: { name: "name", type: "virtual-account" },
+                    jwtId: "jwtId",
+                    createdBySubject: { subjectId: "subjectId", subjectType: "user" },
+                    createdAt: "2024-01-15T09:30:00Z",
+                    updatedAt: "2024-01-15T09:30:00Z",
+                    lastAccessedAt: "2024-01-15T09:30:00Z",
+                    isExpired: true,
+                    jwts: [
+                        {
+                            id: "id",
+                            subjectType: "subjectType",
+                            subjectId: "subjectId",
+                            expiry: "2024-01-15T09:30:00Z",
+                            tokenType: "jwt",
+                            createdAt: "2024-01-15T09:30:00Z",
+                            updatedAt: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    accountId: "accountId",
+                    metadata: { key: "value" },
+                    roleIds: ["roleIds"],
+                    rolesWithResource: [
+                        { roleId: "roleId", resourceType: "role", resourceId: "resourceId", roleName: "roleName" },
+                    ],
+                    permissionPreviews: {
+                        permissionsSummary: {
+                            "provider-account/model-provider-accounts": 1,
+                            "provider-account/guardrail-config-group": 6,
+                            "provider-integration/docker-registry": "all",
+                            "provider-integration/model": 2,
+                            "mcp-server": 1,
+                            workspace: 4,
+                            customRoles: 2,
+                        },
+                        isTenantAdmin: false,
+                    },
+                    createdBy: "createdBy",
+                    nextScheduledRotation: "nextScheduledRotation",
+                },
+            ],
+            pagination: { total: 100, offset: 0, limit: 10 },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/personal-access-tokens/for-user")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const expected = {
+            data: [
+                {
+                    id: "jqfwg345gi25n5ju2yz5iz6m",
+                    type: "type",
+                    tenantName: "tenantName",
+                    manifest: {
+                        name: "name",
+                        type: "virtual-account",
+                    },
+                    jwtId: "jwtId",
+                    createdBySubject: {
+                        subjectId: "subjectId",
+                        subjectType: "user",
+                    },
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    lastAccessedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    isExpired: true,
+                    jwts: [
+                        {
+                            id: "id",
+                            subjectType: "subjectType",
+                            subjectId: "subjectId",
+                            expiry: new Date("2024-01-15T09:30:00.000Z"),
+                            tokenType: "jwt",
+                            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    accountId: "accountId",
+                    metadata: {
+                        key: "value",
+                    },
+                    roleIds: ["roleIds"],
+                    rolesWithResource: [
+                        {
+                            roleId: "roleId",
+                            resourceType: "role",
+                            resourceId: "resourceId",
+                            roleName: "roleName",
+                        },
+                    ],
+                    permissionPreviews: {
+                        permissionsSummary: {
+                            "provider-account/model-provider-accounts": 1,
+                            "provider-account/guardrail-config-group": 6,
+                            "provider-integration/docker-registry": "all",
+                            "provider-integration/model": 2,
+                            "mcp-server": 1,
+                            workspace: 4,
+                            customRoles: 2,
+                        },
+                        isTenantAdmin: false,
+                    },
+                    createdBy: "createdBy",
+                    nextScheduledRotation: "nextScheduledRotation",
+                },
+            ],
+            pagination: {
+                total: 100,
+                offset: 0,
+                limit: 10,
+            },
+        };
+        const page = await client.personalAccessTokens.listForUser({
+            limit: 10,
+            offset: 0,
+            nameSearchQuery: "ci-token",
+            userEmail: "alice@example.com",
+        });
+
+        expect(expected.data).toEqual(page.data);
+    });
+
+    test("listForUser (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/personal-access-tokens/for-user")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.personalAccessTokens.listForUser({
+                userEmail: "userEmail",
+            });
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
     });
 
     test("createForUser (1)", async () => {
@@ -342,6 +523,62 @@ describe("PersonalAccessTokensClient", () => {
         }).rejects.toThrow(TrueFoundry.NotFoundError);
     });
 
+    test("deleteForUser (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/api/svc/v1/personal-access-tokens/for-user/jqfwg345gi25n5ju2yz5iz6m")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.personalAccessTokens.deleteForUser("jqfwg345gi25n5ju2yz5iz6m");
+        expect(response).toEqual({});
+    });
+
+    test("deleteForUser (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/api/svc/v1/personal-access-tokens/for-user/id")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.personalAccessTokens.deleteForUser("id");
+        }).rejects.toThrow(TrueFoundry.BadRequestError);
+    });
+
+    test("deleteForUser (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/api/svc/v1/personal-access-tokens/for-user/id")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.personalAccessTokens.deleteForUser("id");
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
     test("delete (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
@@ -376,6 +613,83 @@ describe("PersonalAccessTokensClient", () => {
 
         await expect(async () => {
             return await client.personalAccessTokens.delete("id");
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("getToken (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { token: "token" };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/personal-access-tokens/name/token")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.personalAccessTokens.getToken("name");
+        expect(response).toEqual({
+            token: "token",
+        });
+    });
+
+    test("getToken (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/personal-access-tokens/name/token")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.personalAccessTokens.getToken("name");
+        }).rejects.toThrow(TrueFoundry.BadRequestError);
+    });
+
+    test("getToken (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/personal-access-tokens/name/token")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.personalAccessTokens.getToken("name");
+        }).rejects.toThrow(TrueFoundry.ForbiddenError);
+    });
+
+    test("getToken (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/personal-access-tokens/name/token")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.personalAccessTokens.getToken("name");
         }).rejects.toThrow(TrueFoundry.NotFoundError);
     });
 });

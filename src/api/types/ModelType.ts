@@ -14,5 +14,7 @@ export const ModelType = {
     Image: "image",
     Responses: "responses",
     Ocr: "ocr",
+    Video: "video",
+    Decision: "decision",
 } as const;
 export type ModelType = (typeof ModelType)[keyof typeof ModelType];

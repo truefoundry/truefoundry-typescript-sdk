@@ -5,8 +5,8 @@ import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 
 export const PortAppProtocol: core.serialization.Schema<serializers.PortAppProtocol.Raw, TrueFoundry.PortAppProtocol> =
-    core.serialization.enum_(["http", "grpc", "tcp"]);
+    core.serialization.enum_(["http", "https", "grpc", "tcp"]);
 
 export declare namespace PortAppProtocol {
-    export type Raw = "http" | "grpc" | "tcp";
+    export type Raw = "http" | "https" | "grpc" | "tcp";
 }

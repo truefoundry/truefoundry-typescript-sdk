@@ -28,6 +28,8 @@ export interface OpenApimcpServerManifest {
     ownedBy?: TrueFoundry.OwnedBy;
     /** Additional HTTP headers sent on each request to the upstream OpenAPI server. If the same header is set in both `additional_headers` and `auth_data`, the `auth_data` value wins. */
     additionalHeaders?: Record<string, unknown>;
+    /** Extra header names copied from the client request to the upstream OpenAPI server. Content-Type, Accept, Last-Event-ID, and every header starting with mcp- (Mcp-Session-Id, Mcp-Protocol-Version, Mcp-Param-*) are already forwarded automatically. */
+    forwardedHeaders?: string[];
     /** Key-value pairs to categorize this OpenAPI MCP Server (e.g., by owner or environment). */
     tags?: Record<string, unknown>;
 }

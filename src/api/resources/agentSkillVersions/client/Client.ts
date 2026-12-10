@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
+import { mergeAdditionalBodyParameters } from "../../../../core/requestBody.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
 import * as serializers from "../../../../serialization/index.js";
@@ -117,8 +118,15 @@ export class AgentSkillVersionsClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -157,7 +165,7 @@ export class AgentSkillVersionsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/agent-skill-versions/${core.url.encodePathParam(agent_skill_version_id)}`,
+                `api/svc/v1/agent-skill-versions/${core.url.encodePathParam(agent_skill_version_id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -236,7 +244,7 @@ export class AgentSkillVersionsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/agent-skill-versions/${core.url.encodePathParam(agent_skill_version_id)}`,
+                `api/svc/v1/agent-skill-versions/${core.url.encodePathParam(agent_skill_version_id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -278,6 +286,510 @@ export class AgentSkillVersionsClient {
             _response.rawResponse,
             "DELETE",
             "/api/svc/v1/agent-skill-versions/{agent_skill_version_id}",
+        );
+    }
+
+    /**
+     * Get the lifecycle status history of an agent skill version by its ID, oldest first. The last entry is the current status.
+     *
+     * @param {string} agent_skill_version_id - Agent skill version ID
+     * @param {AgentSkillVersionsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.agentSkillVersions.getStatus("agent_skill_version_id")
+     */
+    public getStatus(
+        agent_skill_version_id: string,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.ListAgentSkillVersionStatusesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getStatus(agent_skill_version_id, requestOptions));
+    }
+
+    private async __getStatus(
+        agent_skill_version_id: string,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.ListAgentSkillVersionStatusesResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/agent-skill-versions/${core.url.encodePathParam(agent_skill_version_id, errors.TrueFoundryError)}/status`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.ListAgentSkillVersionStatusesResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/api/svc/v1/agent-skill-versions/{agent_skill_version_id}/status",
+        );
+    }
+
+    /**
+     * Get the SARIF 2.1.0 report of the latest security scan of an agent skill version by its ID.
+     *
+     * @param {string} agent_skill_version_id - Agent skill version ID
+     * @param {AgentSkillVersionsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.agentSkillVersions.getScanReport("agent_skill_version_id")
+     */
+    public getScanReport(
+        agent_skill_version_id: string,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.GetAgentSkillVersionScanReportResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getScanReport(agent_skill_version_id, requestOptions));
+    }
+
+    private async __getScanReport(
+        agent_skill_version_id: string,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.GetAgentSkillVersionScanReportResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/agent-skill-versions/${core.url.encodePathParam(agent_skill_version_id, errors.TrueFoundryError)}/scan-report`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.GetAgentSkillVersionScanReportResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/api/svc/v1/agent-skill-versions/{agent_skill_version_id}/scan-report",
+        );
+    }
+
+    /**
+     * Certify an agent skill version that is waiting for review. Permissions: tenant admins only.
+     *
+     * @param {string} agent_skill_version_id - Agent skill version ID
+     * @param {TrueFoundry.ReviewAgentSkillVersionRequest} request
+     * @param {AgentSkillVersionsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.BadRequestError}
+     * @throws {@link TrueFoundry.ForbiddenError}
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link TrueFoundry.ConflictError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.agentSkillVersions.certify("agent_skill_version_id", {})
+     */
+    public certify(
+        agent_skill_version_id: string,
+        request: TrueFoundry.ReviewAgentSkillVersionRequest,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.AgentSkillVersionStatus> {
+        return core.HttpResponsePromise.fromPromise(this.__certify(agent_skill_version_id, request, requestOptions));
+    }
+
+    private async __certify(
+        agent_skill_version_id: string,
+        request: TrueFoundry.ReviewAgentSkillVersionRequest,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.AgentSkillVersionStatus>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/agent-skill-versions/${core.url.encodePathParam(agent_skill_version_id, errors.TrueFoundryError)}/certify`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.ReviewAgentSkillVersionRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    omitUndefined: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.AgentSkillVersionStatus.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new TrueFoundry.BadRequestError(_response.error.body, _response.rawResponse);
+                case 403:
+                    throw new TrueFoundry.ForbiddenError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                case 409:
+                    throw new TrueFoundry.ConflictError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/api/svc/v1/agent-skill-versions/{agent_skill_version_id}/certify",
+        );
+    }
+
+    /**
+     * Reject an agent skill version that is waiting for review. Permissions: tenant admins only.
+     *
+     * @param {string} agent_skill_version_id - Agent skill version ID
+     * @param {TrueFoundry.ReviewAgentSkillVersionRequest} request
+     * @param {AgentSkillVersionsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.BadRequestError}
+     * @throws {@link TrueFoundry.ForbiddenError}
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link TrueFoundry.ConflictError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.agentSkillVersions.reject("agent_skill_version_id", {})
+     */
+    public reject(
+        agent_skill_version_id: string,
+        request: TrueFoundry.ReviewAgentSkillVersionRequest,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.AgentSkillVersionStatus> {
+        return core.HttpResponsePromise.fromPromise(this.__reject(agent_skill_version_id, request, requestOptions));
+    }
+
+    private async __reject(
+        agent_skill_version_id: string,
+        request: TrueFoundry.ReviewAgentSkillVersionRequest,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.AgentSkillVersionStatus>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/agent-skill-versions/${core.url.encodePathParam(agent_skill_version_id, errors.TrueFoundryError)}/reject`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.ReviewAgentSkillVersionRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    omitUndefined: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.AgentSkillVersionStatus.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new TrueFoundry.BadRequestError(_response.error.body, _response.rawResponse);
+                case 403:
+                    throw new TrueFoundry.ForbiddenError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                case 409:
+                    throw new TrueFoundry.ConflictError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/api/svc/v1/agent-skill-versions/{agent_skill_version_id}/reject",
+        );
+    }
+
+    /**
+     * Queue a security scan of an agent skill version from any status, even when tenant scanning is off. A version waiting for review on published clears that transition on the same status row so the normal scan loop can run; otherwise it appends RESCAN until the new scan is decided, so a certified version is uncertified until then. A version with a rescan already queued or running cannot be scanned again. Permissions: tenant admins only.
+     *
+     * @param {string} agent_skill_version_id - Agent skill version ID
+     * @param {AgentSkillVersionsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.BadRequestError}
+     * @throws {@link TrueFoundry.ForbiddenError}
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link TrueFoundry.ConflictError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.agentSkillVersions.scan("agent_skill_version_id")
+     */
+    public scan(
+        agent_skill_version_id: string,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.AgentSkillVersionStatus> {
+        return core.HttpResponsePromise.fromPromise(this.__scan(agent_skill_version_id, requestOptions));
+    }
+
+    private async __scan(
+        agent_skill_version_id: string,
+        requestOptions?: AgentSkillVersionsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.AgentSkillVersionStatus>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/agent-skill-versions/${core.url.encodePathParam(agent_skill_version_id, errors.TrueFoundryError)}/scans`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.AgentSkillVersionStatus.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new TrueFoundry.BadRequestError(_response.error.body, _response.rawResponse);
+                case 403:
+                    throw new TrueFoundry.ForbiddenError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                case 409:
+                    throw new TrueFoundry.ConflictError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/api/svc/v1/agent-skill-versions/{agent_skill_version_id}/scans",
         );
     }
 }

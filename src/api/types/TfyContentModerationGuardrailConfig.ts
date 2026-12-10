@@ -3,7 +3,7 @@
 import type * as TrueFoundry from "../index.js";
 
 /**
- * Content Moderation
+ * Content Moderation (Legacy)
  */
 export interface TfyContentModerationGuardrailConfig {
     /** The name of the Guardrail Config. */

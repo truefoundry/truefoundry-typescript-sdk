@@ -29,18 +29,19 @@ export const PermissionSetV2ResourceType = {
     GatewayConfig: "gateway-config",
     GatewayControls: "gateway-controls",
     GatewayBudget: "gateway-budget",
+    GatewayRateLimit: "gateway-rate-limit",
     GatewayPolicy: "gateway-policy",
     GatewayApprovalRequest: "gateway-approval-request",
     TracingProject: "tracing-project",
     TracingApplication: "tracing-application",
     Agent: "agent",
-    AgentApp: "agent-app",
     AgentChannel: "agent-channel",
     GatewayInstallation: "gateway-installation",
     VirtualAccount: "virtual-account",
     McpServer: "mcp-server",
     ExternalIdentityProvider: "external-identity-provider",
     AgentIdentity: "agent-identity",
+    OidcClient: "oidc-client",
 } as const;
 export type PermissionSetV2ResourceType =
     (typeof PermissionSetV2ResourceType)[keyof typeof PermissionSetV2ResourceType];

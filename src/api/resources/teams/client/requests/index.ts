@@ -1,4 +1,9 @@
+export type { AddTeamManagersRequest } from "./AddTeamManagersRequest.js";
+export type { AddTeamMembersRequest } from "./AddTeamMembersRequest.js";
 export type { ApplyTeamRequest } from "./ApplyTeamRequest.js";
+export type { GetTeamsRequest } from "./GetTeamsRequest.js";
 export type { ListManagersTeamsRequest } from "./ListManagersTeamsRequest.js";
 export type { ListMembersTeamsRequest } from "./ListMembersTeamsRequest.js";
 export type { ListTeamsRequest } from "./ListTeamsRequest.js";
+export type { RemoveTeamManagersRequest } from "./RemoveTeamManagersRequest.js";
+export type { RemoveTeamMembersRequest } from "./RemoveTeamMembersRequest.js";

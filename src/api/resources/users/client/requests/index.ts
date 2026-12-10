@@ -5,4 +5,5 @@ export type { DeleteUsersRequest } from "./DeleteUsersRequest.js";
 export type { InviteUserRequest } from "./InviteUserRequest.js";
 export type { ListUsersRequest } from "./ListUsersRequest.js";
 export type { RegisterUsersRequest } from "./RegisterUsersRequest.js";
+export type { RevokeUserSessionsRequest } from "./RevokeUserSessionsRequest.js";
 export type { UpdateUserRolesRequest } from "./UpdateUserRolesRequest.js";

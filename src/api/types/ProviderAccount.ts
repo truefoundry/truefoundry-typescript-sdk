@@ -8,6 +8,8 @@ export interface ProviderAccount {
     /** Human-readable Fully Qualified Name of the provider account. */
     fqn: string;
     provider: TrueFoundry.ProviderAccountProvider;
+    /** Authorization grouping for {category}:* grants. Derived from the provider; null if the provider is unrecognised. */
+    category?: TrueFoundry.ProviderAccountCategory | null;
     manifest: Record<string, unknown>;
     /** List of Provider Integrations */
     integrations?: TrueFoundry.ProviderIntegration[] | null;

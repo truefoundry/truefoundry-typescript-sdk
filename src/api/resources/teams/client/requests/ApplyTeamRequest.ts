@@ -7,8 +7,7 @@ import type * as TrueFoundry from "../../../../index.js";
  *     {
  *         manifest: {
  *             type: "team",
- *             name: "name",
- *             members: ["members"]
+ *             name: "name"
  *         }
  *     }
  */

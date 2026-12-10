@@ -17,6 +17,8 @@ export interface Role {
     createdBySubject: Record<string, unknown>;
     /** Permission sets defining the actions this role grants. */
     permissionSetsV2?: TrueFoundry.PermissionSetV2[] | null;
+    /** Whether this role is a platform DEFAULT role or a CUSTOM role. */
+    roleType: TrueFoundry.RoleRoleType;
     /** Whether this role can be edited. Default and system roles are non-editable. */
     isEditable: boolean;
     /** Whether this is a built-in default role. */

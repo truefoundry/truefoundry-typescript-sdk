@@ -3,6 +3,9 @@
 import type * as TrueFoundry from "../index.js";
 
 /**
- * Service account key JSON, or Workload Identity Federation file (workload-identity-federation-file) with external_account JSON (e.g. create-cred-config). https://docs.truefoundry.com/gateway/google-vertex
+ * Service account key JSON; Workload Identity Federation (workload-identity-federation) on TrueFoundry SaaS gateways; or Workload Identity Federation file (workload-identity-federation-file) with external_account JSON (e.g. create-cred-config). https://docs.truefoundry.com/gateway/google-vertex
  */
-export type GoogleVertexProviderAccountAuthData = TrueFoundry.VertexKeyFileAuth | TrueFoundry.VertexWifFileAuth;
+export type GoogleVertexProviderAccountAuthData =
+    | TrueFoundry.VertexKeyFileAuth
+    | TrueFoundry.VertexWifFileAuth
+    | TrueFoundry.VertexWifAuth;

@@ -7,4 +7,8 @@
 export interface EnkryptAiGuardrailConfigConfig {
     /** The name of the guardrail to use for the Enkrypt AI Guardrail. */
     guardrailName: string;
+    /** Optional override for the Enkrypt AI Guardrails base URL. Defaults to https://api.enkryptai.com if not provided. Set this for region-specific deployments (e.g. https://api.au.enkryptai.com). */
+    baseUrl?: string;
+    /** Optional static key-value pairs sent as user_metadata in the Enkrypt AI detect request body. Request metadata from the X-TFY-METADATA header is also forwarded and overrides matching keys. */
+    userMetadata?: Record<string, string>;
 }

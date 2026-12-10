@@ -9,4 +9,4 @@ export type AzureFoundryModelAuthData =
     | TrueFoundry.AzureKeyAuth
     | TrueFoundry.AzureCertificateAuth
     | TrueFoundry.AzureClientSecretAuth
-    | TrueFoundry.AzureWorkloadIdentityAuth;
+    | TrueFoundry.AzureModelWorkloadIdentityAuth;

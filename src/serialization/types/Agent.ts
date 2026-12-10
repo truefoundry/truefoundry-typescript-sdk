@@ -3,7 +3,11 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { AgentControlMode } from "./AgentControlMode.js";
+import { AgentSource } from "./AgentSource.js";
+import { AgentState } from "./AgentState.js";
 import { AgentVersion } from "./AgentVersion.js";
+import { Jwt } from "./Jwt.js";
 import { Subject } from "./Subject.js";
 
 export const Agent: core.serialization.ObjectSchema<serializers.Agent.Raw, TrueFoundry.Agent> =
@@ -15,6 +19,10 @@ export const Agent: core.serialization.ObjectSchema<serializers.Agent.Raw, TrueF
         accountId: core.serialization.string(),
         latestVersion: core.serialization.number(),
         type: core.serialization.string(),
+        source: AgentSource,
+        providerIntegrationId: core.serialization.string().optionalNullable(),
+        controlMode: AgentControlMode,
+        state: AgentState,
         latestVersionDetails: AgentVersion.optionalNullable(),
         createdBySubject: Subject,
         manifest: core.serialization
@@ -24,6 +32,8 @@ export const Agent: core.serialization.ObjectSchema<serializers.Agent.Raw, TrueF
             .record(core.serialization.string(), core.serialization.unknown())
             .optionalNullable(),
         agentIdentityId: core.serialization.string().optionalNullable(),
+        jwtId: core.serialization.string().optionalNullable(),
+        jwts: core.serialization.list(Jwt).optionalNullable(),
         createdBy: core.serialization.string().optionalNullable(),
     });
 
@@ -36,11 +46,17 @@ export declare namespace Agent {
         accountId: string;
         latestVersion: number;
         type: string;
+        source: AgentSource.Raw;
+        providerIntegrationId?: (string | null | undefined) | null;
+        controlMode: AgentControlMode.Raw;
+        state: AgentState.Raw;
         latestVersionDetails?: (AgentVersion.Raw | null | undefined) | null;
         createdBySubject: Subject.Raw;
         manifest?: (Record<string, unknown> | null | undefined) | null;
         metadata?: (Record<string, unknown> | null | undefined) | null;
         agentIdentityId?: (string | null | undefined) | null;
+        jwtId?: (string | null | undefined) | null;
+        jwts?: (Jwt.Raw[] | null | undefined) | null;
         createdBy?: (string | null | undefined) | null;
     }
 }

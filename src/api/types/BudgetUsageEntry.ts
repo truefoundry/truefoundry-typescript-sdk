@@ -7,7 +7,7 @@ export interface BudgetUsageEntry {
     name: string;
     /** Budget type. */
     type: TrueFoundry.BudgetUsageEntryType;
-    /** Team that owns the budget; null for tenant-budget-config. */
+    /** Team that owns the budget; null for tenant-budget-config and user-budget-config. */
     teamName?: string | null;
     /** How counters are partitioned (per-user, per-model, per-virtual-account, aggregate, or metadata:<key>). */
     appliesTo: string;

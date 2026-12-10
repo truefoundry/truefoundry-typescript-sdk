@@ -33,6 +33,7 @@ export interface VirtualAccount {
     roleIds?: string[] | null;
     /** Roles with their associated resources. */
     rolesWithResource?: TrueFoundry.RoleWithResource[] | null;
+    permissionPreviews?: TrueFoundry.VirtualAccountPermissionPreviews;
     createdBy?: string | null;
     nextScheduledRotation?: string | null;
 }

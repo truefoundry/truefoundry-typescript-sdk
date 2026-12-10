@@ -8,6 +8,7 @@ import type * as TrueFoundry from "../index.js";
 export interface LoggingWhen {
     subjects?: TrueFoundry.InNotIn;
     models?: TrueFoundry.InNotIn;
+    mcpServers?: TrueFoundry.InNotIn;
     /** Metadata key-value pairs this config applies to (exact match) */
     metadata?: Record<string, string>;
 }

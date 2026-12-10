@@ -3,14 +3,25 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { CustomClassificationStrategy } from "./CustomClassificationStrategy.js";
+import { DecisionClassificationStrategy } from "./DecisionClassificationStrategy.js";
 import { HeuristicClassificationStrategy } from "./HeuristicClassificationStrategy.js";
 import { LlmClassificationStrategy } from "./LlmClassificationStrategy.js";
 
 export const ComplexityBasedLoadBalancingClassificationStrategy: core.serialization.Schema<
     serializers.ComplexityBasedLoadBalancingClassificationStrategy.Raw,
     TrueFoundry.ComplexityBasedLoadBalancingClassificationStrategy
-> = core.serialization.undiscriminatedUnion([HeuristicClassificationStrategy, LlmClassificationStrategy]);
+> = core.serialization.undiscriminatedUnion([
+    HeuristicClassificationStrategy,
+    LlmClassificationStrategy,
+    CustomClassificationStrategy,
+    DecisionClassificationStrategy,
+]);
 
 export declare namespace ComplexityBasedLoadBalancingClassificationStrategy {
-    export type Raw = HeuristicClassificationStrategy.Raw | LlmClassificationStrategy.Raw;
+    export type Raw =
+        | HeuristicClassificationStrategy.Raw
+        | LlmClassificationStrategy.Raw
+        | CustomClassificationStrategy.Raw
+        | DecisionClassificationStrategy.Raw;
 }

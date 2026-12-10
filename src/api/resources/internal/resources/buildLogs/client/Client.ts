@@ -80,7 +80,7 @@ export class BuildLogsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/x/build-logs/${core.url.encodePathParam(pipelineRunName)}`,
+                `api/svc/v1/x/build-logs/${core.url.encodePathParam(pipelineRunName, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,

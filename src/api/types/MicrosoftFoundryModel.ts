@@ -20,8 +20,6 @@ export interface MicrosoftFoundryModel {
     deploymentType?: TrueFoundry.MicrosoftFoundryModelDeploymentType;
     /** Specify the type of the Azure model */
     modelTypes: TrueFoundry.ModelType[];
-    /** The model publisher. Deployments published by anyone other than OpenAI are not yet routable through this provider's OpenAI-compatible endpoint. */
-    publisher: TrueFoundry.MicrosoftFoundryModelPublisher;
     cost?: TrueFoundry.ModelCostMetric;
     /** List of subjects that are authorized to access this integration. List of user fqn in format <user_type>:<username>. */
     authorizedSubjects?: string[];

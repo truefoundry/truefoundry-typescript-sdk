@@ -3,19 +3,19 @@
 import type * as TrueFoundry from "../../../../../api/index.js";
 import * as core from "../../../../../core/index.js";
 import type * as serializers from "../../../../index.js";
-import { AgentManifest } from "../../../../types/AgentManifest.js";
+import { AgentManifestV2 } from "../../../../types/AgentManifestV2.js";
 
 export const CreateOrUpdateAgentRequest: core.serialization.Schema<
     serializers.CreateOrUpdateAgentRequest.Raw,
     TrueFoundry.CreateOrUpdateAgentRequest
 > = core.serialization.object({
-    manifest: AgentManifest,
+    manifest: AgentManifestV2,
     dryRun: core.serialization.boolean().optionalNullable(),
 });
 
 export declare namespace CreateOrUpdateAgentRequest {
     export interface Raw {
-        manifest: AgentManifest.Raw;
+        manifest: AgentManifestV2.Raw;
         dryRun?: (boolean | null | undefined) | null;
     }
 }

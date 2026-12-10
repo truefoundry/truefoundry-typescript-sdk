@@ -10,4 +10,6 @@ export type AzureIntegrations =
     | TrueFoundry.AzureContainerRegistry
     | TrueFoundry.AzureBlobStorage
     | TrueFoundry.AzureVault
-    | TrueFoundry.AzureReposIntegration;
+    | TrueFoundry.AzureReposIntegration
+    | TrueFoundry.MicrosoftCopilotStudio
+    | TrueFoundry.MicrosoftFoundry;

@@ -21,4 +21,6 @@ export interface VirtualAccountManifest {
     identityProviderMapping?: TrueFoundry.IdentityProviderMapping[];
     /** Format of the issued token. Leave empty to use the platform default. */
     tokenType?: TrueFoundry.VirtualAccountManifestTokenType;
+    /** IPs and CIDRs this virtual account's token can be used from, for control plane and AI Gateway requests. Leave empty to allow any IP. If set, requests from any other address are denied. */
+    allowedIpCidrs?: string[];
 }

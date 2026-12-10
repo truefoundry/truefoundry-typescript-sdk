@@ -12,5 +12,7 @@ export const ProviderIntegrationType = {
     JwtAuth: "jwt-auth",
     McpServer: "mcp-server",
     GuardrailConfig: "guardrail-config",
+    AgentRegistry: "agent-registry",
+    TfyOtelCollector: "tfy-otel-collector",
 } as const;
 export type ProviderIntegrationType = (typeof ProviderIntegrationType)[keyof typeof ProviderIntegrationType];
