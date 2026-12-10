@@ -46,8 +46,12 @@ export const ProviderAccountProvider = {
     AwsSagemaker: "aws-sagemaker",
     Cerebras: "cerebras",
     Wafer: "wafer",
+    AlibabaCloud: "alibaba-cloud",
+    FireworksAi: "fireworks-ai",
+    Typesafe: "typesafe",
     Hashicorp: "hashicorp",
     SnowflakeCortex: "snowflake-cortex",
+    Snowflake: "snowflake",
     Cloudera: "cloudera",
     Xai: "xai",
     Baseten: "baseten",
@@ -59,5 +63,6 @@ export const ProviderAccountProvider = {
     SmallestAi: "smallest-ai",
     AwsClaudePlatform: "aws-claude-platform",
     AwsBedrockMantle: "aws-bedrock-mantle",
+    TruefoundryManaged: "truefoundry-managed",
 } as const;
 export type ProviderAccountProvider = (typeof ProviderAccountProvider)[keyof typeof ProviderAccountProvider];

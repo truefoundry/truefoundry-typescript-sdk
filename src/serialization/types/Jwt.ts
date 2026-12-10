@@ -14,6 +14,7 @@ export const Jwt: core.serialization.ObjectSchema<serializers.Jwt.Raw, TrueFound
     tokenType: JwtTokenType,
     createdAt: core.serialization.date(),
     updatedAt: core.serialization.date(),
+    lastAccessedAt: core.serialization.date().optionalNullable(),
 });
 
 export declare namespace Jwt {
@@ -26,5 +27,6 @@ export declare namespace Jwt {
         tokenType: JwtTokenType.Raw;
         createdAt: string;
         updatedAt: string;
+        lastAccessedAt?: (string | null | undefined) | null;
     }
 }

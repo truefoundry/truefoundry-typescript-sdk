@@ -15,6 +15,7 @@ export const GraphChartType: core.serialization.Schema<serializers.GraphChartTyp
         "horizontal_stacked_bar",
         "horizontal_box_plot",
         "bar_list",
+        "table",
     ]);
 
 export declare namespace GraphChartType {
@@ -27,5 +28,6 @@ export declare namespace GraphChartType {
         | "horizontal_bar"
         | "horizontal_stacked_bar"
         | "horizontal_box_plot"
-        | "bar_list";
+        | "bar_list"
+        | "table";
 }

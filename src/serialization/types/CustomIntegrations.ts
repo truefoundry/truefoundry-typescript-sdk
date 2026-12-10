@@ -9,6 +9,7 @@ import { CustomJwtAuthIntegration } from "./CustomJwtAuthIntegration.js";
 import { CustomUsernamePasswordArtifactsRegistry } from "./CustomUsernamePasswordArtifactsRegistry.js";
 import { EmailNotificationChannel } from "./EmailNotificationChannel.js";
 import { GenericSecretStoreIntegration } from "./GenericSecretStoreIntegration.js";
+import { WebhookNotificationChannel } from "./WebhookNotificationChannel.js";
 
 export const CustomIntegrations: core.serialization.Schema<
     serializers.CustomIntegrations.Raw,
@@ -16,6 +17,7 @@ export const CustomIntegrations: core.serialization.Schema<
 > = core.serialization.undiscriminatedUnion([
     CustomUsernamePasswordArtifactsRegistry,
     EmailNotificationChannel,
+    WebhookNotificationChannel,
     CustomHelmRepo,
     CustomBlobStorage,
     CustomJwtAuthIntegration,
@@ -26,6 +28,7 @@ export declare namespace CustomIntegrations {
     export type Raw =
         | CustomUsernamePasswordArtifactsRegistry.Raw
         | EmailNotificationChannel.Raw
+        | WebhookNotificationChannel.Raw
         | CustomHelmRepo.Raw
         | CustomBlobStorage.Raw
         | CustomJwtAuthIntegration.Raw

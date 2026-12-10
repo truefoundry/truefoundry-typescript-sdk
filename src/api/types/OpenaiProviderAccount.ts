@@ -10,8 +10,9 @@ export interface OpenaiProviderAccount {
     type: "provider-account/openai";
     /** The name of the OpenAI model account */
     name: string;
-    authData?: TrueFoundry.OpenaiApiKeyAuth;
-    /** Optional custom base URL for OpenAI API */
+    /** OpenAI authentication credentials */
+    authData?: TrueFoundry.OpenaiProviderAccountAuthData;
+    /** Optional custom base URL for OpenAI API. With Workload Identity Federation only the official API host is accepted: https://api.openai.com/v1, or a regional endpoint such as https://eu.api.openai.com/v1. */
     baseUrl?: string;
     /** List of integrations that are associated with the OpenAI model account */
     integrations: TrueFoundry.OpenAiIntegrations[];

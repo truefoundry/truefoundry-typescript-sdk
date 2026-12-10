@@ -25,7 +25,7 @@ export class VirtualAccountsClient {
     }
 
     /**
-     * List virtual accounts accessible to the current user.
+     * List accessible virtual accounts with permission previews.
      *
      * @param {TrueFoundry.ListVirtualAccountsRequest} request
      * @param {VirtualAccountsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -38,7 +38,7 @@ export class VirtualAccountsClient {
      *         limit: 10,
      *         offset: 0,
      *         nameSearchQuery: "staging-bot",
-     *         filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"name\",\"op\":\"STRING_CONTAINS\",\"value\":\"bot\"}]}"
+     *         filter: "{\"op\":\"and\",\"values\":[{\"field\":\"name\",\"op\":\"STRING_CONTAINS\",\"value\":\"bot\"}]}"
      *     })
      */
     public async list(
@@ -120,14 +120,21 @@ export class VirtualAccountsClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
 
     /**
-     * Create a new virtual account or update an existing one using the provided VirtualAccountManifest. Matching is by name — if the name matches an existing virtual account it is updated, otherwise a new one is created. Omitting `permissions` leaves the existing access untouched; an empty list is rejected.
+     * Create a new virtual account or update an existing one using the provided VirtualAccountManifest. Matching is by name — if the name matches an existing virtual account it is updated, otherwise a new one is created. Omitting `permissions` leaves the existing access untouched; an empty list is rejected. Unlike POST /v2/authorization, this endpoint still stores `resource_fqn: "*"` on provider-account and provider-integration so existing manifests round-trip. Prefer `{providerAccountCategory}:*` / `{integrationType}:*` (e.g. `model-provider-accounts:*` / `model:*`) for new grants.
      *
      * @param {TrueFoundry.ApplyVirtualAccountRequest} request
      * @param {VirtualAccountsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -345,7 +352,7 @@ export class VirtualAccountsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -424,7 +431,7 @@ export class VirtualAccountsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -503,7 +510,7 @@ export class VirtualAccountsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id)}/token`,
+                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id, errors.TrueFoundryError)}/token`,
             ),
             method: "GET",
             headers: _headers,
@@ -590,7 +597,7 @@ export class VirtualAccountsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id)}/sync-to-secret-store`,
+                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id, errors.TrueFoundryError)}/sync-to-secret-store`,
             ),
             method: "POST",
             headers: _headers,
@@ -681,7 +688,7 @@ export class VirtualAccountsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id)}/regenerate-token`,
+                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id, errors.TrueFoundryError)}/regenerate-token`,
             ),
             method: "POST",
             headers: _headers,
@@ -784,7 +791,7 @@ export class VirtualAccountsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id)}/jwt/${core.url.encodePathParam(jwtId)}`,
+                `api/svc/v1/virtual-accounts/${core.url.encodePathParam(id, errors.TrueFoundryError)}/jwt/${core.url.encodePathParam(jwtId, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,

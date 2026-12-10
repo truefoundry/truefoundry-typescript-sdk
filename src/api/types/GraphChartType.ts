@@ -11,5 +11,6 @@ export const GraphChartType = {
     HorizontalStackedBar: "horizontal_stacked_bar",
     HorizontalBoxPlot: "horizontal_box_plot",
     BarList: "bar_list",
+    Table: "table",
 } as const;
 export type GraphChartType = (typeof GraphChartType)[keyof typeof GraphChartType];

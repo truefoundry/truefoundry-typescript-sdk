@@ -3,7 +3,7 @@
 import type * as TrueFoundry from "../index.js";
 
 export interface BudgetEntityUsage {
-    /** Entity counter this usage maps to; null for aggregate budgets. */
+    /** Entity counter this usage maps to (for example `{user:alice@co.com}` or `{virtual-account:my-virtual-account}`); null for aggregate budgets. */
     entity?: string | null;
     /** Per-period usage keyed by period (cost_per_day, cost_per_month, ...). */
     periods: Record<string, TrueFoundry.PeriodUsage>;

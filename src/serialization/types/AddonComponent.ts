@@ -24,10 +24,8 @@ export const AddonComponent: core.serialization.ObjectSchema<
     installed: core.serialization.boolean().optionalNullable(),
     status: AddonComponentStatus.optionalNullable(),
     version: core.serialization.string().optionalNullable(),
-    manifest: core.serialization.record(core.serialization.string(), core.serialization.unknown()).optionalNullable(),
     installationSource: core.serialization.string().optionalNullable(),
     unsupportedClusterTypes: core.serialization.list(ClusterType).optionalNullable(),
-    required: core.serialization.boolean().optionalNullable(),
     knownCrDs: core.serialization.property(
         "knownCRDs",
         core.serialization.list(core.serialization.string()).optionalNullable(),
@@ -52,10 +50,8 @@ export declare namespace AddonComponent {
         installed?: (boolean | null | undefined) | null;
         status?: (AddonComponentStatus.Raw | null | undefined) | null;
         version?: (string | null | undefined) | null;
-        manifest?: (Record<string, unknown> | null | undefined) | null;
         installationSource?: (string | null | undefined) | null;
         unsupportedClusterTypes?: (ClusterType.Raw[] | null | undefined) | null;
-        required?: (boolean | null | undefined) | null;
         knownCRDs?: (string[] | null | undefined) | null;
         source?: (AddOnComponentSource.Raw | null | undefined) | null;
         upgrades?: (UpgradeData.Raw | null | undefined) | null;

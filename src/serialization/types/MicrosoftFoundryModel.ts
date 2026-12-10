@@ -4,7 +4,6 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { MicrosoftFoundryModelDeploymentType } from "./MicrosoftFoundryModelDeploymentType.js";
-import { MicrosoftFoundryModelPublisher } from "./MicrosoftFoundryModelPublisher.js";
 import { ModelCostMetric } from "./ModelCostMetric.js";
 import { ModelType } from "./ModelType.js";
 
@@ -19,7 +18,6 @@ export const MicrosoftFoundryModel: core.serialization.ObjectSchema<
     foundationModel: core.serialization.property("foundation_model", core.serialization.string().optional()),
     deploymentType: core.serialization.property("deployment_type", MicrosoftFoundryModelDeploymentType.optional()),
     modelTypes: core.serialization.property("model_types", core.serialization.list(ModelType)),
-    publisher: MicrosoftFoundryModelPublisher,
     cost: ModelCostMetric.optional(),
     authorizedSubjects: core.serialization.property(
         "authorized_subjects",
@@ -36,7 +34,6 @@ export declare namespace MicrosoftFoundryModel {
         foundation_model?: string | null;
         deployment_type?: MicrosoftFoundryModelDeploymentType.Raw | null;
         model_types: ModelType.Raw[];
-        publisher: MicrosoftFoundryModelPublisher.Raw;
         cost?: ModelCostMetric.Raw | null;
         authorized_subjects?: string[] | null;
     }

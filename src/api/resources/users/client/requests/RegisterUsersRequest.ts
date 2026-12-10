@@ -15,6 +15,6 @@ export interface RegisterUsersRequest {
     skipIfUserExists?: boolean | null;
     /** When true, validates the request without persisting changes. */
     dryRun?: boolean | null;
-    /** URL the user is redirected to when they accept the invite. Required when sendInviteEmail is true. */
+    /** URL the user is redirected to when they accept the invite. Required when sendInviteEmail is true: pass the control plane URL followed by /invite-accept. */
     acceptInviteClientUrl?: string | null;
 }

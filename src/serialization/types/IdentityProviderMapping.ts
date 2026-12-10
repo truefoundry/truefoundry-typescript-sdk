@@ -9,12 +9,14 @@ export const IdentityProviderMapping: core.serialization.ObjectSchema<
     TrueFoundry.IdentityProviderMapping
 > = core.serialization.object({
     identityProvider: core.serialization.property("identity_provider", core.serialization.string()),
-    value: core.serialization.string(),
+    value: core.serialization.string().optional(),
+    claims: core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
 });
 
 export declare namespace IdentityProviderMapping {
     export interface Raw {
         identity_provider: string;
-        value: string;
+        value?: string | null;
+        claims?: Record<string, string> | null;
     }
 }

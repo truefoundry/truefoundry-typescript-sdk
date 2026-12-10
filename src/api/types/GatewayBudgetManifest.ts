@@ -5,4 +5,7 @@ import type * as TrueFoundry from "../index.js";
 /**
  * The budget manifest.
  */
-export type GatewayBudgetManifest = TrueFoundry.TenantBudgetConfig | TrueFoundry.TeamBudgetConfig;
+export type GatewayBudgetManifest =
+    | TrueFoundry.TenantBudgetConfig
+    | TrueFoundry.TeamBudgetConfig
+    | TrueFoundry.UserBudgetConfig;

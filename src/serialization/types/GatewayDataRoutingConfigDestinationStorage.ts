@@ -14,11 +14,16 @@ export const GatewayDataRoutingConfigDestinationStorage: core.serialization.Obje
         "traces_retention_period_days",
         core.serialization.number().optional(),
     ),
+    metricsRetentionPeriodDays: core.serialization.property(
+        "metrics_retention_period_days",
+        core.serialization.number().optional(),
+    ),
 });
 
 export declare namespace GatewayDataRoutingConfigDestinationStorage {
     export interface Raw {
         storage: GatewayDataRoutingConfigDestinationStorageStorage.Raw;
         traces_retention_period_days?: number | null;
+        metrics_retention_period_days?: number | null;
     }
 }

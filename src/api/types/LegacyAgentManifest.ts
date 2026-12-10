@@ -9,7 +9,7 @@ export interface LegacyAgentManifest {
     name: string;
     /** The description of the Agent */
     description: string;
-    source: TrueFoundry.AgentSource;
+    source: TrueFoundry.LegacyAgentSource;
     /** List of users who have access to this Agent */
     collaborators?: TrueFoundry.Collaborator[];
     /** Sample inputs for your agent. These inputs are shown as an example in the "Agent Chat" page. (Click on Try Now in the agent listing page) */

@@ -10,4 +10,5 @@ export type BudgetV2AppliesTo =
     | TrueFoundry.BudgetV2AppliesToPerUser
     | TrueFoundry.BudgetV2AppliesToPerModel
     | TrueFoundry.BudgetV2AppliesToPerVirtualAccount
+    | TrueFoundry.BudgetV2AppliesToPerAgent
     | TrueFoundry.BudgetV2AppliesToMetadata;

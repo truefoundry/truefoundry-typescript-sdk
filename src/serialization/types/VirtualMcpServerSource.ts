@@ -3,7 +3,6 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
-import { McpServerHeaderOverrideAuth } from "./McpServerHeaderOverrideAuth.js";
 
 export const VirtualMcpServerSource: core.serialization.ObjectSchema<
     serializers.VirtualMcpServerSource.Raw,
@@ -14,13 +13,11 @@ export const VirtualMcpServerSource: core.serialization.ObjectSchema<
         "enabled_tools",
         core.serialization.list(core.serialization.string()).optional(),
     ),
-    authData: core.serialization.property("auth_data", McpServerHeaderOverrideAuth.optional()),
 });
 
 export declare namespace VirtualMcpServerSource {
     export interface Raw {
         name: string;
         enabled_tools?: string[] | null;
-        auth_data?: McpServerHeaderOverrideAuth.Raw | null;
     }
 }

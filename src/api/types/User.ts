@@ -17,4 +17,6 @@ export interface User {
     updatedAt: Date;
     /** Timestamp when the user last accessed the platform. */
     lastAccessedAt?: Date | null;
+    /** Timestamp when all sessions of the user were last revoked. */
+    sessionsRevokedAt?: Date | null;
 }

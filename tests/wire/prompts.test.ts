@@ -288,18 +288,12 @@ describe("PromptsClient", () => {
                     messages: [{ role: "system", content: "content" }],
                     model_configuration: { provider: "provider", model: "model" },
                     tools: [{ type: "function", function: { name: "name" } }],
-                    mcp_servers: [
-                        { type: "mcp-server-fqn", integration_fqn: "integration_fqn", enable_all_tools: true },
-                    ],
                     response_format: { type: "json_object" },
                     routing_config: {
                         type: "weight-based-routing",
                         load_balance_targets: [{ target: "target", weight: 1 }],
                     },
                     cache_config: { type: "semantic", similarity_threshold: 1.1, ttl: 1.1 },
-                    tool_call_to_mcp_mapping: {
-                        key: { mcp_server_integration_id: "mcp_server_integration_id", tool_name: "tool_name" },
-                    },
                     logging_config: { enabled: true },
                     sub_agents: [{ name: "name" }],
                 },
@@ -377,13 +371,6 @@ describe("PromptsClient", () => {
                             },
                         },
                     ],
-                    mcpServers: [
-                        {
-                            type: "mcp-server-fqn",
-                            integrationFqn: "integration_fqn",
-                            enableAllTools: true,
-                        },
-                    ],
                     responseFormat: {
                         type: "json_object",
                     },
@@ -400,12 +387,6 @@ describe("PromptsClient", () => {
                         type: "semantic",
                         similarityThreshold: 1.1,
                         ttl: 1.1,
-                    },
-                    toolCallToMcpMapping: {
-                        key: {
-                            mcpServerIntegrationId: "mcp_server_integration_id",
-                            toolName: "tool_name",
-                        },
                     },
                     loggingConfig: {
                         enabled: true,

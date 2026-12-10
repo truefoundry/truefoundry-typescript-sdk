@@ -6,8 +6,8 @@ export interface GatewayInstallation {
     /** System-generated gateway installation ID. */
     id: string;
     serviceAccountId?: string | null;
-    manifest: Record<string, unknown>;
-    enabled: boolean;
+    /** Gateway installation manifest */
+    manifest: TrueFoundry.GatewayInstallationManifest;
     tenantName: string;
     createdBySubject?: TrueFoundry.Subject | null;
     createdAt: Date;

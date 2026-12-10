@@ -56,7 +56,7 @@ export class ClustersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/x/clusters/${core.url.encodePathParam(id)}/autoprovisioning-state`,
+                `api/svc/v1/x/clusters/${core.url.encodePathParam(id, errors.TrueFoundryError)}/autoprovisioning-state`,
             ),
             method: "GET",
             headers: _headers,

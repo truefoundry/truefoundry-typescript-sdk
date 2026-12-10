@@ -38,6 +38,7 @@ describe("UsersClient", () => {
             },
             createdAt: "2024-01-15T09:30:00Z",
             isBillingEnabled: true,
+            isEnterpriseTier: true,
             actor: { organization: "org_abc123" },
             serviceAccountMetadata: { key: "value" },
             account: {
@@ -134,6 +135,7 @@ describe("UsersClient", () => {
             },
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
             isBillingEnabled: true,
+            isEnterpriseTier: true,
             actor: {
                 organization: "org_abc123",
             },

@@ -8,4 +8,5 @@ export type ModelCostMetric =
     | TrueFoundry.PerMillionCharactersCostMetric
     | TrueFoundry.PerMinuteOfAudioCostMetric
     | TrueFoundry.OcrCostMetric
+    | TrueFoundry.PerSecondOfVideoCostMetric
     | TrueFoundry.PublicCostMetric;

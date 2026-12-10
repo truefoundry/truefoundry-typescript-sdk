@@ -10,7 +10,7 @@ export interface JobAlert {
     notificationChannel?: string;
     /** List of recipients' email addresses if the notification channel is Email. */
     toEmails?: string[];
-    notificationTarget?: TrueFoundry.NotificationTarget;
+    notificationTarget?: TrueFoundry.NotificationTargetForAlertRule;
     /** Send an alert when the job starts */
     onStart?: boolean;
     onCompletion?: boolean;

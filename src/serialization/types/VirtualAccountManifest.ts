@@ -29,6 +29,10 @@ export const VirtualAccountManifest: core.serialization.ObjectSchema<
         core.serialization.list(IdentityProviderMapping).optional(),
     ),
     tokenType: core.serialization.property("token_type", VirtualAccountManifestTokenType.optional()),
+    allowedIpCidrs: core.serialization.property(
+        "allowed_ip_cidrs",
+        core.serialization.list(core.serialization.string()).optional(),
+    ),
 });
 
 export declare namespace VirtualAccountManifest {
@@ -44,5 +48,6 @@ export declare namespace VirtualAccountManifest {
         tags?: Record<string, unknown> | null;
         identity_provider_mapping?: IdentityProviderMapping.Raw[] | null;
         token_type?: VirtualAccountManifestTokenType.Raw | null;
+        allowed_ip_cidrs?: string[] | null;
     }
 }

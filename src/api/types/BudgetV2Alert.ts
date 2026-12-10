@@ -9,5 +9,5 @@ export interface BudgetV2Alert {
     /** List of usage percentages (0-100) at which alerts should be triggered. Default thresholds are [75, 90, 95, 100]. */
     thresholds: number[];
     /** Select where to send budget alert notifications */
-    notificationTarget?: TrueFoundry.NotificationTarget[];
+    notificationTarget?: TrueFoundry.NotificationTargetForBudget[];
 }

@@ -14,8 +14,8 @@ export const MicrosoftFoundryProviderAccount: core.serialization.ObjectSchema<
 > = core.serialization.object({
     type: core.serialization.stringLiteral("provider-account/microsoft-foundry"),
     name: core.serialization.string(),
-    openaiEndpoint: core.serialization.property("openai_endpoint", core.serialization.string().optional()),
-    projectEndpoint: core.serialization.property("project_endpoint", core.serialization.string().optional()),
+    openaiEndpoint: core.serialization.property("openai_endpoint", core.serialization.string()),
+    projectEndpoint: core.serialization.property("project_endpoint", core.serialization.string()),
     authData: core.serialization.property("auth_data", MicrosoftFoundryProviderAccountAuthData),
     integrations: core.serialization.list(MicrosoftFoundryModel),
     collaborators: core.serialization.list(Collaborator).optional(),
@@ -27,8 +27,8 @@ export declare namespace MicrosoftFoundryProviderAccount {
     export interface Raw {
         type: "provider-account/microsoft-foundry";
         name: string;
-        openai_endpoint?: string | null;
-        project_endpoint?: string | null;
+        openai_endpoint: string;
+        project_endpoint: string;
         auth_data: MicrosoftFoundryProviderAccountAuthData.Raw;
         integrations: MicrosoftFoundryModel.Raw[];
         collaborators?: Collaborator.Raw[] | null;

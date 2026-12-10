@@ -13,10 +13,8 @@ export interface AddonComponent {
     installed?: boolean | null;
     status?: TrueFoundry.AddonComponentStatus | null;
     version?: string | null;
-    manifest?: Record<string, unknown> | null;
     installationSource?: string | null;
     unsupportedClusterTypes?: TrueFoundry.ClusterType[] | null;
-    required?: boolean | null;
     knownCrDs?: string[] | null;
     source?: TrueFoundry.AddOnComponentSource | null;
     upgrades?: TrueFoundry.UpgradeData | null;

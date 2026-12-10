@@ -9,12 +9,15 @@ export const GetGatewayConfigAiGatewayRequestType: core.serialization.Schema<
     TrueFoundry.internal.GetGatewayConfigAiGatewayRequestType
 > = core.serialization.enum_([
     "gateway-rate-limiting-config",
+    "tenant-rate-limit-config/model",
+    "tenant-rate-limit-config/mcp",
     "gateway-fallback-config",
     "gateway-load-balancing-config",
     "gateway-guardrails-config",
     "gateway-budget-config",
     "tenant-budget-config",
     "team-budget-config",
+    "user-budget-config",
     "gateway-otel-config",
     "gateway-global-settings",
     "gateway-data-access-config",
@@ -25,12 +28,15 @@ export const GetGatewayConfigAiGatewayRequestType: core.serialization.Schema<
 export declare namespace GetGatewayConfigAiGatewayRequestType {
     export type Raw =
         | "gateway-rate-limiting-config"
+        | "tenant-rate-limit-config/model"
+        | "tenant-rate-limit-config/mcp"
         | "gateway-fallback-config"
         | "gateway-load-balancing-config"
         | "gateway-guardrails-config"
         | "gateway-budget-config"
         | "tenant-budget-config"
         | "team-budget-config"
+        | "user-budget-config"
         | "gateway-otel-config"
         | "gateway-global-settings"
         | "gateway-data-access-config"

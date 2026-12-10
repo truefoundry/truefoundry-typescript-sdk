@@ -9,10 +9,17 @@ export const EnkryptAiGuardrailConfigConfig: core.serialization.ObjectSchema<
     TrueFoundry.EnkryptAiGuardrailConfigConfig
 > = core.serialization.object({
     guardrailName: core.serialization.property("guardrail_name", core.serialization.string()),
+    baseUrl: core.serialization.property("base_url", core.serialization.string().optional()),
+    userMetadata: core.serialization.property(
+        "user_metadata",
+        core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
+    ),
 });
 
 export declare namespace EnkryptAiGuardrailConfigConfig {
     export interface Raw {
         guardrail_name: string;
+        base_url?: string | null;
+        user_metadata?: Record<string, string> | null;
     }
 }

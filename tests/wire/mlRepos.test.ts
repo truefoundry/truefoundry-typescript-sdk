@@ -163,6 +163,7 @@ describe("MlReposClient", () => {
                 },
             ],
             pagination: { total: 100, offset: 0, limit: 10 },
+            asset_counts: { key: 1 },
         };
 
         server
@@ -198,6 +199,9 @@ describe("MlReposClient", () => {
                 total: 100,
                 offset: 0,
                 limit: 10,
+            },
+            assetCounts: {
+                key: 1,
             },
         };
         const page = await client.mlRepos.list({

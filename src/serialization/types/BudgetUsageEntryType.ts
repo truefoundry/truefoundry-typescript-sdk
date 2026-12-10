@@ -7,8 +7,8 @@ import type * as serializers from "../index.js";
 export const BudgetUsageEntryType: core.serialization.Schema<
     serializers.BudgetUsageEntryType.Raw,
     TrueFoundry.BudgetUsageEntryType
-> = core.serialization.enum_(["tenant-budget-config", "team-budget-config"]);
+> = core.serialization.enum_(["tenant-budget-config", "team-budget-config", "user-budget-config"]);
 
 export declare namespace BudgetUsageEntryType {
-    export type Raw = "tenant-budget-config" | "team-budget-config";
+    export type Raw = "tenant-budget-config" | "team-budget-config" | "user-budget-config";
 }

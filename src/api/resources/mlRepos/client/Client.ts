@@ -58,7 +58,7 @@ export class MlReposClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/ml-repos/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/ml-repos/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -132,7 +132,7 @@ export class MlReposClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/ml-repos/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/ml-repos/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -195,12 +195,31 @@ export class MlReposClient {
             async (
                 request: TrueFoundry.ListMlReposRequest,
             ): Promise<core.WithRawResponse<TrueFoundry.ListMlReposResponse>> => {
-                const { limit = 100, offset = 0, name, attributes } = request;
+                const {
+                    limit = 100,
+                    offset = 0,
+                    name,
+                    attributes,
+                    search,
+                    assetType,
+                    includeAssetCounts = false,
+                } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     offset,
                     name,
                     attributes: attributes !== undefined ? toJson(attributes) : undefined,
+                    search,
+                    asset_type:
+                        assetType !== undefined
+                            ? serializers.ListMlReposRequestAssetType.jsonOrThrow(assetType, {
+                                  unrecognizedObjectKeys: "passthrough",
+                                  allowUnrecognizedUnionMembers: true,
+                                  allowUnrecognizedEnumValues: true,
+                                  omitUndefined: true,
+                              })
+                            : undefined,
+                    include_asset_counts: includeAssetCounts,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -259,8 +278,15 @@ export class MlReposClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }

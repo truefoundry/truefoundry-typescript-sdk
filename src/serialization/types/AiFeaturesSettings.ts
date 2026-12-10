@@ -3,6 +3,7 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { AiFeaturesSettingsAiProvider } from "./AiFeaturesSettingsAiProvider.js";
 
 export const AiFeaturesSettings: core.serialization.ObjectSchema<
     serializers.AiFeaturesSettings.Raw,
@@ -10,13 +11,13 @@ export const AiFeaturesSettings: core.serialization.ObjectSchema<
 > = core.serialization.object({
     type: core.serialization.stringLiteral("settings/ai-features"),
     enabled: core.serialization.boolean(),
-    aiProvider: core.serialization.property("ai_provider", core.serialization.stringLiteral("truefoundry")),
+    aiProvider: core.serialization.property("ai_provider", AiFeaturesSettingsAiProvider.optional()),
 });
 
 export declare namespace AiFeaturesSettings {
     export interface Raw {
         type: "settings/ai-features";
         enabled: boolean;
-        ai_provider: "truefoundry";
+        ai_provider?: AiFeaturesSettingsAiProvider.Raw | null;
     }
 }

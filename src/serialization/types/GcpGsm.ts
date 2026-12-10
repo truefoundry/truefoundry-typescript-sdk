@@ -4,12 +4,14 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { GcpKeyFileAuth } from "./GcpKeyFileAuth.js";
+import { GcpRegion } from "./GcpRegion.js";
 
 export const GcpGsm: core.serialization.ObjectSchema<serializers.GcpGsm.Raw, TrueFoundry.GcpGsm> =
     core.serialization.object({
         type: core.serialization.stringLiteral("integration/secret-store/gcp/gsm"),
         name: core.serialization.string(),
         authData: core.serialization.property("auth_data", GcpKeyFileAuth.optional()),
+        replicationLocation: core.serialization.property("replication_location", GcpRegion.optional()),
         authorizedSubjects: core.serialization.property(
             "authorized_subjects",
             core.serialization.list(core.serialization.string()).optional(),
@@ -21,6 +23,7 @@ export declare namespace GcpGsm {
         type: "integration/secret-store/gcp/gsm";
         name: string;
         auth_data?: GcpKeyFileAuth.Raw | null;
+        replication_location?: GcpRegion.Raw | null;
         authorized_subjects?: string[] | null;
     }
 }

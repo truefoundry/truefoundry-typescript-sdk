@@ -18,6 +18,8 @@ export const ModelType: core.serialization.Schema<serializers.ModelType.Raw, Tru
         "image",
         "responses",
         "ocr",
+        "video",
+        "decision",
     ]);
 
 export declare namespace ModelType {
@@ -33,5 +35,7 @@ export declare namespace ModelType {
         | "moderation"
         | "image"
         | "responses"
-        | "ocr";
+        | "ocr"
+        | "video"
+        | "decision";
 }

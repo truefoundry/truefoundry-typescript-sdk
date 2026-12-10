@@ -1,7 +1,6 @@
 # Truefoundry TypeScript Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Ftruefoundry%2Ftruefoundry-typescript-sdk)
-[![npm shield](https://img.shields.io/npm/v/truefoundry-sdk)](https://www.npmjs.com/package/truefoundry-sdk)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Truefoundry%2FTypeScript)
 
 This library provides convenient access to the TrueFoundry API.
 
@@ -13,7 +12,6 @@ This library provides convenient access to the TrueFoundry API.
 
 ## Table of Contents
 
-- [Installation](#installation)
 - [Reference](#reference)
 - [Usage](#usage)
 - [Request and Response Types](#request-and-response-types)
@@ -33,22 +31,16 @@ This library provides convenient access to the TrueFoundry API.
   - [Runtime Compatibility](#runtime-compatibility)
 - [Contributing](#contributing)
 
-## Installation
-
-```sh
-npm i -s truefoundry-sdk
-```
-
 ## Reference
 
-A full reference for this library is available [here](https://github.com/truefoundry/truefoundry-typescript-sdk/blob/HEAD/./reference.md).
+A full reference for this library is available [here](./reference.md).
 
 ## Usage
 
 Instantiate and use the client with the following:
 
 ```typescript
-import { TrueFoundryClient } from "truefoundry-sdk";
+import { TrueFoundryClient } from "./src/Client";
 
 const client = new TrueFoundryClient({ baseUrl: "YOUR_BASE_URL", apiKey: "YOUR_API_KEY" });
 const pageableResponse = await client.applications.list({
@@ -65,7 +57,7 @@ let page = await client.applications.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -78,7 +70,7 @@ The SDK exports all request and response types as TypeScript interfaces. Simply 
 following namespace:
 
 ```typescript
-import { TrueFoundry } from "truefoundry-sdk";
+import { TrueFoundry } from "TrueFoundry";
 
 const request: TrueFoundry.GetIdFromFqnInternalRequest = {
     ...
@@ -91,7 +83,7 @@ When the API returns a non-success status code (4xx or 5xx response), a subclass
 will be thrown.
 
 ```typescript
-import { TrueFoundryError } from "truefoundry-sdk";
+import { TrueFoundryError } from "TrueFoundry";
 
 try {
     await client.applications.list(...);
@@ -110,7 +102,7 @@ try {
 List endpoints are paginated. The SDK provides an iterator so that you can simply loop over the items:
 
 ```typescript
-import { TrueFoundryClient } from "truefoundry-sdk";
+import { TrueFoundryClient } from "./src/Client";
 
 const client = new TrueFoundryClient({ baseUrl: "YOUR_BASE_URL", apiKey: "YOUR_API_KEY" });
 const pageableResponse = await client.users.list({
@@ -129,7 +121,7 @@ let page = await client.users.list({
     query: "john@example.com"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -143,7 +135,7 @@ const response = page.response;
 This SDK supports direct imports of subpackage clients, which allows JavaScript bundlers to tree-shake and include only the imported subpackage code. This results in much smaller bundle sizes.
 
 ```typescript
-import { InternalClient } from 'truefoundry-sdk/internal';
+import { InternalClient } from 'TrueFoundry/internal';
 
 const client = new InternalClient({...});
 ```
@@ -153,7 +145,7 @@ const client = new InternalClient({...});
 If you would like to send additional headers as part of the request, use the `headers` request option.
 
 ```typescript
-import { TrueFoundryClient } from "truefoundry-sdk";
+import { TrueFoundryClient } from "TrueFoundry";
 
 const client = new TrueFoundryClient({
     ...
@@ -187,19 +179,12 @@ The SDK is instrumented with automatic retries with exponential backoff. A reque
 as the request is deemed retryable and the number of retry attempts has not grown larger than the configured
 retry limit (default: 2).
 
-Which status codes are retried depends on the `retryStatusCodes` generator configuration:
+A request is deemed retryable when any of the following HTTP status codes is returned:
 
-**`legacy`** (current default): retries on
 - [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
 - [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
 - [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (All server errors, including 500)
 
-**`recommended`**: retries on
-- [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
-- [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
-- [502](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502) (Bad Gateway)
-- [503](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503) (Service Unavailable)
-- [504](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504) (Gateway Timeout)
 
 Use the `maxRetries` request option to configure this behavior.
 
@@ -240,7 +225,7 @@ The `.withRawResponse()` method returns a promise that results to an object with
 const { data, rawResponse } = await client.applications.list(...).withRawResponse();
 
 console.log(data);
-console.log(rawResponse.headers['X-My-Header']);
+console.log(rawResponse.headers.get('X-My-Header'));
 ```
 
 ### Logging
@@ -248,7 +233,7 @@ console.log(rawResponse.headers['X-My-Header']);
 The SDK supports logging. You can configure the logger by passing in a `logging` object to the client options.
 
 ```typescript
-import { TrueFoundryClient, logging } from "truefoundry-sdk";
+import { TrueFoundryClient, logging } from "TrueFoundry";
 
 const client = new TrueFoundryClient({
     ...
@@ -277,6 +262,7 @@ To provide a custom logger, you can pass in an object that implements the `loggi
 
 Here's an example using the popular `winston` logging library.
 ```ts
+import { logging } from "TrueFoundry";
 import winston from 'winston';
 
 const winstonLogger = winston.createLogger({...});
@@ -292,6 +278,7 @@ const logger: logging.ILogger = {
 Here's an example using the popular `pino` logging library.
 
 ```ts
+import { logging } from "TrueFoundry";
 import pino from 'pino';
 
 const pinoLogger = pino({...});
@@ -332,7 +319,7 @@ The SDK provides a way for you to customize the underlying HTTP client / Fetch f
 unsupported environment, this provides a way for you to break glass and ensure the SDK works.
 
 ```typescript
-import { TrueFoundryClient } from "truefoundry-sdk";
+import { TrueFoundryClient } from "TrueFoundry";
 
 const client = new TrueFoundryClient({
     ...
@@ -353,6 +340,13 @@ The SDK works in the following runtimes:
 - Deno v1.25+
 - Bun 1.0+
 - React Native
+
+
+The client reads default credentials from environment variables through `process.env`, which is only
+defined in Node.js-compatible runtimes. To construct the client in runtimes that don't define `process`
+(for example Cloudflare Workers or browsers), pass the credentials explicitly or generate the SDK with
+`guardProcessEnvAccess: true`.
+
 
 
 ## Contributing

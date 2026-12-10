@@ -4,6 +4,7 @@ export interface A2AAgentSkill {
     id: string;
     name: string;
     description: string;
+    /** +uiType=TagsInput */
     tags?: string[];
     examples?: string[];
     inputModes?: string[];

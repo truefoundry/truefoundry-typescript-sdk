@@ -19,9 +19,11 @@ export interface Session {
     metadata?: TrueFoundry.UserMetadata | null;
     createdAt?: Date | null;
     isBillingEnabled?: boolean | null;
+    isEnterpriseTier?: boolean | null;
     actor?: TrueFoundry.SessionActor | null;
     serviceAccountMetadata?: Record<string, unknown> | null;
     account?: TrueFoundry.Account | null;
     rootAccount?: TrueFoundry.Account | null;
+    identity?: TrueFoundry.IdentityV2 | null;
     effectiveUserId: string;
 }

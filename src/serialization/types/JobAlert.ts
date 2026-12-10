@@ -3,7 +3,7 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
-import { NotificationTarget } from "./NotificationTarget.js";
+import { NotificationTargetForAlertRule } from "./NotificationTargetForAlertRule.js";
 
 export const JobAlert: core.serialization.ObjectSchema<serializers.JobAlert.Raw, TrueFoundry.JobAlert> =
     core.serialization.object({
@@ -15,7 +15,10 @@ export const JobAlert: core.serialization.ObjectSchema<serializers.JobAlert.Raw,
             "to_emails",
             core.serialization.list(core.serialization.string()).optional(),
         ),
-        notificationTarget: core.serialization.property("notification_target", NotificationTarget.optional()),
+        notificationTarget: core.serialization.property(
+            "notification_target",
+            NotificationTargetForAlertRule.optional(),
+        ),
         onStart: core.serialization.property("on_start", core.serialization.boolean().optional()),
         onCompletion: core.serialization.property("on_completion", core.serialization.boolean().optional()),
         onFailure: core.serialization.property("on_failure", core.serialization.boolean().optional()),
@@ -25,7 +28,7 @@ export declare namespace JobAlert {
     export interface Raw {
         notification_channel?: string | null;
         to_emails?: string[] | null;
-        notification_target?: NotificationTarget.Raw | null;
+        notification_target?: NotificationTargetForAlertRule.Raw | null;
         on_start?: boolean | null;
         on_completion?: boolean | null;
         on_failure?: boolean | null;

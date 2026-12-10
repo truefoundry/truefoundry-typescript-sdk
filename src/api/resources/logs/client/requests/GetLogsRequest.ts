@@ -33,7 +33,7 @@ export interface GetLogsRequest {
     podName?: string | null;
     /** Name of the container whose logs to fetch. */
     containerName?: string | null;
-    /** List of pod names whose logs to fetch. Cannot be used together with podName or podNamesRegex. */
+    /** List of pod names or regex patterns whose logs to fetch. Cannot be used together with podName or podNamesRegex. */
     podNames?: string[] | null;
     /** Regex pattern matching pod names whose logs to fetch. Cannot be used together with podName or podNames. */
     podNamesRegex?: string | null;

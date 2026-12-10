@@ -6,12 +6,10 @@ import type * as serializers from "../index.js";
 import { BaseArtifactVersion } from "./BaseArtifactVersion.js";
 import { ChatMessageTurn } from "./ChatMessageTurn.js";
 import { ChatPromptManifestCacheConfig } from "./ChatPromptManifestCacheConfig.js";
-import { ChatPromptManifestMcpServersItem } from "./ChatPromptManifestMcpServersItem.js";
 import { ChatPromptManifestResponseFormat } from "./ChatPromptManifestResponseFormat.js";
 import { ChatPromptManifestRoutingConfig } from "./ChatPromptManifestRoutingConfig.js";
 import { Guardrails } from "./Guardrails.js";
 import { LoggingConfig } from "./LoggingConfig.js";
-import { McpServerToolDetails } from "./McpServerToolDetails.js";
 import { ModelConfiguration } from "./ModelConfiguration.js";
 import { SubAgent } from "./SubAgent.js";
 import { ToolSchema } from "./ToolSchema.js";
@@ -30,18 +28,10 @@ export const ChatPromptManifest: core.serialization.ObjectSchema<
             .optional(),
         modelConfiguration: core.serialization.property("model_configuration", ModelConfiguration.optional()),
         tools: core.serialization.list(ToolSchema).optional(),
-        mcpServers: core.serialization.property(
-            "mcp_servers",
-            core.serialization.list(ChatPromptManifestMcpServersItem).optional(),
-        ),
         guardrails: Guardrails.optional(),
         responseFormat: core.serialization.property("response_format", ChatPromptManifestResponseFormat.optional()),
         routingConfig: core.serialization.property("routing_config", ChatPromptManifestRoutingConfig.optional()),
         cacheConfig: core.serialization.property("cache_config", ChatPromptManifestCacheConfig.optional()),
-        toolCallToMcpMapping: core.serialization.property(
-            "tool_call_to_mcp_mapping",
-            core.serialization.record(core.serialization.string(), McpServerToolDetails).optional(),
-        ),
         loggingConfig: core.serialization.property("logging_config", LoggingConfig.optional()),
         subAgents: core.serialization.property("sub_agents", core.serialization.list(SubAgent).optional()),
     })
@@ -56,12 +46,10 @@ export declare namespace ChatPromptManifest {
         variables?: Record<string, string | null | undefined> | null;
         model_configuration?: ModelConfiguration.Raw | null;
         tools?: ToolSchema.Raw[] | null;
-        mcp_servers?: ChatPromptManifestMcpServersItem.Raw[] | null;
         guardrails?: Guardrails.Raw | null;
         response_format?: ChatPromptManifestResponseFormat.Raw | null;
         routing_config?: ChatPromptManifestRoutingConfig.Raw | null;
         cache_config?: ChatPromptManifestCacheConfig.Raw | null;
-        tool_call_to_mcp_mapping?: Record<string, McpServerToolDetails.Raw> | null;
         logging_config?: LoggingConfig.Raw | null;
         sub_agents?: SubAgent.Raw[] | null;
     }

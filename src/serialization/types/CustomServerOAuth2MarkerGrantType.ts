@@ -7,8 +7,8 @@ import type * as serializers from "../index.js";
 export const CustomServerOAuth2MarkerGrantType: core.serialization.Schema<
     serializers.CustomServerOAuth2MarkerGrantType.Raw,
     TrueFoundry.CustomServerOAuth2MarkerGrantType
-> = core.serialization.enum_(["client_credentials", "jwt_bearer"]);
+> = core.serialization.enum_(["client_credentials", "jwt_bearer", "token_exchange"]);
 
 export declare namespace CustomServerOAuth2MarkerGrantType {
-    export type Raw = "client_credentials" | "jwt_bearer";
+    export type Raw = "client_credentials" | "jwt_bearer" | "token_exchange";
 }

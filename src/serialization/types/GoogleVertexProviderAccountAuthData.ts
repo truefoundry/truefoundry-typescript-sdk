@@ -4,13 +4,14 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { VertexKeyFileAuth } from "./VertexKeyFileAuth.js";
+import { VertexWifAuth } from "./VertexWifAuth.js";
 import { VertexWifFileAuth } from "./VertexWifFileAuth.js";
 
 export const GoogleVertexProviderAccountAuthData: core.serialization.Schema<
     serializers.GoogleVertexProviderAccountAuthData.Raw,
     TrueFoundry.GoogleVertexProviderAccountAuthData
-> = core.serialization.undiscriminatedUnion([VertexKeyFileAuth, VertexWifFileAuth]);
+> = core.serialization.undiscriminatedUnion([VertexKeyFileAuth, VertexWifFileAuth, VertexWifAuth]);
 
 export declare namespace GoogleVertexProviderAccountAuthData {
-    export type Raw = VertexKeyFileAuth.Raw | VertexWifFileAuth.Raw;
+    export type Raw = VertexKeyFileAuth.Raw | VertexWifFileAuth.Raw | VertexWifAuth.Raw;
 }

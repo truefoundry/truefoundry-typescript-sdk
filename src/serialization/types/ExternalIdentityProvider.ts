@@ -3,6 +3,7 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { IdentityProviderManifest } from "./IdentityProviderManifest.js";
 import { Subject } from "./Subject.js";
 
 export const ExternalIdentityProvider: core.serialization.ObjectSchema<
@@ -12,11 +13,12 @@ export const ExternalIdentityProvider: core.serialization.ObjectSchema<
     id: core.serialization.string().optionalNullable(),
     fqn: core.serialization.string(),
     tenantName: core.serialization.string(),
-    manifest: core.serialization.record(core.serialization.string(), core.serialization.unknown()),
+    manifest: IdentityProviderManifest,
     createdBySubject: Subject,
     createdAt: core.serialization.date().optionalNullable(),
     updatedAt: core.serialization.date().optionalNullable(),
     accountId: core.serialization.string(),
+    connected: core.serialization.boolean().optional(),
 });
 
 export declare namespace ExternalIdentityProvider {
@@ -24,10 +26,11 @@ export declare namespace ExternalIdentityProvider {
         id?: (string | null | undefined) | null;
         fqn: string;
         tenantName: string;
-        manifest: Record<string, unknown>;
+        manifest: IdentityProviderManifest.Raw;
         createdBySubject: Subject.Raw;
         createdAt?: (string | null | undefined) | null;
         updatedAt?: (string | null | undefined) | null;
         accountId: string;
+        connected?: boolean | null;
     }
 }

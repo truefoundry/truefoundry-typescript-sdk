@@ -12,11 +12,18 @@ export const ListMlReposResponse: core.serialization.ObjectSchema<
 > = core.serialization.object({
     data: core.serialization.list(MlRepo),
     pagination: Pagination,
+    assetCounts: core.serialization.property(
+        "asset_counts",
+        core.serialization
+            .record(core.serialization.string(), core.serialization.number().nullable())
+            .optionalNullable(),
+    ),
 });
 
 export declare namespace ListMlReposResponse {
     export interface Raw {
         data: MlRepo.Raw[];
         pagination: Pagination.Raw;
+        asset_counts?: (Record<string, number | null | undefined> | null | undefined) | null;
     }
 }

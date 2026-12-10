@@ -14,4 +14,6 @@ export interface LlmClassificationStrategy {
     timeoutMs?: number;
     /** Fallback strategy applied when the classifier fails. */
     fallbackStrategy: TrueFoundry.LlmClassificationStrategyFallbackStrategy;
+    /** Full system prompt / rubric sent to the LLM classifier. Replaces the built-in instructions when set. Leave blank to keep the built-in default. */
+    instructions?: string;
 }

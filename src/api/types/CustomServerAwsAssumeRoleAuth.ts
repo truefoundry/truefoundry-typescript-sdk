@@ -8,4 +8,6 @@ export interface CustomServerAwsAssumeRoleAuth {
     type: "aws-assumed-role";
     /** ARN of the role you want to assume. Prefer a tfy-secret reference. */
     assumedRoleArn: string;
+    /** Optional external ID to use when assuming the role. This provides an added layer of security by ensuring only parties with the correct external ID can assume the role. */
+    externalId?: string;
 }

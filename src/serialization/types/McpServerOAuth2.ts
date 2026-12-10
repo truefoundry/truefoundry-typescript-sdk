@@ -4,10 +4,12 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { McpServerOAuth2ClientAuthentication } from "./McpServerOAuth2ClientAuthentication.js";
+import { McpServerOAuth2ClientRegistrationType } from "./McpServerOAuth2ClientRegistrationType.js";
 import { McpServerOAuth2GrantType } from "./McpServerOAuth2GrantType.js";
 import { McpServerOAuth2JwtSource } from "./McpServerOAuth2JwtSource.js";
 import { McpServerOAuth2Provider } from "./McpServerOAuth2Provider.js";
 import { McpServerOAuth2ProviderAuth0Settings } from "./McpServerOAuth2ProviderAuth0Settings.js";
+import { McpServerOAuth2ProviderCustomTokenExchangeSettings } from "./McpServerOAuth2ProviderCustomTokenExchangeSettings.js";
 import { McpServerOAuth2ProviderOktaIdJagSettings } from "./McpServerOAuth2ProviderOktaIdJagSettings.js";
 import { McpServerOAuth2ProviderOktaSettings } from "./McpServerOAuth2ProviderOktaSettings.js";
 
@@ -18,8 +20,16 @@ export const McpServerOAuth2: core.serialization.ObjectSchema<
     .object({
         type: core.serialization.stringLiteral("oauth2"),
         grantType: core.serialization.property("grant_type", McpServerOAuth2GrantType),
+        identityProviderName: core.serialization.property(
+            "identity_provider_name",
+            core.serialization.string().optional(),
+        ),
         authorizationUrl: core.serialization.property("authorization_url", core.serialization.string().optional()),
         tokenUrl: core.serialization.property("token_url", core.serialization.string().optional()),
+        clientRegistrationType: core.serialization.property(
+            "client_registration_type",
+            McpServerOAuth2ClientRegistrationType.optional(),
+        ),
         clientId: core.serialization.property("client_id", core.serialization.string().optional()),
         clientAuthentication: core.serialization.property(
             "client_authentication",
@@ -48,17 +58,21 @@ export const McpServerOAuth2: core.serialization.ObjectSchema<
     })
     .extend(McpServerOAuth2ProviderAuth0Settings)
     .extend(McpServerOAuth2ProviderOktaSettings)
-    .extend(McpServerOAuth2ProviderOktaIdJagSettings);
+    .extend(McpServerOAuth2ProviderOktaIdJagSettings)
+    .extend(McpServerOAuth2ProviderCustomTokenExchangeSettings);
 
 export declare namespace McpServerOAuth2 {
     export interface Raw
         extends McpServerOAuth2ProviderAuth0Settings.Raw,
             McpServerOAuth2ProviderOktaSettings.Raw,
-            McpServerOAuth2ProviderOktaIdJagSettings.Raw {
+            McpServerOAuth2ProviderOktaIdJagSettings.Raw,
+            McpServerOAuth2ProviderCustomTokenExchangeSettings.Raw {
         type: "oauth2";
         grant_type: McpServerOAuth2GrantType.Raw;
+        identity_provider_name?: string | null;
         authorization_url?: string | null;
         token_url?: string | null;
+        client_registration_type?: McpServerOAuth2ClientRegistrationType.Raw | null;
         client_id?: string | null;
         client_authentication?: McpServerOAuth2ClientAuthentication.Raw | null;
         client_secret?: string | null;

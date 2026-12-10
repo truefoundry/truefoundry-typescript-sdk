@@ -3,14 +3,15 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
-import { AzureOAuth } from "./AzureOAuth.js";
+import { AzureVaultAuthData } from "./AzureVaultAuthData.js";
 
 export const AzureVault: core.serialization.ObjectSchema<serializers.AzureVault.Raw, TrueFoundry.AzureVault> =
     core.serialization.object({
         type: core.serialization.stringLiteral("integration/secret-store/azure/vault"),
         name: core.serialization.string(),
-        authData: core.serialization.property("auth_data", AzureOAuth.optional()),
+        authData: core.serialization.property("auth_data", AzureVaultAuthData.optional()),
         keyVaultName: core.serialization.property("key_vault_name", core.serialization.string()),
+        vaultUrl: core.serialization.property("vault_url", core.serialization.string().optional()),
         authorizedSubjects: core.serialization.property(
             "authorized_subjects",
             core.serialization.list(core.serialization.string()).optional(),
@@ -21,8 +22,9 @@ export declare namespace AzureVault {
     export interface Raw {
         type: "integration/secret-store/azure/vault";
         name: string;
-        auth_data?: AzureOAuth.Raw | null;
+        auth_data?: AzureVaultAuthData.Raw | null;
         key_vault_name: string;
+        vault_url?: string | null;
         authorized_subjects?: string[] | null;
     }
 }

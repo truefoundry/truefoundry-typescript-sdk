@@ -3,11 +3,11 @@
 import type * as TrueFoundry from "../index.js";
 
 /**
+ * Service, job, workflow, and cluster deployment alerts. Teams is not supported on these alerts.
  * +discriminator=type
  */
 export type NotificationTargetForAlertRule =
     | TrueFoundry.Email
     | TrueFoundry.SlackWebhook
     | TrueFoundry.SlackBot
-    | TrueFoundry.PagerDuty
-    | TrueFoundry.MsTeamsWebhook;
+    | TrueFoundry.PagerDuty;

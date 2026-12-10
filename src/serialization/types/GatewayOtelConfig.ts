@@ -5,6 +5,7 @@ import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { GatewayOtelConfigOtelMetricsExporterConfig } from "./GatewayOtelConfigOtelMetricsExporterConfig.js";
 import { GatewayOtelConfigOtelTracesExporterConfig } from "./GatewayOtelConfigOtelTracesExporterConfig.js";
+import { OtelMetricConfig } from "./OtelMetricConfig.js";
 
 export const GatewayOtelConfig: core.serialization.ObjectSchema<
     serializers.GatewayOtelConfig.Raw,
@@ -19,6 +20,7 @@ export const GatewayOtelConfig: core.serialization.ObjectSchema<
         "otel_metrics_exporter_config",
         GatewayOtelConfigOtelMetricsExporterConfig.optional(),
     ),
+    otelMetricConfig: core.serialization.property("otel_metric_config", OtelMetricConfig.optional()),
 });
 
 export declare namespace GatewayOtelConfig {
@@ -26,5 +28,6 @@ export declare namespace GatewayOtelConfig {
         type: "gateway-otel-config";
         otel_traces_exporter_config?: GatewayOtelConfigOtelTracesExporterConfig.Raw | null;
         otel_metrics_exporter_config?: GatewayOtelConfigOtelMetricsExporterConfig.Raw | null;
+        otel_metric_config?: OtelMetricConfig.Raw | null;
     }
 }

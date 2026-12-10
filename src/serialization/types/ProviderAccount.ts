@@ -3,6 +3,7 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import * as serializers from "../index.js";
+import { ProviderAccountCategory } from "./ProviderAccountCategory.js";
 import { ProviderAccountProvider } from "./ProviderAccountProvider.js";
 import { Subject } from "./Subject.js";
 
@@ -13,6 +14,7 @@ export const ProviderAccount: core.serialization.ObjectSchema<
     id: core.serialization.string().optionalNullable(),
     fqn: core.serialization.string(),
     provider: ProviderAccountProvider,
+    category: ProviderAccountCategory.optionalNullable(),
     manifest: core.serialization.record(core.serialization.string(), core.serialization.unknown()),
     integrations: core.serialization
         .list(core.serialization.lazyObject(() => serializers.ProviderIntegration))
@@ -29,6 +31,7 @@ export declare namespace ProviderAccount {
         id?: (string | null | undefined) | null;
         fqn: string;
         provider: ProviderAccountProvider.Raw;
+        category?: (ProviderAccountCategory.Raw | null | undefined) | null;
         manifest: Record<string, unknown>;
         integrations?: (serializers.ProviderIntegration.Raw[] | null | undefined) | null;
         createdBySubject?: (Subject.Raw | null | undefined) | null;

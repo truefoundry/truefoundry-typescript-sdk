@@ -5,12 +5,13 @@ import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { CustomBasicAuth } from "./CustomBasicAuth.js";
 import { CustomBearerAuth } from "./CustomBearerAuth.js";
+import { CustomClientAuthorizationPassthrough } from "./CustomClientAuthorizationPassthrough.js";
 
 export const SelfHostedModelAuthData: core.serialization.Schema<
     serializers.SelfHostedModelAuthData.Raw,
     TrueFoundry.SelfHostedModelAuthData
-> = core.serialization.undiscriminatedUnion([CustomBasicAuth, CustomBearerAuth]);
+> = core.serialization.undiscriminatedUnion([CustomBasicAuth, CustomBearerAuth, CustomClientAuthorizationPassthrough]);
 
 export declare namespace SelfHostedModelAuthData {
-    export type Raw = CustomBasicAuth.Raw | CustomBearerAuth.Raw;
+    export type Raw = CustomBasicAuth.Raw | CustomBearerAuth.Raw | CustomClientAuthorizationPassthrough.Raw;
 }

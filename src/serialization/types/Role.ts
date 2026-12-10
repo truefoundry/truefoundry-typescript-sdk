@@ -6,6 +6,7 @@ import type * as serializers from "../index.js";
 import { PermissionSetV2 } from "./PermissionSetV2.js";
 import { RoleManifest } from "./RoleManifest.js";
 import { RoleResourceType } from "./RoleResourceType.js";
+import { RoleRoleType } from "./RoleRoleType.js";
 
 export const Role: core.serialization.ObjectSchema<serializers.Role.Raw, TrueFoundry.Role> = core.serialization.object({
     id: core.serialization.string(),
@@ -15,6 +16,7 @@ export const Role: core.serialization.ObjectSchema<serializers.Role.Raw, TrueFou
     manifest: RoleManifest,
     createdBySubject: core.serialization.record(core.serialization.string(), core.serialization.unknown()),
     permissionSetsV2: core.serialization.list(PermissionSetV2).optionalNullable(),
+    roleType: RoleRoleType,
     isEditable: core.serialization.boolean(),
     isDefault: core.serialization.boolean(),
     isReserved: core.serialization.boolean(),
@@ -29,6 +31,7 @@ export declare namespace Role {
         manifest: RoleManifest.Raw;
         createdBySubject: Record<string, unknown>;
         permissionSetsV2?: (PermissionSetV2.Raw[] | null | undefined) | null;
+        roleType: RoleRoleType.Raw;
         isEditable: boolean;
         isDefault: boolean;
         isReserved: boolean;

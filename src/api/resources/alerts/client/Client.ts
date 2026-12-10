@@ -23,7 +23,7 @@ export class AlertsClient {
     }
 
     /**
-     * Get alerts for a given application or cluster filtered by start and end timestamp
+     * Get autopilot alerts for a given application or cluster filtered by start and end timestamp. Use as an early signal while debugging a deployment; corroborate with pods, events, logs and metrics.
      *
      * @param {TrueFoundry.ListAlertsRequest} request
      * @param {AlertsClient.RequestOptions} requestOptions - Request-specific configuration.

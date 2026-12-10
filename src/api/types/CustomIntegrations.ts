@@ -8,6 +8,7 @@ import type * as TrueFoundry from "../index.js";
 export type CustomIntegrations =
     | TrueFoundry.CustomUsernamePasswordArtifactsRegistry
     | TrueFoundry.EmailNotificationChannel
+    | TrueFoundry.WebhookNotificationChannel
     | TrueFoundry.CustomHelmRepo
     | TrueFoundry.CustomBlobStorage
     | TrueFoundry.CustomJwtAuthIntegration

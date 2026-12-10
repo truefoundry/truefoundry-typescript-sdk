@@ -2,12 +2,15 @@
 
 export const GetGatewayConfigAiGatewayRequestType = {
     GatewayRateLimitingConfig: "gateway-rate-limiting-config",
+    TenantRateLimitConfigModel: "tenant-rate-limit-config/model",
+    TenantRateLimitConfigMcp: "tenant-rate-limit-config/mcp",
     GatewayFallbackConfig: "gateway-fallback-config",
     GatewayLoadBalancingConfig: "gateway-load-balancing-config",
     GatewayGuardrailsConfig: "gateway-guardrails-config",
     GatewayBudgetConfig: "gateway-budget-config",
     TenantBudgetConfig: "tenant-budget-config",
     TeamBudgetConfig: "team-budget-config",
+    UserBudgetConfig: "user-budget-config",
     GatewayOtelConfig: "gateway-otel-config",
     GatewayGlobalSettings: "gateway-global-settings",
     GatewayDataAccessConfig: "gateway-data-access-config",

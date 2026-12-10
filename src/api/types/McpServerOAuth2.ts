@@ -8,15 +8,20 @@ import type * as TrueFoundry from "../index.js";
 export interface McpServerOAuth2
     extends TrueFoundry.McpServerOAuth2ProviderAuth0Settings,
         TrueFoundry.McpServerOAuth2ProviderOktaSettings,
-        TrueFoundry.McpServerOAuth2ProviderOktaIdJagSettings {
+        TrueFoundry.McpServerOAuth2ProviderOktaIdJagSettings,
+        TrueFoundry.McpServerOAuth2ProviderCustomTokenExchangeSettings {
     /** OAuth2 authentication */
     type: "oauth2";
     /** The OAuth2 grant type to use for authentication. */
     grantType: TrueFoundry.McpServerOAuth2GrantType;
+    /** Only for token_exchange and jwt_bearer. When a request carries a TrueFoundry token, the user's stored sign-in to this identity provider supplies the subject token. */
+    identityProviderName?: string;
     /** URL for the authorization request */
     authorizationUrl?: string;
     /** The endpoint to exchange auth code for tokens. */
     tokenUrl?: string;
+    /** How TrueFoundry gets its OAuth client ID. Static: the client ID you enter. DCR: registered at the registration URL. CIMD: TrueFoundry's hosted Client ID Metadata Document URL. */
+    clientRegistrationType?: TrueFoundry.McpServerOAuth2ClientRegistrationType;
     /** client ID for OAuth2 or the TrueFoundry secret FQN containing the client ID. */
     clientId?: string;
     /** How the OAuth client authenticates to the token endpoint. Certificate auth is available for Microsoft Entra client_credentials and jwt_bearer (on-behalf-of). */

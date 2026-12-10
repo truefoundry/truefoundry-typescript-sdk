@@ -12,6 +12,14 @@ export interface Agent {
     accountId: string;
     latestVersion: number;
     type: string;
+    /** Where the agent originated from. Distinct from the legacy manifest `source` object. */
+    source: TrueFoundry.AgentSource;
+    /** Agent registry provider integration ID, when the agent was imported from a registry integration. */
+    providerIntegrationId?: string | null;
+    /** Whether TrueFoundry governs the agent lifecycle (`governed`) or the agent is imported for discovery (`ungoverned`). */
+    controlMode: TrueFoundry.AgentControlMode;
+    /** Lifecycle state of the agent (`active`, `blocked`). Discovered/ungoverned agents default to active. */
+    state: TrueFoundry.AgentState;
     latestVersionDetails?: TrueFoundry.AgentVersion | null;
     createdBySubject: TrueFoundry.Subject;
     /** Copy of the agent manifest (v2). */
@@ -20,5 +28,9 @@ export interface Agent {
     metadata?: Record<string, unknown> | null;
     /** ID of the agent identity created for this agent. */
     agentIdentityId?: string | null;
+    /** System-generated ID of the currently active JWT of the linked agent identity. */
+    jwtId?: string | null;
+    /** JWT tokens of the linked agent identity. Present only for agents with an identity. */
+    jwts?: TrueFoundry.Jwt[] | null;
     createdBy?: string | null;
 }

@@ -10,6 +10,7 @@ export const SimulateBudgetRequest: core.serialization.Schema<
 > = core.serialization.object({
     user: core.serialization.string().optional(),
     virtualAccount: core.serialization.property("virtual_account", core.serialization.string().optional()),
+    agent: core.serialization.string().optional(),
     team: core.serialization.string().optional(),
     teams: core.serialization.list(core.serialization.string()).optional(),
     model: core.serialization.string().optional(),
@@ -20,6 +21,7 @@ export declare namespace SimulateBudgetRequest {
     export interface Raw {
         user?: string | null;
         virtual_account?: string | null;
+        agent?: string | null;
         team?: string | null;
         teams?: string[] | null;
         model?: string | null;

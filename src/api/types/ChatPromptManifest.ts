@@ -19,8 +19,6 @@ export interface ChatPromptManifest extends TrueFoundry.BaseArtifactVersion {
     modelConfiguration?: TrueFoundry.ModelConfiguration;
     /** List of tools to be used in the chat prompt */
     tools?: TrueFoundry.ToolSchema[];
-    /** A list of MCP servers FQNs or URLs and their tools */
-    mcpServers?: TrueFoundry.ChatPromptManifestMcpServersItem[];
     guardrails?: TrueFoundry.Guardrails;
     /** Response format configuration for structured outputs */
     responseFormat?: TrueFoundry.ChatPromptManifestResponseFormat;
@@ -28,8 +26,6 @@ export interface ChatPromptManifest extends TrueFoundry.BaseArtifactVersion {
     routingConfig?: TrueFoundry.ChatPromptManifestRoutingConfig;
     /** Cache configuration for the chat prompt */
     cacheConfig?: TrueFoundry.ChatPromptManifestCacheConfig;
-    /** Mapping of tool calls to MCP server integration IDs and tool names */
-    toolCallToMcpMapping?: Record<string, TrueFoundry.McpServerToolDetails>;
     loggingConfig?: TrueFoundry.LoggingConfig;
     /** Sub agents to be used in the chat prompt */
     subAgents?: TrueFoundry.SubAgent[];

@@ -3,6 +3,7 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { AwsAgentCore } from "./AwsAgentCore.js";
 import { AwsEcr } from "./AwsEcr.js";
 import { AwsEksIntegration } from "./AwsEksIntegration.js";
 import { AwsParameterStore } from "./AwsParameterStore.js";
@@ -10,8 +11,21 @@ import { AwsS3 } from "./AwsS3.js";
 import { AwsSecretsManager } from "./AwsSecretsManager.js";
 
 export const AwsIntegrations: core.serialization.Schema<serializers.AwsIntegrations.Raw, TrueFoundry.AwsIntegrations> =
-    core.serialization.undiscriminatedUnion([AwsEcr, AwsS3, AwsParameterStore, AwsSecretsManager, AwsEksIntegration]);
+    core.serialization.undiscriminatedUnion([
+        AwsEcr,
+        AwsS3,
+        AwsParameterStore,
+        AwsSecretsManager,
+        AwsEksIntegration,
+        AwsAgentCore,
+    ]);
 
 export declare namespace AwsIntegrations {
-    export type Raw = AwsEcr.Raw | AwsS3.Raw | AwsParameterStore.Raw | AwsSecretsManager.Raw | AwsEksIntegration.Raw;
+    export type Raw =
+        | AwsEcr.Raw
+        | AwsS3.Raw
+        | AwsParameterStore.Raw
+        | AwsSecretsManager.Raw
+        | AwsEksIntegration.Raw
+        | AwsAgentCore.Raw;
 }

@@ -3,7 +3,7 @@
 import type * as TrueFoundry from "../index.js";
 
 /**
- * Azure ABS
+ * Azure Blob Storage
  */
 export interface AzureBlobStorage {
     /** +value=integration/blob-storage/azure/blob */

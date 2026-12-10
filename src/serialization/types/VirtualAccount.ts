@@ -7,6 +7,7 @@ import { Jwt } from "./Jwt.js";
 import { RoleWithResource } from "./RoleWithResource.js";
 import { Subject } from "./Subject.js";
 import { VirtualAccountManifest } from "./VirtualAccountManifest.js";
+import { VirtualAccountPermissionPreviews } from "./VirtualAccountPermissionPreviews.js";
 
 export const VirtualAccount: core.serialization.ObjectSchema<
     serializers.VirtualAccount.Raw,
@@ -27,6 +28,7 @@ export const VirtualAccount: core.serialization.ObjectSchema<
     metadata: core.serialization.record(core.serialization.string(), core.serialization.unknown()).optionalNullable(),
     roleIds: core.serialization.list(core.serialization.string()).optionalNullable(),
     rolesWithResource: core.serialization.list(RoleWithResource).optionalNullable(),
+    permissionPreviews: VirtualAccountPermissionPreviews.optional(),
     createdBy: core.serialization.string().optionalNullable(),
     nextScheduledRotation: core.serialization.string().optionalNullable(),
 });
@@ -48,6 +50,7 @@ export declare namespace VirtualAccount {
         metadata?: (Record<string, unknown> | null | undefined) | null;
         roleIds?: (string[] | null | undefined) | null;
         rolesWithResource?: (RoleWithResource.Raw[] | null | undefined) | null;
+        permissionPreviews?: VirtualAccountPermissionPreviews.Raw | null;
         createdBy?: (string | null | undefined) | null;
         nextScheduledRotation?: (string | null | undefined) | null;
     }

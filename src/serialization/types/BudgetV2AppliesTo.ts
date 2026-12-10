@@ -5,6 +5,7 @@ import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { BudgetV2AppliesToAggregate } from "./BudgetV2AppliesToAggregate.js";
 import { BudgetV2AppliesToMetadata } from "./BudgetV2AppliesToMetadata.js";
+import { BudgetV2AppliesToPerAgent } from "./BudgetV2AppliesToPerAgent.js";
 import { BudgetV2AppliesToPerModel } from "./BudgetV2AppliesToPerModel.js";
 import { BudgetV2AppliesToPerUser } from "./BudgetV2AppliesToPerUser.js";
 import { BudgetV2AppliesToPerVirtualAccount } from "./BudgetV2AppliesToPerVirtualAccount.js";
@@ -17,6 +18,7 @@ export const BudgetV2AppliesTo: core.serialization.Schema<
     BudgetV2AppliesToPerUser,
     BudgetV2AppliesToPerModel,
     BudgetV2AppliesToPerVirtualAccount,
+    BudgetV2AppliesToPerAgent,
     BudgetV2AppliesToMetadata,
 ]);
 
@@ -26,5 +28,6 @@ export declare namespace BudgetV2AppliesTo {
         | BudgetV2AppliesToPerUser.Raw
         | BudgetV2AppliesToPerModel.Raw
         | BudgetV2AppliesToPerVirtualAccount.Raw
+        | BudgetV2AppliesToPerAgent.Raw
         | BudgetV2AppliesToMetadata.Raw;
 }

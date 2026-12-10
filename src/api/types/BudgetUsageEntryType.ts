@@ -4,5 +4,6 @@
 export const BudgetUsageEntryType = {
     TenantBudgetConfig: "tenant-budget-config",
     TeamBudgetConfig: "team-budget-config",
+    UserBudgetConfig: "user-budget-config",
 } as const;
 export type BudgetUsageEntryType = (typeof BudgetUsageEntryType)[keyof typeof BudgetUsageEntryType];

@@ -10,9 +10,12 @@ export interface AzureVault {
     type: "integration/secret-store/azure/vault";
     /** The name of the integration that will be displayed in the TrueFoundry UI. */
     name: string;
-    authData?: TrueFoundry.AzureOAuth;
+    /** Custom authentication data for the integration. Workload Identity Federation authenticates without a client secret and is supported only on self-hosted (on-prem) control planes. */
+    authData?: TrueFoundry.AzureVaultAuthData;
     /** Name of key vault name. */
     keyVaultName: string;
+    /** Optional custom base URL (e.g. a Private Link / private endpoint URL) for Azure Key Vault. When set, requests are sent here instead of https://{key_vault_name}.vault.azure.net. */
+    vaultUrl?: string;
     /** List of subjects that are authorized to access this integration. List of user fqn in format <user_type>:<username>. */
     authorizedSubjects?: string[];
 }

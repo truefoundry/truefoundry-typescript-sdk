@@ -9,6 +9,8 @@ export interface SimulateBudgetRequest {
     user?: string;
     /** Virtual account slug to simulate as. Use this instead of `user` for virtual-account budgets. */
     virtualAccount?: string;
+    /** Agent name to simulate as. Use this instead of `user` for agent traffic. */
+    agent?: string;
     /** Single team to simulate membership of. Use `teams` to pass multiple teams. */
     team?: string;
     /** All teams the simulated user belongs to. Merged with `team` when both are provided. */

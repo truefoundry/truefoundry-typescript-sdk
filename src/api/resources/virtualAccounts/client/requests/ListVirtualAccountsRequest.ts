@@ -6,7 +6,7 @@
  *         limit: 10,
  *         offset: 0,
  *         nameSearchQuery: "staging-bot",
- *         filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"name\",\"op\":\"STRING_CONTAINS\",\"value\":\"bot\"}]}"
+ *         filter: "{\"op\":\"and\",\"values\":[{\"field\":\"name\",\"op\":\"STRING_CONTAINS\",\"value\":\"bot\"}]}"
  *     }
  */
 export interface ListVirtualAccountsRequest {
@@ -20,6 +20,6 @@ export interface ListVirtualAccountsRequest {
     ownedByTeams?: string[] | null;
     /** Filter by expiration status. `true` = expired only, `false` = not expired only. */
     isExpired?: boolean | null;
-    /** JSON string: structured filter tree (AND/OR groups, column leaves on `name`, json_map leaves on `manifest.tags`). */
+    /** JSON string. Group: {"op":"and"|"or","values":[...]} (lowercase op). Field leaf: {"field":"<field>","op":"<OPERATOR>","value":...} with operators such as EQUAL, IN or STRING_CONTAINS. json_map leaf: {"kind":"json_map","column":"manifest","path":[...],"key":"<key>","op":"EQUAL","value":...}. Fields: `name`. json_map: `manifest.tags` (path ["tags"]). */
     filter?: string | null;
 }

@@ -57,7 +57,7 @@ export class AgentSkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/agent-skills/${core.url.encodePathParam(agent_skill_id)}`,
+                `api/svc/v1/agent-skills/${core.url.encodePathParam(agent_skill_id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -136,7 +136,7 @@ export class AgentSkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/agent-skills/${core.url.encodePathParam(agent_skill_id)}`,
+                `api/svc/v1/agent-skills/${core.url.encodePathParam(agent_skill_id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -182,7 +182,7 @@ export class AgentSkillsClient {
     }
 
     /**
-     * List agent skills with optional filtering by FQN, ML Repo, or name.
+     * List agent skills with optional filtering by FQN, ML Repo, name, latest-version status (state and transition pairs), or downloadable-only.
      *
      * @param {TrueFoundry.ListAgentSkillsRequest} request
      * @param {AgentSkillsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -193,7 +193,8 @@ export class AgentSkillsClient {
      * @example
      *     await client.agentSkills.list({
      *         limit: 10,
-     *         offset: 0
+     *         offset: 0,
+     *         versionStatuses: "[{\"state\":\"CERTIFIED\",\"transition\":null},{\"state\":\"SCAN_COMPLETED\",\"transition\":null}]"
      *     })
      */
     public async list(
@@ -204,7 +205,16 @@ export class AgentSkillsClient {
             async (
                 request: TrueFoundry.ListAgentSkillsRequest,
             ): Promise<core.WithRawResponse<TrueFoundry.ListAgentSkillsResponse>> => {
-                const { limit = 100, offset = 0, fqn, mlRepoId, name, includeEmptyAgentSkills = true } = request;
+                const {
+                    limit = 100,
+                    offset = 0,
+                    fqn,
+                    mlRepoId,
+                    name,
+                    includeEmptyAgentSkills = true,
+                    versionStatuses,
+                    downloadableOnly = true,
+                } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     offset,
@@ -212,6 +222,8 @@ export class AgentSkillsClient {
                     ml_repo_id: mlRepoId,
                     name,
                     include_empty_agent_skills: includeEmptyAgentSkills,
+                    version_statuses: versionStatuses,
+                    downloadable_only: downloadableOnly,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -275,8 +287,15 @@ export class AgentSkillsClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }

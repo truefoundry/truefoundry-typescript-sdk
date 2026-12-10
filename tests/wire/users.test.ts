@@ -26,6 +26,7 @@ describe("UsersClient", () => {
                     createdAt: "2024-01-15T09:30:00Z",
                     updatedAt: "2024-01-15T09:30:00Z",
                     lastAccessedAt: "2024-01-15T09:30:00Z",
+                    sessionsRevokedAt: "2024-01-15T09:30:00Z",
                 },
             ],
             pagination: { total: 100, offset: 0, limit: 10 },
@@ -60,6 +61,7 @@ describe("UsersClient", () => {
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     lastAccessedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    sessionsRevokedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
             ],
             pagination: {
@@ -289,6 +291,7 @@ describe("UsersClient", () => {
                 createdAt: "2024-01-15T09:30:00Z",
                 updatedAt: "2024-01-15T09:30:00Z",
                 lastAccessedAt: "2024-01-15T09:30:00Z",
+                sessionsRevokedAt: "2024-01-15T09:30:00Z",
             },
         };
 
@@ -347,6 +350,7 @@ describe("UsersClient", () => {
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 lastAccessedAt: new Date("2024-01-15T09:30:00.000Z"),
+                sessionsRevokedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
         });
     });
@@ -601,6 +605,71 @@ describe("UsersClient", () => {
 
         await expect(async () => {
             return await client.users.deactivate({
+                email: "email",
+            });
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("revokeSessions (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { email: "user@example.com" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/users/revoke-sessions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.users.revokeSessions({
+            email: "user@example.com",
+        });
+        expect(response).toEqual({});
+    });
+
+    test("revokeSessions (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { email: "email" };
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/users/revoke-sessions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.users.revokeSessions({
+                email: "email",
+            });
+        }).rejects.toThrow(TrueFoundry.UnauthorizedError);
+    });
+
+    test("revokeSessions (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { email: "email" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/api/svc/v1/users/revoke-sessions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.users.revokeSessions({
                 email: "email",
             });
         }).rejects.toThrow(TrueFoundry.NotFoundError);

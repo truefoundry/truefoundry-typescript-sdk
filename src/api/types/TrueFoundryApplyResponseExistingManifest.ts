@@ -32,12 +32,18 @@ export type TrueFoundryApplyResponseExistingManifest =
     | TrueFoundry.AlertConfig
     | TrueFoundry.VirtualAccountManifest
     | TrueFoundry.CommonToolsSettings
+    | TrueFoundry.McpGatewaySettings
     | TrueFoundry.AiFeaturesSettings
+    | TrueFoundry.SsoSettings
+    | TrueFoundry.SecuritySettings
+    | TrueFoundry.ProvisioningSettings
     | TrueFoundry.SecretGroupManifest
-    | TrueFoundry.AgentManifest
+    | TrueFoundry.AgentManifestV2
     | TrueFoundry.EnvironmentManifest
     | TrueFoundry.TracingProjectManifest
     | TrueFoundry.McpServerManifest
     | TrueFoundry.RoleBindingManifest
-    | TrueFoundry.AgentIdentityManifest
-    | TrueFoundry.AgentChannelManifest;
+    | TrueFoundry.AgentChannelManifest
+    | TrueFoundry.OidcClientManifest
+    | TrueFoundry.IdentityProviderManifest
+    | TrueFoundry.GatewayInstallationManifest;

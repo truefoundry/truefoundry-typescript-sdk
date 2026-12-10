@@ -5,7 +5,7 @@ import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { Collaborator } from "./Collaborator.js";
 import { OpenAiIntegrations } from "./OpenAiIntegrations.js";
-import { OpenaiApiKeyAuth } from "./OpenaiApiKeyAuth.js";
+import { OpenaiProviderAccountAuthData } from "./OpenaiProviderAccountAuthData.js";
 import { OwnedBy } from "./OwnedBy.js";
 
 export const OpenaiProviderAccount: core.serialization.ObjectSchema<
@@ -14,7 +14,7 @@ export const OpenaiProviderAccount: core.serialization.ObjectSchema<
 > = core.serialization.object({
     type: core.serialization.stringLiteral("provider-account/openai"),
     name: core.serialization.string(),
-    authData: core.serialization.property("auth_data", OpenaiApiKeyAuth.optional()),
+    authData: core.serialization.property("auth_data", OpenaiProviderAccountAuthData.optional()),
     baseUrl: core.serialization.property("base_url", core.serialization.string().optional()),
     integrations: core.serialization.list(OpenAiIntegrations),
     collaborators: core.serialization.list(Collaborator).optional(),
@@ -26,7 +26,7 @@ export declare namespace OpenaiProviderAccount {
     export interface Raw {
         type: "provider-account/openai";
         name: string;
-        auth_data?: OpenaiApiKeyAuth.Raw | null;
+        auth_data?: OpenaiProviderAccountAuthData.Raw | null;
         base_url?: string | null;
         integrations: OpenAiIntegrations.Raw[];
         collaborators?: Collaborator.Raw[] | null;

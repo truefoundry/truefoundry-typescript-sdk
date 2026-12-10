@@ -12,6 +12,7 @@ export const BudgetV2SubjectsTenantScoped: core.serialization.ObjectSchema<
     users: BudgetV2InNotInFilter.optional(),
     teams: BudgetV2InNotInFilter.optional(),
     virtualAccounts: core.serialization.property("virtual_accounts", BudgetV2InNotInFilter.optional()),
+    agents: BudgetV2InNotInFilter.optional(),
 });
 
 export declare namespace BudgetV2SubjectsTenantScoped {
@@ -19,5 +20,6 @@ export declare namespace BudgetV2SubjectsTenantScoped {
         users?: BudgetV2InNotInFilter.Raw | null;
         teams?: BudgetV2InNotInFilter.Raw | null;
         virtual_accounts?: BudgetV2InNotInFilter.Raw | null;
+        agents?: BudgetV2InNotInFilter.Raw | null;
     }
 }

@@ -14,8 +14,16 @@ export const SelfHostedModelModelServer: core.serialization.Schema<
     "infinity",
     "tei",
     "vllm-openai",
+    "comfyui",
 ]);
 
 export declare namespace SelfHostedModelModelServer {
-    export type Raw = "openai-compatible" | "cohere-rerank-v2" | "nemo-retriever" | "infinity" | "tei" | "vllm-openai";
+    export type Raw =
+        | "openai-compatible"
+        | "cohere-rerank-v2"
+        | "nemo-retriever"
+        | "infinity"
+        | "tei"
+        | "vllm-openai"
+        | "comfyui";
 }

@@ -9,7 +9,7 @@ export interface GatewayBudget {
     tenantName: string;
     /** Budget name (unique per tenant). */
     name: string;
-    /** Budget type (tenant-budget-config | team-budget-config). */
+    /** Budget type (tenant-budget-config | team-budget-config | user-budget-config). */
     type: string;
     /** The budget manifest. */
     manifest: TrueFoundry.GatewayBudgetManifest;

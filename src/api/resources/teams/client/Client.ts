@@ -117,14 +117,21 @@ export class TeamsClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
 
     /**
-     * Create a new team or update an existing one using the provided TeamManifest. Matching is by name — if the name matches an existing team it is updated, otherwise a new one is created.
+     * Create a new team or update an existing one using the provided TeamManifest. Matching is by name — if the name matches an existing team it is updated, otherwise a new one is created. For SCIM-managed teams, members cannot be changed via apply; other manifest fields can.
      *
      * @param {TrueFoundry.ApplyTeamRequest} request
      * @param {TeamsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -138,8 +145,7 @@ export class TeamsClient {
      *     await client.teams.createOrUpdate({
      *         manifest: {
      *             type: "team",
-     *             name: "name",
-     *             members: ["members"]
+     *             name: "name"
      *         }
      *     })
      */
@@ -251,7 +257,7 @@ export class TeamsClient {
      *     await client.teams.listMembers("jqfwg345gi25n5ju2yz5iz6m", {
      *         offset: 0,
      *         limit: 10,
-     *         filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
+     *         filter: "{\"op\":\"and\",\"values\":[{\"field\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
      *     })
      */
     public async listMembers(
@@ -279,7 +285,7 @@ export class TeamsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)),
-                        `api/svc/v1/teams/${core.url.encodePathParam(id)}/members`,
+                        `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}/members`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -347,10 +353,231 @@ export class TeamsClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
+    }
+
+    /**
+     * Add users to a team by email. Existing members are preserved.
+     *
+     * @param {string} id - System-generated team ID.
+     * @param {TrueFoundry.AddTeamMembersRequest} request
+     * @param {TeamsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.ForbiddenError}
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.teams.addMembers("jqfwg345gi25n5ju2yz5iz6m", {
+     *         emails: ["alice@example.com", "bob@example.com"]
+     *     })
+     */
+    public addMembers(
+        id: string,
+        request: TrueFoundry.AddTeamMembersRequest,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.AddTeamMembersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__addMembers(id, request, requestOptions));
+    }
+
+    private async __addMembers(
+        id: string,
+        request: TrueFoundry.AddTeamMembersRequest,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.AddTeamMembersResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}/members`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.AddTeamMembersRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    omitUndefined: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.AddTeamMembersResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 403:
+                    throw new TrueFoundry.ForbiddenError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/api/svc/v1/teams/{id}/members",
+        );
+    }
+
+    /**
+     * Remove users from a team by email.
+     *
+     * @param {string} id - System-generated team ID.
+     * @param {TrueFoundry.RemoveTeamMembersRequest} request
+     * @param {TeamsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.ForbiddenError}
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.teams.removeMembers("jqfwg345gi25n5ju2yz5iz6m", {
+     *         emails: ["alice@example.com"]
+     *     })
+     */
+    public removeMembers(
+        id: string,
+        request: TrueFoundry.RemoveTeamMembersRequest,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.RemoveTeamMembersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__removeMembers(id, request, requestOptions));
+    }
+
+    private async __removeMembers(
+        id: string,
+        request: TrueFoundry.RemoveTeamMembersRequest,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.RemoveTeamMembersResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}/members`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.RemoveTeamMembersRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    omitUndefined: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.RemoveTeamMembersResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 403:
+                    throw new TrueFoundry.ForbiddenError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/api/svc/v1/teams/{id}/members",
+        );
     }
 
     /**
@@ -369,7 +596,7 @@ export class TeamsClient {
      *     await client.teams.listManagers("jqfwg345gi25n5ju2yz5iz6m", {
      *         offset: 0,
      *         limit: 10,
-     *         filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
+     *         filter: "{\"op\":\"and\",\"values\":[{\"field\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
      *     })
      */
     public async listManagers(
@@ -397,7 +624,7 @@ export class TeamsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)),
-                        `api/svc/v1/teams/${core.url.encodePathParam(id)}/managers`,
+                        `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}/managers`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -465,16 +692,329 @@ export class TeamsClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
 
     /**
-     * Get a single team by its ID.
+     * Add users as team managers by email. Existing managers are preserved. Allowed even when the team is SCIM-managed.
      *
      * @param {string} id - System-generated team ID.
+     * @param {TrueFoundry.AddTeamManagersRequest} request
+     * @param {TeamsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.ForbiddenError}
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link TrueFoundry.UnprocessableEntityError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.teams.addManagers("jqfwg345gi25n5ju2yz5iz6m", {
+     *         emails: ["alice@example.com", "bob@example.com"]
+     *     })
+     */
+    public addManagers(
+        id: string,
+        request: TrueFoundry.AddTeamManagersRequest,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.AddTeamManagersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__addManagers(id, request, requestOptions));
+    }
+
+    private async __addManagers(
+        id: string,
+        request: TrueFoundry.AddTeamManagersRequest,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.AddTeamManagersResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}/managers`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.AddTeamManagersRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    omitUndefined: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.AddTeamManagersResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 403:
+                    throw new TrueFoundry.ForbiddenError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                case 422:
+                    throw new TrueFoundry.UnprocessableEntityError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/api/svc/v1/teams/{id}/managers",
+        );
+    }
+
+    /**
+     * Remove users as team managers by email. Allowed even when the team is SCIM-managed.
+     *
+     * @param {string} id - System-generated team ID.
+     * @param {TrueFoundry.RemoveTeamManagersRequest} request
+     * @param {TeamsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.ForbiddenError}
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.teams.removeManagers("jqfwg345gi25n5ju2yz5iz6m", {
+     *         emails: ["alice@example.com"]
+     *     })
+     */
+    public removeManagers(
+        id: string,
+        request: TrueFoundry.RemoveTeamManagersRequest,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.RemoveTeamManagersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__removeManagers(id, request, requestOptions));
+    }
+
+    private async __removeManagers(
+        id: string,
+        request: TrueFoundry.RemoveTeamManagersRequest,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.RemoveTeamManagersResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}/managers`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.RemoveTeamManagersRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    omitUndefined: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.RemoveTeamManagersResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 403:
+                    throw new TrueFoundry.ForbiddenError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/api/svc/v1/teams/{id}/managers",
+        );
+    }
+
+    /**
+     * Generate a TeamManifest for YAML export from the stored team manifest plus live members (teams_users) and managers (auth grants). For SCIM-managed teams, members are omitted so re-applying the YAML does not fail. Read-only; does not persist membership.
+     *
+     * @param {string} id - System-generated team ID.
+     * @param {TeamsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.teams.generateManifest("jqfwg345gi25n5ju2yz5iz6m")
+     */
+    public generateManifest(
+        id: string,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.GenerateTeamManifestResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__generateManifest(id, requestOptions));
+    }
+
+    private async __generateManifest(
+        id: string,
+        requestOptions?: TeamsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.GenerateTeamManifestResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}/generate-manifest`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.GenerateTeamManifestResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/api/svc/v1/teams/{id}/generate-manifest",
+        );
+    }
+
+    /**
+     * Get a single team by its ID. Set includeMembers=false to omit live members, or includeManagers=false to omit live managers.
+     *
+     * @param {string} id - System-generated team ID.
+     * @param {TrueFoundry.GetTeamsRequest} request
      * @param {TeamsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link TrueFoundry.NotFoundError}
@@ -486,15 +1026,22 @@ export class TeamsClient {
      */
     public get(
         id: string,
+        request: TrueFoundry.GetTeamsRequest = {},
         requestOptions?: TeamsClient.RequestOptions,
     ): core.HttpResponsePromise<TrueFoundry.GetTeamResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__get(id, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__get(id, request, requestOptions));
     }
 
     private async __get(
         id: string,
+        request: TrueFoundry.GetTeamsRequest = {},
         requestOptions?: TeamsClient.RequestOptions,
     ): Promise<core.WithRawResponse<TrueFoundry.GetTeamResponse>> {
+        const { includeMembers = true, includeManagers = true } = request;
+        const _queryParams: Record<string, unknown> = {
+            includeMembers,
+            includeManagers,
+        };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -505,11 +1052,15 @@ export class TeamsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/teams/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -580,7 +1131,7 @@ export class TeamsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/teams/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -666,7 +1217,7 @@ export class TeamsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/teams/${core.url.encodePathParam(id)}/permissions`,
+                `api/svc/v1/teams/${core.url.encodePathParam(id, errors.TrueFoundryError)}/permissions`,
             ),
             method: "GET",
             headers: _headers,

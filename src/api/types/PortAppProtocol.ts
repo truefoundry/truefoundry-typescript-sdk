@@ -8,6 +8,7 @@
  */
 export const PortAppProtocol = {
     Http: "http",
+    Https: "https",
     Grpc: "grpc",
     Tcp: "tcp",
 } as const;

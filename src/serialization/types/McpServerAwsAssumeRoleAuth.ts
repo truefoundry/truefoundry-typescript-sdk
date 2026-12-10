@@ -10,11 +10,13 @@ export const McpServerAwsAssumeRoleAuth: core.serialization.ObjectSchema<
 > = core.serialization.object({
     type: core.serialization.stringLiteral("aws-assumed-role"),
     assumedRoleArn: core.serialization.property("assumed_role_arn", core.serialization.string()),
+    externalId: core.serialization.property("external_id", core.serialization.string().optional()),
 });
 
 export declare namespace McpServerAwsAssumeRoleAuth {
     export interface Raw {
         type: "aws-assumed-role";
         assumed_role_arn: string;
+        external_id?: string | null;
     }
 }

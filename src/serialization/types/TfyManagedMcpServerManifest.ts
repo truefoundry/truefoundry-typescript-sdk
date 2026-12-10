@@ -3,6 +3,7 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { AwsmcpRegion } from "./AwsmcpRegion.js";
 import { Collaborator } from "./Collaborator.js";
 import { McpToolMetadata } from "./McpToolMetadata.js";
 import { McpToolPolicy } from "./McpToolPolicy.js";
@@ -19,6 +20,7 @@ export const TfyManagedMcpServerManifest: core.serialization.ObjectSchema<
     displayName: core.serialization.property("display_name", core.serialization.string().optional()),
     description: core.serialization.string(),
     serverIdentifier: core.serialization.property("server_identifier", core.serialization.string()),
+    region: AwsmcpRegion.optional(),
     toolSettings: core.serialization.property("tool_settings", core.serialization.list(McpToolSetting).optional()),
     toolPolicy: core.serialization.property("tool_policy", McpToolPolicy.optional()),
     toolMetadata: core.serialization.property(
@@ -38,6 +40,7 @@ export declare namespace TfyManagedMcpServerManifest {
         display_name?: string | null;
         description: string;
         server_identifier: string;
+        region?: AwsmcpRegion.Raw | null;
         tool_settings?: McpToolSetting.Raw[] | null;
         tool_policy?: McpToolPolicy.Raw | null;
         tool_metadata?: Record<string, McpToolMetadata.Raw> | null;

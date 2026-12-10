@@ -111,14 +111,21 @@ export class UsersClient {
                 (request?.limit == null || (response?.data ?? []).length >= request?.limit),
             getItems: (response) => response?.data ?? [],
             loadPage: (response) => {
-                _offset += response?.data != null ? response.data.length : 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + (response?.data != null ? response.data.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
 
     /**
-     * Pre-register a user in the current tenant. Optionally sends an invite email if the auth provider is managed by TrueFoundry.
+     * Add a user to the current tenant by email. The user gets the Member role and joins the "everyone" team; grant other roles afterwards. Set sendInviteEmail to email them a link to set a password (only when TrueFoundry manages login); leave it false for users who sign in through SSO. Fails if the email is already in the tenant, unless skipIfUserExists is set.
      *
      * @param {TrueFoundry.RegisterUsersRequest} request
      * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -350,7 +357,7 @@ export class UsersClient {
     }
 
     /**
-     * Get a single user by their ID.
+     * Get a single user by their ID within the current tenant. Callers without tenant-admin or account admin receive a limited member view.
      *
      * @param {string} id - System-generated user ID.
      * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -383,7 +390,7 @@ export class UsersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/users/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/users/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -467,7 +474,7 @@ export class UsersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/users/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/users/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -646,7 +653,7 @@ export class UsersClient {
     }
 
     /**
-     * Deactivate a user by email in the current tenant. The user will no longer be able to log in.
+     * Deactivate a user by email in the current tenant. The user can no longer log in or use their tokens. Their roles, grants and team memberships are kept, so activating the user restores access. Users managed by SCIM cannot be deactivated here.
      *
      * @param {TrueFoundry.DeactivateUserRequest} request
      * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -746,6 +753,110 @@ export class UsersClient {
             _response.rawResponse,
             "PATCH",
             "/api/svc/v1/users/deactivate",
+        );
+    }
+
+    /**
+     * Revoke all active sessions of a user by email in the current tenant. The user will have to log in again.
+     *
+     * @param {TrueFoundry.RevokeUserSessionsRequest} request
+     * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link TrueFoundry.UnauthorizedError}
+     * @throws {@link TrueFoundry.NotFoundError}
+     * @throws {@link errors.TrueFoundryError}
+     * @throws {@link errors.TrueFoundryTimeoutError}
+     *
+     * @example
+     *     await client.users.revokeSessions({
+     *         email: "user@example.com"
+     *     })
+     */
+    public revokeSessions(
+        request: TrueFoundry.RevokeUserSessionsRequest,
+        requestOptions?: UsersClient.RequestOptions,
+    ): core.HttpResponsePromise<TrueFoundry.RevokeUserSessionsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__revokeSessions(request, requestOptions));
+    }
+
+    private async __revokeSessions(
+        request: TrueFoundry.RevokeUserSessionsRequest,
+        requestOptions?: UsersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<TrueFoundry.RevokeUserSessionsResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "api/svc/v1/users/revoke-sessions",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.RevokeUserSessionsRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    omitUndefined: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.RevokeUserSessionsResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new TrueFoundry.UnauthorizedError(
+                        serializers.HttpError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new TrueFoundry.NotFoundError(_response.error.body, _response.rawResponse);
+                default:
+                    throw new errors.TrueFoundryError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/api/svc/v1/users/revoke-sessions",
         );
     }
 
@@ -971,7 +1082,7 @@ export class UsersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/x/users/${core.url.encodePathParam(id)}/resources`,
+                `api/svc/v1/x/users/${core.url.encodePathParam(id, errors.TrueFoundryError)}/resources`,
             ),
             method: "GET",
             headers: _headers,
@@ -1062,7 +1173,7 @@ export class UsersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/x/users/${core.url.encodePathParam(id)}/permissions`,
+                `api/svc/v1/x/users/${core.url.encodePathParam(id, errors.TrueFoundryError)}/permissions`,
             ),
             method: "GET",
             headers: _headers,
@@ -1153,7 +1264,7 @@ export class UsersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/x/users/${core.url.encodePathParam(id)}/teams`,
+                `api/svc/v1/x/users/${core.url.encodePathParam(id, errors.TrueFoundryError)}/teams`,
             ),
             method: "GET",
             headers: _headers,

@@ -9,7 +9,7 @@ import { TeamMetadata } from "./TeamMetadata.js";
 
 export const Team: core.serialization.ObjectSchema<serializers.Team.Raw, TrueFoundry.Team> = core.serialization.object({
     id: core.serialization.string(),
-    description: core.serialization.string(),
+    description: core.serialization.string().optional(),
     tenantName: core.serialization.string(),
     accountId: core.serialization.string(),
     createdBySubject: Subject,
@@ -29,7 +29,7 @@ export const Team: core.serialization.ObjectSchema<serializers.Team.Raw, TrueFou
 export declare namespace Team {
     export interface Raw {
         id: string;
-        description: string;
+        description?: string | null;
         tenantName: string;
         accountId: string;
         createdBySubject: Subject.Raw;

@@ -4,6 +4,7 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { Account } from "./Account.js";
+import { IdentityV2 } from "./IdentityV2.js";
 import { SessionAccount } from "./SessionAccount.js";
 import { SessionActor } from "./SessionActor.js";
 import { SessionTeam } from "./SessionTeam.js";
@@ -27,12 +28,14 @@ export const Session: core.serialization.ObjectSchema<serializers.Session.Raw, T
         metadata: UserMetadata.optionalNullable(),
         createdAt: core.serialization.date().optionalNullable(),
         isBillingEnabled: core.serialization.boolean().optionalNullable(),
+        isEnterpriseTier: core.serialization.boolean().optionalNullable(),
         actor: SessionActor.optionalNullable(),
         serviceAccountMetadata: core.serialization
             .record(core.serialization.string(), core.serialization.unknown())
             .optionalNullable(),
         account: Account.optionalNullable(),
         rootAccount: Account.optionalNullable(),
+        identity: IdentityV2.optionalNullable(),
         effectiveUserId: core.serialization.string(),
     });
 
@@ -53,10 +56,12 @@ export declare namespace Session {
         metadata?: (UserMetadata.Raw | null | undefined) | null;
         createdAt?: (string | null | undefined) | null;
         isBillingEnabled?: (boolean | null | undefined) | null;
+        isEnterpriseTier?: (boolean | null | undefined) | null;
         actor?: (SessionActor.Raw | null | undefined) | null;
         serviceAccountMetadata?: (Record<string, unknown> | null | undefined) | null;
         account?: (Account.Raw | null | undefined) | null;
         rootAccount?: (Account.Raw | null | undefined) | null;
+        identity?: (IdentityV2.Raw | null | undefined) | null;
         effectiveUserId: string;
     }
 }

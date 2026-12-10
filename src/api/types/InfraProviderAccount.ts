@@ -4,6 +4,7 @@ import type * as TrueFoundry from "../index.js";
 
 export type InfraProviderAccount =
     | TrueFoundry.AwsProviderAccount
+    | TrueFoundry.SnowflakeProviderAccount
     | TrueFoundry.AzureProviderAccount
     | TrueFoundry.GcpProviderAccount
     | TrueFoundry.DockerhubProviderAccount

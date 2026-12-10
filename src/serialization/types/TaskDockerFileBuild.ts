@@ -3,6 +3,7 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { BuildSecret } from "./BuildSecret.js";
 
 export const TaskDockerFileBuild: core.serialization.ObjectSchema<
     serializers.TaskDockerFileBuild.Raw,
@@ -15,6 +16,7 @@ export const TaskDockerFileBuild: core.serialization.ObjectSchema<
         "build_args",
         core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
     ),
+    buildSecrets: core.serialization.property("build_secrets", core.serialization.list(BuildSecret).optional()),
 });
 
 export declare namespace TaskDockerFileBuild {
@@ -23,5 +25,6 @@ export declare namespace TaskDockerFileBuild {
         docker_registry?: string | null;
         dockerfile_path: string;
         build_args?: Record<string, string> | null;
+        build_secrets?: BuildSecret.Raw[] | null;
     }
 }

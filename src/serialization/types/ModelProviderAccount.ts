@@ -4,6 +4,7 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { Ai21ProviderAccount } from "./Ai21ProviderAccount.js";
+import { AlibabaCloudProviderAccount } from "./AlibabaCloudProviderAccount.js";
 import { AnthropicProviderAccount } from "./AnthropicProviderAccount.js";
 import { AwsBedrockMantleProviderAccount } from "./AwsBedrockMantleProviderAccount.js";
 import { AwsBedrockProviderAccount } from "./AwsBedrockProviderAccount.js";
@@ -21,6 +22,7 @@ import { DatabricksProviderAccount } from "./DatabricksProviderAccount.js";
 import { DeepgramProviderAccount } from "./DeepgramProviderAccount.js";
 import { DeepinfraProviderAccount } from "./DeepinfraProviderAccount.js";
 import { ElevenLabsProviderAccount } from "./ElevenLabsProviderAccount.js";
+import { FireworksAiProviderAccount } from "./FireworksAiProviderAccount.js";
 import { GoogleGeminiProviderAccount } from "./GoogleGeminiProviderAccount.js";
 import { GoogleVertexProviderAccount } from "./GoogleVertexProviderAccount.js";
 import { GroqProviderAccount } from "./GroqProviderAccount.js";
@@ -37,6 +39,8 @@ import { SelfHostedModelProviderAccount } from "./SelfHostedModelProviderAccount
 import { SmallestAiProviderAccount } from "./SmallestAiProviderAccount.js";
 import { SnowflakeCortexProviderAccount } from "./SnowflakeCortexProviderAccount.js";
 import { TogetherAiProviderAccount } from "./TogetherAiProviderAccount.js";
+import { TrueFoundryManagedProviderAccount } from "./TrueFoundryManagedProviderAccount.js";
+import { TypeSafeProviderAccount } from "./TypeSafeProviderAccount.js";
 import { VirtualModelProviderAccount } from "./VirtualModelProviderAccount.js";
 import { WaferProviderAccount } from "./WaferProviderAccount.js";
 import { XaiProviderAccount } from "./XaiProviderAccount.js";
@@ -73,6 +77,9 @@ export const ModelProviderAccount: core.serialization.Schema<
     AwsSagemakerProviderAccount,
     CerebrasProviderAccount,
     WaferProviderAccount,
+    AlibabaCloudProviderAccount,
+    FireworksAiProviderAccount,
+    TypeSafeProviderAccount,
     SnowflakeCortexProviderAccount,
     ElevenLabsProviderAccount,
     DeepgramProviderAccount,
@@ -82,6 +89,7 @@ export const ModelProviderAccount: core.serialization.Schema<
     AwsBedrockMantleProviderAccount,
     VirtualModelProviderAccount,
     CustomEndpointProviderAccount,
+    TrueFoundryManagedProviderAccount,
 ]);
 
 export declare namespace ModelProviderAccount {
@@ -114,6 +122,9 @@ export declare namespace ModelProviderAccount {
         | AwsSagemakerProviderAccount.Raw
         | CerebrasProviderAccount.Raw
         | WaferProviderAccount.Raw
+        | AlibabaCloudProviderAccount.Raw
+        | FireworksAiProviderAccount.Raw
+        | TypeSafeProviderAccount.Raw
         | SnowflakeCortexProviderAccount.Raw
         | ElevenLabsProviderAccount.Raw
         | DeepgramProviderAccount.Raw
@@ -122,5 +133,6 @@ export declare namespace ModelProviderAccount {
         | AwsClaudePlatformProviderAccount.Raw
         | AwsBedrockMantleProviderAccount.Raw
         | VirtualModelProviderAccount.Raw
-        | CustomEndpointProviderAccount.Raw;
+        | CustomEndpointProviderAccount.Raw
+        | TrueFoundryManagedProviderAccount.Raw;
 }

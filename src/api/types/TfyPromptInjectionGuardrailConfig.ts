@@ -3,7 +3,7 @@
 import type * as TrueFoundry from "../index.js";
 
 /**
- * Prompt Injection
+ * Prompt Injection (Legacy)
  */
 export interface TfyPromptInjectionGuardrailConfig {
     /** The name of the Guardrail Config. */

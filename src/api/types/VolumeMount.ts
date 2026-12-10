@@ -7,6 +7,6 @@ export interface VolumeMount {
     mountPath: string;
     /** Sub path within the volume to mount. Defaults to root of the volume. */
     subPath?: string;
-    /** The TrueFoundry volume that needs to be mounted. */
+    /** The TrueFoundry volume or namespace-scoped Kubernetes PVC that needs to be mounted. */
     volumeFqn: string;
 }

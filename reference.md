@@ -255,7 +255,7 @@ let page = await client.users.list({
     query: "john@example.com"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -307,7 +307,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Pre-register a user in the current tenant. Optionally sends an invite email if the auth provider is managed by TrueFoundry.
+Add a user to the current tenant by email. The user gets the Member role and joins the "everyone" team; grant other roles afterwards. Set sendInviteEmail to email them a link to set a password (only when TrueFoundry manages login); leave it false for users who sign in through SSO. Fails if the email is already in the tenant, unless skipIfUserExists is set.
 </dd>
 </dl>
 </dd>
@@ -438,7 +438,7 @@ await client.users.updateRoles({
 <dl>
 <dd>
 
-Get a single user by their ID.
+Get a single user by their ID within the current tenant. Callers without tenant-admin or account admin receive a limited member view.
 </dd>
 </dl>
 </dd>
@@ -638,7 +638,7 @@ await client.users.inviteUser({
 <dl>
 <dd>
 
-Deactivate a user by email in the current tenant. The user will no longer be able to log in.
+Deactivate a user by email in the current tenant. The user can no longer log in or use their tokens. Their roles, grants and team memberships are kept, so activating the user restores access. Users managed by SCIM cannot be deactivated here.
 </dd>
 </dl>
 </dd>
@@ -672,6 +672,71 @@ await client.users.deactivate({
 <dd>
 
 **request:** `TrueFoundry.DeactivateUserRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `UsersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.users.<a href="/src/api/resources/users/client/Client.ts">revokeSessions</a>({ ...params }) -> TrueFoundry.RevokeUserSessionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Revoke all active sessions of a user by email in the current tenant. The user will have to log in again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.users.revokeSessions({
+    email: "user@example.com"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.RevokeUserSessionsRequest` 
     
 </dd>
 </dl>
@@ -1012,6 +1077,283 @@ await client.users.getTeams("jqfwg345gi25n5ju2yz5iz6m");
 </dl>
 </details>
 
+## IdentityProviders
+<details><summary><code>client.identityProviders.<a href="/src/api/resources/identityProviders/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;TrueFoundry.ExternalIdentityProvider, TrueFoundry.ListIdentityProvidersResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List all external identity providers within a tenant with pagination. When IdP inbound auth is enabled, each item includes connected for the signed-in user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.identityProviders.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.identityProviders.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.ListIdentityProvidersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IdentityProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.identityProviders.<a href="/src/api/resources/identityProviders/client/Client.ts">createOrUpdate</a>({ ...params }) -> TrueFoundry.GetIdentityProviderResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates or updates an external identity provider with the given name.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.identityProviders.createOrUpdate({
+    manifest: {
+        type: "identity-provider",
+        name: "name",
+        provider: "custom",
+        config: {
+            type: "jwt",
+            issuer: "issuer",
+            audiences: ["audiences"],
+            jwksUri: "jwks_uri"
+        }
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.CreateOrUpdateIdentityProviderRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IdentityProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.identityProviders.<a href="/src/api/resources/identityProviders/client/Client.ts">get</a>(id) -> TrueFoundry.GetIdentityProviderResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the external identity provider with the provided ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.identityProviders.get("id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IdentityProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.identityProviders.<a href="/src/api/resources/identityProviders/client/Client.ts">delete</a>(id) -> TrueFoundry.DeleteIdentityProviderResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the external identity provider with the provided ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.identityProviders.delete("id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IdentityProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Teams
 <details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;TrueFoundry.Team, TrueFoundry.ListTeamsResponse&gt;</code></summary>
 <dl>
@@ -1054,7 +1396,7 @@ let page = await client.teams.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -1106,7 +1448,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Create a new team or update an existing one using the provided TeamManifest. Matching is by name — if the name matches an existing team it is updated, otherwise a new one is created.
+Create a new team or update an existing one using the provided TeamManifest. Matching is by name — if the name matches an existing team it is updated, otherwise a new one is created. For SCIM-managed teams, members cannot be changed via apply; other manifest fields can.
 </dd>
 </dl>
 </dd>
@@ -1124,8 +1466,7 @@ Create a new team or update an existing one using the provided TeamManifest. Mat
 await client.teams.createOrUpdate({
     manifest: {
         type: "team",
-        name: "name",
-        members: ["members"]
+        name: "name"
     }
 });
 
@@ -1193,7 +1534,7 @@ List users who are members of a team.
 const pageableResponse = await client.teams.listMembers("jqfwg345gi25n5ju2yz5iz6m", {
     offset: 0,
     limit: 10,
-    filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
+    filter: "{\"op\":\"and\",\"values\":[{\"field\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
 });
 for await (const item of pageableResponse) {
     console.log(item);
@@ -1203,10 +1544,10 @@ for await (const item of pageableResponse) {
 let page = await client.teams.listMembers("jqfwg345gi25n5ju2yz5iz6m", {
     offset: 0,
     limit: 10,
-    filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
+    filter: "{\"op\":\"and\",\"values\":[{\"field\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -1235,6 +1576,152 @@ const response = page.response;
 <dd>
 
 **request:** `TrueFoundry.ListMembersTeamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">addMembers</a>(id, { ...params }) -> TrueFoundry.AddTeamMembersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Add users to a team by email. Existing members are preserved.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.teams.addMembers("jqfwg345gi25n5ju2yz5iz6m", {
+    emails: ["alice@example.com", "bob@example.com"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — System-generated team ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.AddTeamMembersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">removeMembers</a>(id, { ...params }) -> TrueFoundry.RemoveTeamMembersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove users from a team by email.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.teams.removeMembers("jqfwg345gi25n5ju2yz5iz6m", {
+    emails: ["alice@example.com"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — System-generated team ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.RemoveTeamMembersRequest` 
     
 </dd>
 </dl>
@@ -1284,7 +1771,7 @@ List users who hold the team-manager role on a team.
 const pageableResponse = await client.teams.listManagers("jqfwg345gi25n5ju2yz5iz6m", {
     offset: 0,
     limit: 10,
-    filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
+    filter: "{\"op\":\"and\",\"values\":[{\"field\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
 });
 for await (const item of pageableResponse) {
     console.log(item);
@@ -1294,10 +1781,10 @@ for await (const item of pageableResponse) {
 let page = await client.teams.listManagers("jqfwg345gi25n5ju2yz5iz6m", {
     offset: 0,
     limit: 10,
-    filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
+    filter: "{\"op\":\"and\",\"values\":[{\"field\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -1345,7 +1832,7 @@ const response = page.response;
 </dl>
 </details>
 
-<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">get</a>(id) -> TrueFoundry.GetTeamResponse</code></summary>
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">addManagers</a>(id, { ...params }) -> TrueFoundry.AddTeamManagersResponse</code></summary>
 <dl>
 <dd>
 
@@ -1357,7 +1844,216 @@ const response = page.response;
 <dl>
 <dd>
 
-Get a single team by its ID.
+Add users as team managers by email. Existing managers are preserved. Allowed even when the team is SCIM-managed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.teams.addManagers("jqfwg345gi25n5ju2yz5iz6m", {
+    emails: ["alice@example.com", "bob@example.com"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — System-generated team ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.AddTeamManagersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">removeManagers</a>(id, { ...params }) -> TrueFoundry.RemoveTeamManagersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove users as team managers by email. Allowed even when the team is SCIM-managed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.teams.removeManagers("jqfwg345gi25n5ju2yz5iz6m", {
+    emails: ["alice@example.com"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — System-generated team ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.RemoveTeamManagersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">generateManifest</a>(id) -> TrueFoundry.GenerateTeamManifestResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generate a TeamManifest for YAML export from the stored team manifest plus live members (teams_users) and managers (auth grants). For SCIM-managed teams, members are omitted so re-applying the YAML does not fail. Read-only; does not persist membership.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.teams.generateManifest("jqfwg345gi25n5ju2yz5iz6m");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — System-generated team ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">get</a>(id, { ...params }) -> TrueFoundry.GetTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a single team by its ID. Set includeMembers=false to omit live members, or includeManagers=false to omit live managers.
 </dd>
 </dl>
 </dd>
@@ -1389,6 +2085,14 @@ await client.teams.get("jqfwg345gi25n5ju2yz5iz6m");
 <dd>
 
 **id:** `string` — System-generated team ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.GetTeamsRequest` 
     
 </dd>
 </dl>
@@ -1610,7 +2314,7 @@ await client.gatewayBudgets.list();
 <dl>
 <dd>
 
-Creates or updates a budget manifest for the tenant. Budgets are upserted by `manifest.name` (unique per tenant).
+Creates or updates a budget manifest for the tenant. Budgets are upserted by `manifest.name` (unique per tenant). Users and virtual accounts may create `user-budget-config` manifests for themselves; `owned_by` is set by the server and cannot be reassigned.
 </dd>
 </dl>
 </dd>
@@ -1683,7 +2387,7 @@ await client.gatewayBudgets.createOrUpdate({
 <dl>
 <dd>
 
-Returns every per-user budget that currently applies to the caller, with current usage per period.
+Returns every budget that currently applies to the caller, with current usage per period. A user token returns that user's per-user budgets; a virtual account token returns that virtual account's per-virtual-account budgets. To inspect a different subject, use `POST /llm-gateway/budgets/simulate`.
 </dd>
 </dl>
 </dd>
@@ -1927,7 +2631,7 @@ await client.gatewayBudgets.delete("id");
 <dl>
 <dd>
 
-Returns the top spenders for a budget in its applies_to dimension, for the configured period. Aggregate budgets return a single whole-budget entity (entity: null).
+Returns current usage for a budget: the top spenders in its applies_to dimension, for each configured period, with limit, used, percentage and whether they are blocked. Aggregate budgets return a single whole-budget entity (entity: null). Take the budget id from list_gateway_budgets.
 </dd>
 </dl>
 </dd>
@@ -1988,6 +2692,259 @@ await client.gatewayBudgets.getLeaderboard("id", {
 </dl>
 </details>
 
+## GatewayInstallations
+<details><summary><code>client.gatewayInstallations.<a href="/src/api/resources/gatewayInstallations/client/Client.ts">list</a>() -> TrueFoundry.ListGatewayInstallationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List AI Gateway installations for the current tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.gatewayInstallations.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `GatewayInstallationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.gatewayInstallations.<a href="/src/api/resources/gatewayInstallations/client/Client.ts">createOrUpdate</a>({ ...params }) -> TrueFoundry.GetGatewayInstallationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create or update an AI Gateway installation with the given name.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.gatewayInstallations.createOrUpdate({
+    manifest: {
+        type: "gateway-installation",
+        name: "name",
+        url: "url",
+        enabled: true,
+        isDefault: true
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.CreateOrUpdateGatewayInstallationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GatewayInstallationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.gatewayInstallations.<a href="/src/api/resources/gatewayInstallations/client/Client.ts">get</a>(id) -> TrueFoundry.GetGatewayInstallationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a single AI Gateway installation by its ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.gatewayInstallations.get("id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GatewayInstallationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.gatewayInstallations.<a href="/src/api/resources/gatewayInstallations/client/Client.ts">delete</a>(id) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete the AI Gateway installation with the given ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.gatewayInstallations.delete("id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GatewayInstallationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## PersonalAccessTokens
 <details><summary><code>client.personalAccessTokens.<a href="/src/api/resources/personalAccessTokens/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;TrueFoundry.VirtualAccount, TrueFoundry.ListPersonalAccessTokenResponse&gt;</code></summary>
 <dl>
@@ -2032,7 +2989,7 @@ let page = await client.personalAccessTokens.list({
     nameSearchQuery: "ci-token"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -2118,6 +3075,91 @@ await client.personalAccessTokens.create({
 <dd>
 
 **request:** `TrueFoundry.CreatePersonalAccessTokenRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PersonalAccessTokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.personalAccessTokens.<a href="/src/api/resources/personalAccessTokens/client/Client.ts">listForUser</a>({ ...params }) -> core.Page&lt;TrueFoundry.VirtualAccount, TrueFoundry.ListPersonalAccessTokenResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the personal access tokens owned by the user with the given email. Requires tenant admin.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.personalAccessTokens.listForUser({
+    limit: 10,
+    offset: 0,
+    nameSearchQuery: "ci-token",
+    userEmail: "alice@example.com"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.personalAccessTokens.listForUser({
+    limit: 10,
+    offset: 0,
+    nameSearchQuery: "ci-token",
+    userEmail: "alice@example.com"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.ListForUserPersonalAccessTokensRequest` 
     
 </dd>
 </dl>
@@ -2268,6 +3310,69 @@ await client.personalAccessTokens.revokeAll({
 </dl>
 </details>
 
+<details><summary><code>client.personalAccessTokens.<a href="/src/api/resources/personalAccessTokens/client/Client.ts">deleteForUser</a>(id) -> TrueFoundry.DeletePersonalAccessTokenResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Permanently delete the personal access token with the given ID, whichever user in the current tenant owns it. Requires tenant admin. This action is irreversible.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.personalAccessTokens.deleteForUser("jqfwg345gi25n5ju2yz5iz6m");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — System-generated service account ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PersonalAccessTokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.personalAccessTokens.<a href="/src/api/resources/personalAccessTokens/client/Client.ts">delete</a>(id) -> TrueFoundry.DeletePersonalAccessTokenResponse</code></summary>
 <dl>
 <dd>
@@ -2331,6 +3436,69 @@ await client.personalAccessTokens.delete("jqfwg345gi25n5ju2yz5iz6m");
 </dl>
 </details>
 
+<details><summary><code>client.personalAccessTokens.<a href="/src/api/resources/personalAccessTokens/client/Client.ts">getToken</a>(name) -> TrueFoundry.GetTokenForPersonalAccessTokenResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the token of a personal access token owned by the caller, by name. This API is enabled only when "Enable PAT Retrieval After Creation" is turned on in Security Settings; otherwise it returns 403.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.personalAccessTokens.getToken("name");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PersonalAccessTokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## VirtualAccounts
 <details><summary><code>client.virtualAccounts.<a href="/src/api/resources/virtualAccounts/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;TrueFoundry.VirtualAccount, TrueFoundry.ListVirtualAccountResponse&gt;</code></summary>
 <dl>
@@ -2344,7 +3512,7 @@ await client.personalAccessTokens.delete("jqfwg345gi25n5ju2yz5iz6m");
 <dl>
 <dd>
 
-List virtual accounts accessible to the current user.
+List accessible virtual accounts with permission previews.
 </dd>
 </dl>
 </dd>
@@ -2363,7 +3531,7 @@ const pageableResponse = await client.virtualAccounts.list({
     limit: 10,
     offset: 0,
     nameSearchQuery: "staging-bot",
-    filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"name\",\"op\":\"STRING_CONTAINS\",\"value\":\"bot\"}]}"
+    filter: "{\"op\":\"and\",\"values\":[{\"field\":\"name\",\"op\":\"STRING_CONTAINS\",\"value\":\"bot\"}]}"
 });
 for await (const item of pageableResponse) {
     console.log(item);
@@ -2374,10 +3542,10 @@ let page = await client.virtualAccounts.list({
     limit: 10,
     offset: 0,
     nameSearchQuery: "staging-bot",
-    filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"name\",\"op\":\"STRING_CONTAINS\",\"value\":\"bot\"}]}"
+    filter: "{\"op\":\"and\",\"values\":[{\"field\":\"name\",\"op\":\"STRING_CONTAINS\",\"value\":\"bot\"}]}"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -2429,7 +3597,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Create a new virtual account or update an existing one using the provided VirtualAccountManifest. Matching is by name — if the name matches an existing virtual account it is updated, otherwise a new one is created. Omitting `permissions` leaves the existing access untouched; an empty list is rejected.
+Create a new virtual account or update an existing one using the provided VirtualAccountManifest. Matching is by name — if the name matches an existing virtual account it is updated, otherwise a new one is created. Omitting `permissions` leaves the existing access untouched; an empty list is rejected. Unlike POST /v2/authorization, this endpoint still stores `resource_fqn: "*"` on provider-account and provider-integration so existing manifests round-trip. Prefer `{providerAccountCategory}:*` / `{integrationType}:*` (e.g. `model-provider-accounts:*` / `model:*`) for new grants.
 </dd>
 </dl>
 </dd>
@@ -2996,7 +4164,7 @@ let page = await client.clusters.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -3411,7 +4579,7 @@ let page = await client.applications.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -3958,7 +5126,7 @@ let page = await client.applicationVersions.list("id", {
     deploymentId: "deployment123"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -4018,7 +5186,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Get a single deployment by application ID and deployment ID, with its status history and builds. A status of DEPLOY_SUCCESS means the rollout was accepted, not that the workload is healthy: a pod that is crashlooping, out of memory or unable to pull its image still reports DEPLOY_SUCCESS. Confirm health with list_k8s_pods or get_application_state before reporting success. Read currentStatus.state.isTerminalState first — currentStatus.state.type says `success` while a deployment is still in progress, so it is only meaningful once the state is terminal.
+Get a single deployment by application ID and deployment ID, with its status history and builds. A status of DEPLOY_SUCCESS means the rollout was accepted, not that the workload is healthy: a pod that is crashlooping, out of memory or unable to pull its image still reports DEPLOY_SUCCESS. Confirm health with get_application_state before reporting success. Read currentStatus.state.isTerminalState first — currentStatus.state.type says `success` while a deployment is still in progress, so it is only meaningful once the state is terminal.
 </dd>
 </dl>
 </dd>
@@ -4119,7 +5287,7 @@ let page = await client.jobs.listRuns("jobId", {
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -4482,7 +5650,7 @@ let page = await client.workspaces.list({
     clusterId: "jqfwg345gi25n5ju2yz5iz6m"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -4634,7 +5802,7 @@ let page = await client.workspaces.search({
     filter: "[{\"type\":\"name\",\"operator\":\"STRING_CONTAINS\",\"value\":\"prod\"}]"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -4842,7 +6010,7 @@ let page = await client.environments.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -5115,7 +6283,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.secrets.list();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -5167,7 +6335,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Get the secret with the specified ID. The secret value is omitted if value viewing is disabled on the control plane.
+Get the secret with the specified ID. The secret value is omitted if value viewing is disabled in tenant Security Settings.
 </dd>
 </dl>
 </dd>
@@ -5331,7 +6499,7 @@ let page = await client.secretGroups.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -5719,134 +6887,6 @@ await client.secretGroups.delete("id");
 </dl>
 </details>
 
-## Events
-<details><summary><code>client.events.<a href="/src/api/resources/events/client/Client.ts">get</a>({ ...params }) -> TrueFoundry.GetEventsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get events for an application, filtered by pod names, job run, or time range.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.events.get();
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `TrueFoundry.GetEventsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `EventsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Alerts
-<details><summary><code>client.alerts.<a href="/src/api/resources/alerts/client/Client.ts">list</a>({ ...params }) -> TrueFoundry.GetAlertsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get alerts for a given application or cluster filtered by start and end timestamp
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.alerts.list();
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `TrueFoundry.ListAlertsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `AlertsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Agents
 <details><summary><code>client.agents.<a href="/src/api/resources/agents/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;TrueFoundry.Agent, TrueFoundry.ListAgentsResponse&gt;</code></summary>
 <dl>
@@ -5877,7 +6917,8 @@ List all Agents for a tenant.
 ```typescript
 const pageableResponse = await client.agents.list({
     limit: 10,
-    offset: 0
+    offset: 0,
+    filter: "{\"op\":\"and\",\"values\":[{\"field\":\"source\",\"op\":\"EQUAL\",\"value\":\"truefoundry\"}]}"
 });
 for await (const item of pageableResponse) {
     console.log(item);
@@ -5886,10 +6927,11 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.agents.list({
     limit: 10,
-    offset: 0
+    offset: 0,
+    filter: "{\"op\":\"and\",\"values\":[{\"field\":\"source\",\"op\":\"EQUAL\",\"value\":\"truefoundry\"}]}"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -5958,11 +7000,11 @@ Create or Update an Agent.
 ```typescript
 await client.agents.createOrUpdate({
     manifest: {
-        type: "truefoundry-agent",
+        type: "agent/remote",
         name: "name",
         description: "description",
-        model: {
-            name: "name"
+        proxyViaGateway: {
+            enabled: true
         }
     }
 });
@@ -6139,7 +7181,7 @@ await client.agents.delete("jqfwg345gi25n5ju2yz5iz6m");
 <dl>
 <dd>
 
-Returns the stored TrueFoundry-backed token for the agent's linked identity. Only valid for agents whose identity is TrueFoundry-backed. Requires manage access on the agent since the token authenticates as it. Use the create-token endpoint to issue one.
+Returns the stored TrueFoundry-backed token for the agent's linked identity. Only valid for agents whose identity is TrueFoundry-backed. Refuses when the agent is blocked. Requires manage access on the agent since the token authenticates as it. Use the create-token endpoint to issue one.
 </dd>
 </dl>
 </dd>
@@ -6202,7 +7244,7 @@ await client.agents.getToken("jqfwg345gi25n5ju2yz5iz6m");
 <dl>
 <dd>
 
-Issues a new TrueFoundry-backed token for the agent's linked identity. Fails with 409 when a valid token already exists — use the get-token endpoint to retrieve it. An expired token is replaced by a new one. An optional expirationDate (yyyy-mm-dd) sets the token's expiry; the identity manifest is not modified. Requires manage access on the agent since the token authenticates as it.
+Issues a new TrueFoundry-backed token for the agent's linked identity. Fails with 409 when a valid token already exists — use the get-token endpoint to retrieve it. An expired token is replaced by a new one. An optional expirationDate (yyyy-mm-dd) sets the token's expiry; the identity manifest is not modified. Refuses when the agent is blocked. Requires manage access on the agent since the token authenticates as it.
 </dd>
 </dl>
 </dd>
@@ -6273,7 +7315,7 @@ await client.agents.createToken("jqfwg345gi25n5ju2yz5iz6m");
 <dl>
 <dd>
 
-Regenerates the TrueFoundry-backed token for the agent's linked identity. The old token remains valid for the specified grace period. Fails when a previous token is still in its grace window. An optional expirationDate (yyyy-mm-dd) sets the new token's expiry; the identity manifest is not modified. Requires manage access on the agent since the token authenticates as it.
+Regenerates the TrueFoundry-backed token for the agent's linked identity. The old token remains valid for the specified grace period. Fails when a previous token is still in its grace window. An optional expirationDate (yyyy-mm-dd) sets the new token's expiry; the identity manifest is not modified. Refuses when the agent is blocked. Requires manage access on the agent since the token authenticates as it.
 </dd>
 </dl>
 </dd>
@@ -6315,6 +7357,79 @@ await client.agents.regenerateToken("jqfwg345gi25n5ju2yz5iz6m", {
 <dd>
 
 **request:** `TrueFoundry.RegenerateAgentIdentityTokenRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AgentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.<a href="/src/api/resources/agents/client/Client.ts">updateState</a>(id, { ...params }) -> TrueFoundry.GetAgentEntityResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update `state` for an agent (`state`: active or blocked).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.agents.updateState("jqfwg345gi25n5ju2yz5iz6m", {
+    state: "active"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — System-generated agent ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.UpdateAgentStateRequest` 
     
 </dd>
 </dl>
@@ -6376,7 +7491,7 @@ let page = await client.agentVersions.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -6584,7 +7699,7 @@ let page = await client.prompts.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -6740,7 +7855,7 @@ let page = await client.promptVersions.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -7140,7 +8255,7 @@ let page = await client.artifacts.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -7296,7 +8411,7 @@ let page = await client.artifactVersions.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -7575,7 +8690,7 @@ let page = await client.artifactVersions.listFiles({
     id: "id"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -8048,7 +9163,7 @@ let page = await client.mlRepos.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -8199,7 +9314,7 @@ let page = await client.dataDirectories.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -8353,7 +9468,7 @@ let page = await client.dataDirectories.listFiles({
     id: "id"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -8727,6 +9842,134 @@ await client.dataDirectories.delete("id");
 </dl>
 </details>
 
+## Events
+<details><summary><code>client.events.<a href="/src/api/resources/events/client/Client.ts">get</a>({ ...params }) -> TrueFoundry.GetEventsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get events for an application, filtered by pod names, job run, or time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.events.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.GetEventsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EventsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Alerts
+<details><summary><code>client.alerts.<a href="/src/api/resources/alerts/client/Client.ts">list</a>({ ...params }) -> TrueFoundry.GetAlertsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get autopilot alerts for a given application or cluster filtered by start and end timestamp. Use as an early signal while debugging a deployment; corroborate with pods, events, logs and metrics.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.alerts.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.ListAlertsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AlertsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Runs
 <details><summary><code>client.runs.<a href="/src/api/resources/runs/client/Client.ts">create</a>({ ...params }) -> TrueFoundry.CreateRunResponse</code></summary>
 <dl>
@@ -9026,7 +10269,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.runs.search();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -9745,7 +10988,7 @@ let page = await client.models.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -9901,7 +11144,7 @@ let page = await client.modelVersions.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -10340,7 +11583,7 @@ await client.agentSkills.delete("agent_skill_id");
 <dl>
 <dd>
 
-List agent skills with optional filtering by FQN, ML Repo, or name.
+List agent skills with optional filtering by FQN, ML Repo, name, latest-version status (state and transition pairs), or downloadable-only.
 </dd>
 </dl>
 </dd>
@@ -10357,7 +11600,8 @@ List agent skills with optional filtering by FQN, ML Repo, or name.
 ```typescript
 const pageableResponse = await client.agentSkills.list({
     limit: 10,
-    offset: 0
+    offset: 0,
+    versionStatuses: "[{\"state\":\"CERTIFIED\",\"transition\":null},{\"state\":\"SCAN_COMPLETED\",\"transition\":null}]"
 });
 for await (const item of pageableResponse) {
     console.log(item);
@@ -10366,10 +11610,11 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.agentSkills.list({
     limit: 10,
-    offset: 0
+    offset: 0,
+    versionStatuses: "[{\"state\":\"CERTIFIED\",\"transition\":null},{\"state\":\"SCAN_COMPLETED\",\"transition\":null}]"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -10527,7 +11772,7 @@ let page = await client.agentSkillVersions.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -10693,6 +11938,337 @@ await client.agentSkillVersions.delete("agent_skill_version_id");
 </dl>
 </details>
 
+<details><summary><code>client.agentSkillVersions.<a href="/src/api/resources/agentSkillVersions/client/Client.ts">getStatus</a>(agent_skill_version_id) -> TrueFoundry.ListAgentSkillVersionStatusesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the lifecycle status history of an agent skill version by its ID, oldest first. The last entry is the current status.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.agentSkillVersions.getStatus("agent_skill_version_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_skill_version_id:** `string` — Agent skill version ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AgentSkillVersionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentSkillVersions.<a href="/src/api/resources/agentSkillVersions/client/Client.ts">getScanReport</a>(agent_skill_version_id) -> TrueFoundry.GetAgentSkillVersionScanReportResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the SARIF 2.1.0 report of the latest security scan of an agent skill version by its ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.agentSkillVersions.getScanReport("agent_skill_version_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_skill_version_id:** `string` — Agent skill version ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AgentSkillVersionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentSkillVersions.<a href="/src/api/resources/agentSkillVersions/client/Client.ts">certify</a>(agent_skill_version_id, { ...params }) -> TrueFoundry.AgentSkillVersionStatus</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Certify an agent skill version that is waiting for review. Permissions: tenant admins only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.agentSkillVersions.certify("agent_skill_version_id", {});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_skill_version_id:** `string` — Agent skill version ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.ReviewAgentSkillVersionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AgentSkillVersionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentSkillVersions.<a href="/src/api/resources/agentSkillVersions/client/Client.ts">reject</a>(agent_skill_version_id, { ...params }) -> TrueFoundry.AgentSkillVersionStatus</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reject an agent skill version that is waiting for review. Permissions: tenant admins only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.agentSkillVersions.reject("agent_skill_version_id", {});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_skill_version_id:** `string` — Agent skill version ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.ReviewAgentSkillVersionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AgentSkillVersionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentSkillVersions.<a href="/src/api/resources/agentSkillVersions/client/Client.ts">scan</a>(agent_skill_version_id) -> TrueFoundry.AgentSkillVersionStatus</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Queue a security scan of an agent skill version from any status, even when tenant scanning is off. A version waiting for review on published clears that transition on the same status row so the normal scan loop can run; otherwise it appends RESCAN until the new scan is decided, so a certified version is uncertified until then. A version with a rescan already queued or running cannot be scanned again. Permissions: tenant admins only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.agentSkillVersions.scan("agent_skill_version_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_skill_version_id:** `string` — Agent skill version ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AgentSkillVersionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Traces
 <details><summary><code>client.traces.<a href="/src/api/resources/traces/client/Client.ts">querySpans</a>({ ...params }) -> core.Page&lt;TrueFoundry.TraceSpan, TrueFoundry.QuerySpansResponse&gt;</code></summary>
 <dl>
@@ -10719,7 +12295,7 @@ let page = await client.traces.querySpans({
     startTime: "startTime"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -11417,6 +12993,88 @@ await client.internal.applications.getPodTemplateHashToDeploymentVersion("id");
 </dl>
 </details>
 
+## Internal ArtifactVersions
+<details><summary><code>client.internal.artifactVersions.<a href="/src/api/resources/internal/resources/artifactVersions/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;TrueFoundry.InternalListArtifactVersionsResponseDataItem, TrueFoundry.InternalListArtifactVersionsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List artifact versions with internal metadata, optionally including model versions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.internal.artifactVersions.list({
+    limit: 10,
+    offset: 0
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.internal.artifactVersions.list({
+    limit: 10,
+    offset: 0
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `TrueFoundry.internal.ListArtifactVersionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArtifactVersionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Internal Metrics
 <details><summary><code>client.internal.metrics.<a href="/src/api/resources/internal/resources/metrics/client/Client.ts">getCharts</a>(workspaceId, { ...params }) -> TrueFoundry.GetChartsResponse</code></summary>
 <dl>
@@ -11585,88 +13243,6 @@ await client.internal.vcs.getAuthenticatedUrl({
 <dd>
 
 **requestOptions:** `VcsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Internal ArtifactVersions
-<details><summary><code>client.internal.artifactVersions.<a href="/src/api/resources/internal/resources/artifactVersions/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;TrueFoundry.InternalListArtifactVersionsResponseDataItem, TrueFoundry.InternalListArtifactVersionsResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List artifact versions with internal metadata, optionally including model versions.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-const pageableResponse = await client.internal.artifactVersions.list({
-    limit: 10,
-    offset: 0
-});
-for await (const item of pageableResponse) {
-    console.log(item);
-}
-
-// Or you can manually iterate page-by-page
-let page = await client.internal.artifactVersions.list({
-    limit: 10,
-    offset: 0
-});
-while (page.hasNextPage()) {
-    page = page.getNextPage();
-}
-
-// You can also access the underlying response
-const response = page.response;
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `TrueFoundry.internal.ListArtifactVersionsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ArtifactVersionsClient.RequestOptions` 
     
 </dd>
 </dl>

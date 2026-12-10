@@ -4,6 +4,7 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { AgentSkill } from "./AgentSkill.js";
+import { AgentSkillStatusFilterOption } from "./AgentSkillStatusFilterOption.js";
 import { Pagination } from "./Pagination.js";
 
 export const ListAgentSkillsResponse: core.serialization.ObjectSchema<
@@ -12,11 +13,16 @@ export const ListAgentSkillsResponse: core.serialization.ObjectSchema<
 > = core.serialization.object({
     data: core.serialization.list(AgentSkill),
     pagination: Pagination,
+    statusFilterOptions: core.serialization.property(
+        "status_filter_options",
+        core.serialization.list(AgentSkillStatusFilterOption),
+    ),
 });
 
 export declare namespace ListAgentSkillsResponse {
     export interface Raw {
         data: AgentSkill.Raw[];
         pagination: Pagination.Raw;
+        status_filter_options: AgentSkillStatusFilterOption.Raw[];
     }
 }

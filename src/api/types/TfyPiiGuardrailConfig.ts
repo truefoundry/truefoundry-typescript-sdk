@@ -3,7 +3,7 @@
 import type * as TrueFoundry from "../index.js";
 
 /**
- * PII/PHI
+ * PII/PHI (Legacy)
  */
 export interface TfyPiiGuardrailConfig {
     /** The name of the Guardrail Config. */

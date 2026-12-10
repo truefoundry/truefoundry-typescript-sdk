@@ -9,6 +9,7 @@ export const LoggingWhen: core.serialization.ObjectSchema<serializers.LoggingWhe
     core.serialization.object({
         subjects: InNotIn.optional(),
         models: InNotIn.optional(),
+        mcpServers: core.serialization.property("mcp_servers", InNotIn.optional()),
         metadata: core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
     });
 
@@ -16,6 +17,7 @@ export declare namespace LoggingWhen {
     export interface Raw {
         subjects?: InNotIn.Raw | null;
         models?: InNotIn.Raw | null;
+        mcp_servers?: InNotIn.Raw | null;
         metadata?: Record<string, string> | null;
     }
 }

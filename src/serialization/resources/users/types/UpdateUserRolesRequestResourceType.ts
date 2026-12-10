@@ -36,18 +36,19 @@ export const UpdateUserRolesRequestResourceType: core.serialization.Schema<
     "gateway-config",
     "gateway-controls",
     "gateway-budget",
+    "gateway-rate-limit",
     "gateway-policy",
     "gateway-approval-request",
     "tracing-project",
     "tracing-application",
     "agent",
-    "agent-app",
     "agent-channel",
     "gateway-installation",
     "virtual-account",
     "mcp-server",
     "external-identity-provider",
     "agent-identity",
+    "oidc-client",
 ]);
 
 export declare namespace UpdateUserRolesRequestResourceType {
@@ -80,16 +81,17 @@ export declare namespace UpdateUserRolesRequestResourceType {
         | "gateway-config"
         | "gateway-controls"
         | "gateway-budget"
+        | "gateway-rate-limit"
         | "gateway-policy"
         | "gateway-approval-request"
         | "tracing-project"
         | "tracing-application"
         | "agent"
-        | "agent-app"
         | "agent-channel"
         | "gateway-installation"
         | "virtual-account"
         | "mcp-server"
         | "external-identity-provider"
-        | "agent-identity";
+        | "agent-identity"
+        | "oidc-client";
 }

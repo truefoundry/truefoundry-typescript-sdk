@@ -15,6 +15,10 @@ export const SpanFieldFilterSpanFieldName = {
     ScopeName: "scopeName",
     Environment: "environment",
     Feedbacks: "feedbacks",
+    TfyActorSlug: "tfyActorSlug",
+    TfyActorType: "tfyActorType",
+    ClientApp: "clientApp",
+    ClientAppVersion: "clientAppVersion",
 } as const;
 export type SpanFieldFilterSpanFieldName =
     (typeof SpanFieldFilterSpanFieldName)[keyof typeof SpanFieldFilterSpanFieldName];

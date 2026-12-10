@@ -6,18 +6,18 @@ import type * as TrueFoundry from "../../../../index.js";
  * @example
  *     {
  *         manifest: {
- *             type: "truefoundry-agent",
+ *             type: "agent/remote",
  *             name: "name",
  *             description: "description",
- *             model: {
- *                 name: "name"
+ *             proxyViaGateway: {
+ *                 enabled: true
  *             }
  *         }
  *     }
  */
 export interface CreateOrUpdateAgentRequest {
     /** Agent Manifest */
-    manifest: TrueFoundry.AgentManifest;
+    manifest: TrueFoundry.AgentManifestV2;
     /** Validate the manifest and collaborators without persisting or syncing to the gateway store */
     dryRun?: boolean | null;
 }

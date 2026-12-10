@@ -20,6 +20,7 @@ export const User: core.serialization.ObjectSchema<serializers.User.Raw, TrueFou
     createdAt: core.serialization.date(),
     updatedAt: core.serialization.date(),
     lastAccessedAt: core.serialization.date().optionalNullable(),
+    sessionsRevokedAt: core.serialization.date().optionalNullable(),
 });
 
 export declare namespace User {
@@ -36,5 +37,6 @@ export declare namespace User {
         createdAt: string;
         updatedAt: string;
         lastAccessedAt?: (string | null | undefined) | null;
+        sessionsRevokedAt?: (string | null | undefined) | null;
     }
 }

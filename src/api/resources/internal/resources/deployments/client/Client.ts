@@ -60,7 +60,7 @@ export class DeploymentsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/x/apps/${core.url.encodePathParam(id)}/deployments/${core.url.encodePathParam(deploymentId)}/statuses`,
+                `api/svc/v1/x/apps/${core.url.encodePathParam(id, errors.TrueFoundryError)}/deployments/${core.url.encodePathParam(deploymentId, errors.TrueFoundryError)}/statuses`,
             ),
             method: "GET",
             headers: _headers,
@@ -142,7 +142,7 @@ export class DeploymentsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/x/apps/${core.url.encodePathParam(id)}/deployments/${core.url.encodePathParam(deploymentId)}/builds`,
+                `api/svc/v1/x/apps/${core.url.encodePathParam(id, errors.TrueFoundryError)}/deployments/${core.url.encodePathParam(deploymentId, errors.TrueFoundryError)}/builds`,
             ),
             method: "GET",
             headers: _headers,

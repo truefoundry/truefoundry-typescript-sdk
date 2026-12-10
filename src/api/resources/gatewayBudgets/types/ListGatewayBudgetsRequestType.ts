@@ -3,6 +3,7 @@
 export const ListGatewayBudgetsRequestType = {
     TenantBudgetConfig: "tenant-budget-config",
     TeamBudgetConfig: "team-budget-config",
+    UserBudgetConfig: "user-budget-config",
 } as const;
 export type ListGatewayBudgetsRequestType =
     (typeof ListGatewayBudgetsRequestType)[keyof typeof ListGatewayBudgetsRequestType];

@@ -8,5 +8,6 @@ export const SelfHostedModelModelServer = {
     Infinity: "infinity",
     Tei: "tei",
     VllmOpenai: "vllm-openai",
+    Comfyui: "comfyui",
 } as const;
 export type SelfHostedModelModelServer = (typeof SelfHostedModelModelServer)[keyof typeof SelfHostedModelModelServer];

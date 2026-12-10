@@ -4,8 +4,7 @@ import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { AgentChannelManifest } from "./AgentChannelManifest.js";
-import { AgentIdentityManifest } from "./AgentIdentityManifest.js";
-import { AgentManifest } from "./AgentManifest.js";
+import { AgentManifestV2 } from "./AgentManifestV2.js";
 import { AiFeaturesSettings } from "./AiFeaturesSettings.js";
 import { AlertConfig } from "./AlertConfig.js";
 import { ApplicationSet } from "./ApplicationSet.js";
@@ -17,21 +16,28 @@ import { CommonToolsSettings } from "./CommonToolsSettings.js";
 import { DataDirectoryManifest } from "./DataDirectoryManifest.js";
 import { EnvironmentManifest } from "./EnvironmentManifest.js";
 import { GatewayConfig } from "./GatewayConfig.js";
+import { GatewayInstallationManifest } from "./GatewayInstallationManifest.js";
 import { Helm } from "./Helm.js";
+import { IdentityProviderManifest } from "./IdentityProviderManifest.js";
 import { Job } from "./Job.js";
+import { McpGatewaySettings } from "./McpGatewaySettings.js";
 import { McpServerManifest } from "./McpServerManifest.js";
 import { MlRepoManifest } from "./MlRepoManifest.js";
 import { ModelManifest } from "./ModelManifest.js";
 import { Notebook } from "./Notebook.js";
+import { OidcClientManifest } from "./OidcClientManifest.js";
 import { PolicyManifest } from "./PolicyManifest.js";
 import { ProviderAccounts } from "./ProviderAccounts.js";
+import { ProvisioningSettings } from "./ProvisioningSettings.js";
 import { RoleBindingManifest } from "./RoleBindingManifest.js";
 import { RoleManifest } from "./RoleManifest.js";
 import { RStudio } from "./RStudio.js";
 import { SecretGroupManifest } from "./SecretGroupManifest.js";
+import { SecuritySettings } from "./SecuritySettings.js";
 import { Service } from "./Service.js";
 import { SparkJob } from "./SparkJob.js";
 import { SshServer } from "./SshServer.js";
+import { SsoSettings } from "./SsoSettings.js";
 import { TeamManifest } from "./TeamManifest.js";
 import { TracingProjectManifest } from "./TracingProjectManifest.js";
 import { VirtualAccountManifest } from "./VirtualAccountManifest.js";
@@ -69,15 +75,21 @@ export const TrueFoundryApplyRequestManifest: core.serialization.Schema<
     AlertConfig,
     VirtualAccountManifest,
     CommonToolsSettings,
+    McpGatewaySettings,
     AiFeaturesSettings,
+    SsoSettings,
+    SecuritySettings,
+    ProvisioningSettings,
     SecretGroupManifest,
-    AgentManifest,
+    AgentManifestV2,
     EnvironmentManifest,
     TracingProjectManifest,
     McpServerManifest,
     RoleBindingManifest,
-    AgentIdentityManifest,
     AgentChannelManifest,
+    OidcClientManifest,
+    IdentityProviderManifest,
+    GatewayInstallationManifest,
 ]);
 
 export declare namespace TrueFoundryApplyRequestManifest {
@@ -108,13 +120,19 @@ export declare namespace TrueFoundryApplyRequestManifest {
         | AlertConfig.Raw
         | VirtualAccountManifest.Raw
         | CommonToolsSettings.Raw
+        | McpGatewaySettings.Raw
         | AiFeaturesSettings.Raw
+        | SsoSettings.Raw
+        | SecuritySettings.Raw
+        | ProvisioningSettings.Raw
         | SecretGroupManifest.Raw
-        | AgentManifest.Raw
+        | AgentManifestV2.Raw
         | EnvironmentManifest.Raw
         | TracingProjectManifest.Raw
         | McpServerManifest.Raw
         | RoleBindingManifest.Raw
-        | AgentIdentityManifest.Raw
-        | AgentChannelManifest.Raw;
+        | AgentChannelManifest.Raw
+        | OidcClientManifest.Raw
+        | IdentityProviderManifest.Raw
+        | GatewayInstallationManifest.Raw;
 }

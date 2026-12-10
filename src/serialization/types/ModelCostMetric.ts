@@ -6,6 +6,7 @@ import type * as serializers from "../index.js";
 import { OcrCostMetric } from "./OcrCostMetric.js";
 import { PerMillionCharactersCostMetric } from "./PerMillionCharactersCostMetric.js";
 import { PerMinuteOfAudioCostMetric } from "./PerMinuteOfAudioCostMetric.js";
+import { PerSecondOfVideoCostMetric } from "./PerSecondOfVideoCostMetric.js";
 import { PerThousandEmbeddingTokensCostMetric } from "./PerThousandEmbeddingTokensCostMetric.js";
 import { PerThousandTokensCostMetric } from "./PerThousandTokensCostMetric.js";
 import { PublicCostMetric } from "./PublicCostMetric.js";
@@ -17,6 +18,7 @@ export const ModelCostMetric: core.serialization.Schema<serializers.ModelCostMet
         PerMillionCharactersCostMetric,
         PerMinuteOfAudioCostMetric,
         OcrCostMetric,
+        PerSecondOfVideoCostMetric,
         PublicCostMetric,
     ]);
 
@@ -27,5 +29,6 @@ export declare namespace ModelCostMetric {
         | PerMillionCharactersCostMetric.Raw
         | PerMinuteOfAudioCostMetric.Raw
         | OcrCostMetric.Raw
+        | PerSecondOfVideoCostMetric.Raw
         | PublicCostMetric.Raw;
 }

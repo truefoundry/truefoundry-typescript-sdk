@@ -5,7 +5,7 @@
  *     {
  *         offset: 0,
  *         limit: 10,
- *         filter: "{\"type\":\"AND\",\"children\":[{\"column\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
+ *         filter: "{\"op\":\"and\",\"values\":[{\"field\":\"email\",\"op\":\"STRING_CONTAINS\",\"value\":\"@example.com\"}]}"
  *     }
  */
 export interface ListManagersTeamsRequest {
@@ -13,6 +13,6 @@ export interface ListManagersTeamsRequest {
     offset?: number | null;
     /** Number of items per page */
     limit?: number | null;
-    /** JSON string: structured filter tree (AND/OR groups, column leaves on `email` and `userId`). */
+    /** JSON string. Group: {"op":"and"|"or","values":[...]} (lowercase op). Field leaf: {"field":"<field>","op":"<OPERATOR>","value":...} with operators such as EQUAL, IN or STRING_CONTAINS. json_map leaf: {"kind":"json_map","column":"manifest","path":[...],"key":"<key>","op":"EQUAL","value":...}. Fields: `email`, `userId`. */
     filter?: string;
 }

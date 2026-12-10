@@ -5,4 +5,7 @@ import type * as TrueFoundry from "../index.js";
 /**
  * Self Hosted Model authentication data for the integration.
  */
-export type SelfHostedModelAuthData = TrueFoundry.CustomBasicAuth | TrueFoundry.CustomBearerAuth;
+export type SelfHostedModelAuthData =
+    | TrueFoundry.CustomBasicAuth
+    | TrueFoundry.CustomBearerAuth
+    | TrueFoundry.CustomClientAuthorizationPassthrough;

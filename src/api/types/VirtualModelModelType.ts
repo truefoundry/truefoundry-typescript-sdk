@@ -11,5 +11,8 @@ export const VirtualModelModelType = {
     TextToSpeech: "text_to_speech",
     Image: "image",
     Responses: "responses",
+    Video: "video",
+    Decision: "decision",
+    Ocr: "ocr",
 } as const;
 export type VirtualModelModelType = (typeof VirtualModelModelType)[keyof typeof VirtualModelModelType];

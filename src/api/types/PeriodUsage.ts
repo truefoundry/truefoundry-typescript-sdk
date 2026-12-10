@@ -11,4 +11,6 @@ export interface PeriodUsage {
     start: number;
     /** Current window end, Unix epoch seconds (UTC, inclusive). */
     end: number;
+    /** Whether enforcement currently marks this period as blocked. */
+    isBlocked: boolean;
 }

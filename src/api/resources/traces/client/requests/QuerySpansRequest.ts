@@ -9,6 +9,8 @@ import type * as TrueFoundry from "../../../../index.js";
  *     }
  */
 export interface QuerySpansRequest {
+    /** When false, gateway input and output are omitted from the response so those columns are not read. Defaults to true. */
+    includeInputAndOutput?: boolean;
     /** Start time in ISO 8601 format (e.g., 2025-03-12T00:00:09.872Z) */
     startTime: string;
     /** End time in ISO 8601 format (e.g., 2025-03-12T00:10:00.000Z). Defaults to current time if not provided. */
@@ -25,7 +27,7 @@ export interface QuerySpansRequest {
     createdBySubjectSlugs?: string[] | null;
     /** Array of application names to filter by */
     applicationNames?: string[] | null;
-    /** The maximum number of spans to return per page. Defaults to 200 if not provided. */
+    /** The maximum number of spans to return per page. Defaults to 200 if not provided. Values above the server-configured maximum (default 200) are capped to it, and the applied value comes back in `pagination.limit`. */
     limit?: number | null;
     /** Sort direction for results based on time. Defaults to descending (latest first) */
     sortDirection?: TrueFoundry.SortDirection | null;
@@ -39,4 +41,6 @@ export interface QuerySpansRequest {
     filters?: TrueFoundry.QuerySpansRequestFiltersItem[] | null;
     /** When true, feedback data is included in the response. When false, feedback data is excluded (returns empty array). */
     includeFeedbacks?: boolean | null;
+    /** When false, spans whose TfyLogLevel is debug are hidden. Omit or set true to include them. */
+    showVerbose?: boolean | null;
 }

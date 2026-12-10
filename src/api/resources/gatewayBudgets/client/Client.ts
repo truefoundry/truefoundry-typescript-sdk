@@ -114,7 +114,7 @@ export class GatewayBudgetsClient {
     }
 
     /**
-     * Creates or updates a budget manifest for the tenant. Budgets are upserted by `manifest.name` (unique per tenant).
+     * Creates or updates a budget manifest for the tenant. Budgets are upserted by `manifest.name` (unique per tenant). Users and virtual accounts may create `user-budget-config` manifests for themselves; `owned_by` is set by the server and cannot be reassigned.
      *
      * @param {TrueFoundry.CreateOrUpdateBudgetRequest} request
      * @param {GatewayBudgetsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -214,7 +214,7 @@ export class GatewayBudgetsClient {
     }
 
     /**
-     * Returns every per-user budget that currently applies to the caller, with current usage per period.
+     * Returns every budget that currently applies to the caller, with current usage per period. A user token returns that user's per-user budgets; a virtual account token returns that virtual account's per-virtual-account budgets. To inspect a different subject, use `POST /llm-gateway/budgets/simulate`.
      *
      * @param {GatewayBudgetsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -401,7 +401,7 @@ export class GatewayBudgetsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/llm-gateway/budgets/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/llm-gateway/budgets/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -477,7 +477,7 @@ export class GatewayBudgetsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/llm-gateway/budgets/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/llm-gateway/budgets/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -514,7 +514,7 @@ export class GatewayBudgetsClient {
     }
 
     /**
-     * Returns the top spenders for a budget in its applies_to dimension, for the configured period. Aggregate budgets return a single whole-budget entity (entity: null).
+     * Returns current usage for a budget: the top spenders in its applies_to dimension, for each configured period, with limit, used, percentage and whether they are blocked. Aggregate budgets return a single whole-budget entity (entity: null). Take the budget id from list_gateway_budgets.
      *
      * @param {string} id - The budget id to retrieve or delete.
      * @param {TrueFoundry.GetLeaderboardGatewayBudgetsRequest} request
@@ -556,7 +556,7 @@ export class GatewayBudgetsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/llm-gateway/budgets/${core.url.encodePathParam(id)}/leaderboard`,
+                `api/svc/v1/llm-gateway/budgets/${core.url.encodePathParam(id, errors.TrueFoundryError)}/leaderboard`,
             ),
             method: "GET",
             headers: _headers,

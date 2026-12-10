@@ -3,6 +3,9 @@
 import type * as TrueFoundry from "../../../index.js";
 
 /**
- * The budget manifest. Must match either the TenantBudgetConfig or TeamBudgetConfig schema.
+ * The budget manifest. Must match the TenantBudgetConfig, TeamBudgetConfig, or UserBudgetConfig schema.
  */
-export type CreateOrUpdateBudgetRequestManifest = TrueFoundry.TenantBudgetConfig | TrueFoundry.TeamBudgetConfig;
+export type CreateOrUpdateBudgetRequestManifest =
+    | TrueFoundry.TenantBudgetConfig
+    | TrueFoundry.TeamBudgetConfig
+    | TrueFoundry.UserBudgetConfig;

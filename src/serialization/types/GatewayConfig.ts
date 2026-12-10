@@ -15,15 +15,21 @@ import { LoadBalancingConfig } from "./LoadBalancingConfig.js";
 import { RateLimitConfig } from "./RateLimitConfig.js";
 import { TeamBudgetConfig } from "./TeamBudgetConfig.js";
 import { TenantBudgetConfig } from "./TenantBudgetConfig.js";
+import { TenantMcpRateLimitConfig } from "./TenantMcpRateLimitConfig.js";
+import { TenantModelRateLimitConfig } from "./TenantModelRateLimitConfig.js";
+import { UserBudgetConfig } from "./UserBudgetConfig.js";
 
 export const GatewayConfig: core.serialization.Schema<serializers.GatewayConfig.Raw, TrueFoundry.GatewayConfig> =
     core.serialization.undiscriminatedUnion([
+        TenantModelRateLimitConfig,
+        TenantMcpRateLimitConfig,
         RateLimitConfig,
         LoadBalancingConfig,
         GuardrailsConfig,
         BudgetConfig,
         TenantBudgetConfig,
         TeamBudgetConfig,
+        UserBudgetConfig,
         GatewayOtelConfig,
         GatewayMetadataConfig,
         GlobalSettings,
@@ -34,12 +40,15 @@ export const GatewayConfig: core.serialization.Schema<serializers.GatewayConfig.
 
 export declare namespace GatewayConfig {
     export type Raw =
+        | TenantModelRateLimitConfig.Raw
+        | TenantMcpRateLimitConfig.Raw
         | RateLimitConfig.Raw
         | LoadBalancingConfig.Raw
         | GuardrailsConfig.Raw
         | BudgetConfig.Raw
         | TenantBudgetConfig.Raw
         | TeamBudgetConfig.Raw
+        | UserBudgetConfig.Raw
         | GatewayOtelConfig.Raw
         | GatewayMetadataConfig.Raw
         | GlobalSettings.Raw

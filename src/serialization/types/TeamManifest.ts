@@ -13,7 +13,7 @@ export const TeamManifest: core.serialization.ObjectSchema<serializers.TeamManif
         displayName: core.serialization.string().optional(),
         description: core.serialization.string().optional(),
         managers: core.serialization.list(core.serialization.string()).optional(),
-        members: core.serialization.list(core.serialization.string()),
+        members: core.serialization.list(core.serialization.string()).optional(),
         ownedBy: TeamOwnedBy.optional(),
         tags: core.serialization.record(core.serialization.string(), core.serialization.unknown()).optional(),
         identityProviderMapping: core.serialization.property(
@@ -29,7 +29,7 @@ export declare namespace TeamManifest {
         displayName?: string | null;
         description?: string | null;
         managers?: string[] | null;
-        members: string[];
+        members?: string[] | null;
         ownedBy?: TeamOwnedBy.Raw | null;
         tags?: Record<string, unknown> | null;
         identity_provider_mapping?: IdentityProviderMapping.Raw[] | null;

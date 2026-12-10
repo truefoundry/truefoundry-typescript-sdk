@@ -18,6 +18,7 @@ export interface Workspace {
     manifest: TrueFoundry.WorkspaceManifest;
     /** System-generated ID of the account. */
     accountId: string;
+    /** Whether this workspace is treated as a system workspace. True when the workspace name is in the built-in system workspace list, or when the synced Kubernetes namespace has the label `truefoundry.com/system-workspace=true`. System workspaces can be hidden in the UI to reduce accidental edits or deletion. */
     isSystemWs?: boolean | null;
     createdBy?: string | null;
 }

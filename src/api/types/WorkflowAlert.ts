@@ -6,9 +6,9 @@ import type * as TrueFoundry from "../index.js";
  * Describes the configuration for the workflow alerts
  */
 export interface WorkflowAlert {
-    notificationTarget?: TrueFoundry.NotificationTarget;
-    /** Send an alert when the job completes */
+    notificationTarget?: TrueFoundry.NotificationTargetForAlertRule;
+    /** Send an alert when the workflow completes successfully */
     onCompletion?: boolean;
-    /** Send an alert when the job fails */
+    /** Send an alert when the workflow fails, is aborted, or times out */
     onFailure?: boolean;
 }

@@ -17,7 +17,7 @@ import type * as TrueFoundry from "../../../../index.js";
  *     }
  */
 export interface CreateOrUpdateBudgetRequest {
-    /** The budget manifest. Must match either the TenantBudgetConfig or TeamBudgetConfig schema. */
+    /** The budget manifest. Must match the TenantBudgetConfig, TeamBudgetConfig, or UserBudgetConfig schema. */
     manifest: TrueFoundry.CreateOrUpdateBudgetRequestManifest;
     /** When `true`, validates the manifest without persisting changes. */
     dryRun?: boolean | null;

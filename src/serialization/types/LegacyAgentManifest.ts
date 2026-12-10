@@ -3,8 +3,8 @@
 import type * as TrueFoundry from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
-import { AgentSource } from "./AgentSource.js";
 import { Collaborator } from "./Collaborator.js";
+import { LegacyAgentSource } from "./LegacyAgentSource.js";
 import { OwnedBy } from "./OwnedBy.js";
 import { SampleAgentInput } from "./SampleAgentInput.js";
 
@@ -15,7 +15,7 @@ export const LegacyAgentManifest: core.serialization.ObjectSchema<
     type: core.serialization.stringLiteral("agent"),
     name: core.serialization.string(),
     description: core.serialization.string(),
-    source: AgentSource,
+    source: LegacyAgentSource,
     collaborators: core.serialization.list(Collaborator).optional(),
     sampleInputs: core.serialization.property("sample_inputs", core.serialization.list(SampleAgentInput).optional()),
     ownedBy: OwnedBy.optional(),
@@ -26,7 +26,7 @@ export declare namespace LegacyAgentManifest {
         type: "agent";
         name: string;
         description: string;
-        source: AgentSource.Raw;
+        source: LegacyAgentSource.Raw;
         collaborators?: Collaborator.Raw[] | null;
         sample_inputs?: SampleAgentInput.Raw[] | null;
         ownedBy?: OwnedBy.Raw | null;

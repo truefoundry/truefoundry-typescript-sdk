@@ -39,6 +39,18 @@ describe("VirtualAccountsClient", () => {
                     rolesWithResource: [
                         { roleId: "roleId", resourceType: "role", resourceId: "resourceId", roleName: "roleName" },
                     ],
+                    permissionPreviews: {
+                        permissionsSummary: {
+                            "provider-account/model-provider-accounts": 1,
+                            "provider-account/guardrail-config-group": 6,
+                            "provider-integration/docker-registry": "all",
+                            "provider-integration/model": 2,
+                            "mcp-server": 1,
+                            workspace: 4,
+                            customRoles: 2,
+                        },
+                        isTenantAdmin: false,
+                    },
                     createdBy: "createdBy",
                     nextScheduledRotation: "nextScheduledRotation",
                 },
@@ -97,6 +109,18 @@ describe("VirtualAccountsClient", () => {
                             roleName: "roleName",
                         },
                     ],
+                    permissionPreviews: {
+                        permissionsSummary: {
+                            "provider-account/model-provider-accounts": 1,
+                            "provider-account/guardrail-config-group": 6,
+                            "provider-integration/docker-registry": "all",
+                            "provider-integration/model": 2,
+                            "mcp-server": 1,
+                            workspace: 4,
+                            customRoles: 2,
+                        },
+                        isTenantAdmin: false,
+                    },
                     createdBy: "createdBy",
                     nextScheduledRotation: "nextScheduledRotation",
                 },
@@ -111,7 +135,7 @@ describe("VirtualAccountsClient", () => {
             limit: 10,
             offset: 0,
             nameSearchQuery: "staging-bot",
-            filter: '{"type":"AND","children":[{"column":"name","op":"STRING_CONTAINS","value":"bot"}]}',
+            filter: '{"op":"and","values":[{"field":"name","op":"STRING_CONTAINS","value":"bot"}]}',
         });
 
         expect(expected.data).toEqual(page.data);
@@ -144,8 +168,9 @@ describe("VirtualAccountsClient", () => {
                     },
                     ownedBy: { team: "team" },
                     tags: { key: "value" },
-                    identity_provider_mapping: [{ identity_provider: "identity_provider", value: "value" }],
+                    identity_provider_mapping: [{ identity_provider: "identity_provider" }],
                     token_type: "jwt",
+                    allowed_ip_cidrs: ["allowed_ip_cidrs"],
                 },
                 jwtId: "jwtId",
                 createdBySubject: {
@@ -178,6 +203,18 @@ describe("VirtualAccountsClient", () => {
                 rolesWithResource: [
                     { roleId: "roleId", resourceType: "role", resourceId: "resourceId", roleName: "roleName" },
                 ],
+                permissionPreviews: {
+                    permissionsSummary: {
+                        "provider-account/model-provider-accounts": 1,
+                        "provider-account/guardrail-config-group": 6,
+                        "provider-integration/docker-registry": "all",
+                        "provider-integration/model": 2,
+                        "mcp-server": 1,
+                        workspace: 4,
+                        customRoles: 2,
+                    },
+                    isTenantAdmin: false,
+                },
                 createdBy: "createdBy",
                 nextScheduledRotation: "nextScheduledRotation",
             },
@@ -238,10 +275,10 @@ describe("VirtualAccountsClient", () => {
                     identityProviderMapping: [
                         {
                             identityProvider: "identity_provider",
-                            value: "value",
                         },
                     ],
                     tokenType: "jwt",
+                    allowedIpCidrs: ["allowed_ip_cidrs"],
                 },
                 jwtId: "jwtId",
                 createdBySubject: {
@@ -281,6 +318,18 @@ describe("VirtualAccountsClient", () => {
                         roleName: "roleName",
                     },
                 ],
+                permissionPreviews: {
+                    permissionsSummary: {
+                        "provider-account/model-provider-accounts": 1,
+                        "provider-account/guardrail-config-group": 6,
+                        "provider-integration/docker-registry": "all",
+                        "provider-integration/model": 2,
+                        "mcp-server": 1,
+                        workspace: 4,
+                        customRoles: 2,
+                    },
+                    isTenantAdmin: false,
+                },
                 createdBy: "createdBy",
                 nextScheduledRotation: "nextScheduledRotation",
             },
@@ -387,8 +436,9 @@ describe("VirtualAccountsClient", () => {
                     },
                     ownedBy: { team: "team" },
                     tags: { key: "value" },
-                    identity_provider_mapping: [{ identity_provider: "identity_provider", value: "value" }],
+                    identity_provider_mapping: [{ identity_provider: "identity_provider" }],
                     token_type: "jwt",
+                    allowed_ip_cidrs: ["allowed_ip_cidrs"],
                 },
                 jwtId: "jwtId",
                 createdBySubject: {
@@ -421,6 +471,18 @@ describe("VirtualAccountsClient", () => {
                 rolesWithResource: [
                     { roleId: "roleId", resourceType: "role", resourceId: "resourceId", roleName: "roleName" },
                 ],
+                permissionPreviews: {
+                    permissionsSummary: {
+                        "provider-account/model-provider-accounts": 1,
+                        "provider-account/guardrail-config-group": 6,
+                        "provider-integration/docker-registry": "all",
+                        "provider-integration/model": 2,
+                        "mcp-server": 1,
+                        workspace: 4,
+                        customRoles: 2,
+                    },
+                    isTenantAdmin: false,
+                },
                 createdBy: "createdBy",
                 nextScheduledRotation: "nextScheduledRotation",
             },
@@ -475,10 +537,10 @@ describe("VirtualAccountsClient", () => {
                     identityProviderMapping: [
                         {
                             identityProvider: "identity_provider",
-                            value: "value",
                         },
                     ],
                     tokenType: "jwt",
+                    allowedIpCidrs: ["allowed_ip_cidrs"],
                 },
                 jwtId: "jwtId",
                 createdBySubject: {
@@ -518,6 +580,18 @@ describe("VirtualAccountsClient", () => {
                         roleName: "roleName",
                     },
                 ],
+                permissionPreviews: {
+                    permissionsSummary: {
+                        "provider-account/model-provider-accounts": 1,
+                        "provider-account/guardrail-config-group": 6,
+                        "provider-integration/docker-registry": "all",
+                        "provider-integration/model": 2,
+                        "mcp-server": 1,
+                        workspace: 4,
+                        customRoles: 2,
+                    },
+                    isTenantAdmin: false,
+                },
                 createdBy: "createdBy",
                 nextScheduledRotation: "nextScheduledRotation",
             },

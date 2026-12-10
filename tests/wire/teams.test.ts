@@ -20,7 +20,7 @@ describe("TeamsClient", () => {
                     members: ["members"],
                     createdAt: "2024-01-15T09:30:00Z",
                     updatedAt: "2024-01-15T09:30:00Z",
-                    manifest: { type: "team", name: "name", members: ["members"] },
+                    manifest: { type: "team", name: "name" },
                     isEditable: true,
                     roles: ["roles"],
                     topMembers: ["topMembers"],
@@ -57,7 +57,6 @@ describe("TeamsClient", () => {
                     manifest: {
                         type: "team",
                         name: "name",
-                        members: ["members"],
                     },
                     isEditable: true,
                     roles: ["roles"],
@@ -84,7 +83,7 @@ describe("TeamsClient", () => {
     test("create_or_update (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
-        const rawRequestBody = { manifest: { type: "team", name: "name", members: ["members"] } };
+        const rawRequestBody = { manifest: { type: "team", name: "name" } };
         const rawResponseBody = {
             data: {
                 id: "jqfwg345gi25n5ju2yz5iz6m",
@@ -112,7 +111,7 @@ describe("TeamsClient", () => {
                     members: ["members"],
                     ownedBy: { account: "account" },
                     tags: { key: "value" },
-                    identity_provider_mapping: [{ identity_provider: "identity_provider", value: "value" }],
+                    identity_provider_mapping: [{ identity_provider: "identity_provider" }],
                 },
                 metadata: { createdByScim: true, scimExternalId: "scimExternalId" },
                 isEditable: true,
@@ -137,7 +136,6 @@ describe("TeamsClient", () => {
             manifest: {
                 type: "team",
                 name: "name",
-                members: ["members"],
             },
         });
         expect(response).toEqual({
@@ -174,7 +172,6 @@ describe("TeamsClient", () => {
                     identityProviderMapping: [
                         {
                             identityProvider: "identity_provider",
-                            value: "value",
                         },
                     ],
                 },
@@ -195,7 +192,7 @@ describe("TeamsClient", () => {
     test("create_or_update (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
-        const rawRequestBody = { manifest: { type: "team", name: "name", members: ["members", "members"] } };
+        const rawRequestBody = { manifest: { type: "team", name: "name" } };
         const rawResponseBody = { statusCode: 1, message: "message" };
 
         server
@@ -212,7 +209,6 @@ describe("TeamsClient", () => {
                 manifest: {
                     type: "team",
                     name: "name",
-                    members: ["members", "members"],
                 },
             });
         }).rejects.toThrow(TrueFoundry.ConflictError);
@@ -221,7 +217,7 @@ describe("TeamsClient", () => {
     test("create_or_update (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
-        const rawRequestBody = { manifest: { type: "team", name: "name", members: ["members", "members"] } };
+        const rawRequestBody = { manifest: { type: "team", name: "name" } };
         const rawResponseBody = { statusCode: 1, message: "message" };
 
         server
@@ -238,7 +234,6 @@ describe("TeamsClient", () => {
                 manifest: {
                     type: "team",
                     name: "name",
-                    members: ["members", "members"],
                 },
             });
         }).rejects.toThrow(TrueFoundry.UnprocessableEntityError);
@@ -278,7 +273,7 @@ describe("TeamsClient", () => {
         const page = await client.teams.listMembers("jqfwg345gi25n5ju2yz5iz6m", {
             offset: 0,
             limit: 10,
-            filter: '{"type":"AND","children":[{"column":"email","op":"STRING_CONTAINS","value":"@example.com"}]}',
+            filter: '{"op":"and","values":[{"field":"email","op":"STRING_CONTAINS","value":"@example.com"}]}',
         });
 
         expect(expected.data).toEqual(page.data);
@@ -322,6 +317,136 @@ describe("TeamsClient", () => {
         }).rejects.toThrow(TrueFoundry.NotFoundError);
     });
 
+    test("add_members (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["alice@example.com", "bob@example.com"] };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/teams/jqfwg345gi25n5ju2yz5iz6m/members")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.teams.addMembers("jqfwg345gi25n5ju2yz5iz6m", {
+            emails: ["alice@example.com", "bob@example.com"],
+        });
+        expect(response).toEqual({});
+    });
+
+    test("add_members (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["emails", "emails"] };
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/teams/id/members")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.addMembers("id", {
+                emails: ["emails", "emails"],
+            });
+        }).rejects.toThrow(TrueFoundry.ForbiddenError);
+    });
+
+    test("add_members (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["emails", "emails"] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/teams/id/members")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.addMembers("id", {
+                emails: ["emails", "emails"],
+            });
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("remove_members (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["alice@example.com"] };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/api/svc/v1/teams/jqfwg345gi25n5ju2yz5iz6m/members")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.teams.removeMembers("jqfwg345gi25n5ju2yz5iz6m", {
+            emails: ["alice@example.com"],
+        });
+        expect(response).toEqual({});
+    });
+
+    test("remove_members (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["emails", "emails"] };
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/api/svc/v1/teams/id/members")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.removeMembers("id", {
+                emails: ["emails", "emails"],
+            });
+        }).rejects.toThrow(TrueFoundry.ForbiddenError);
+    });
+
+    test("remove_members (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["emails", "emails"] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/api/svc/v1/teams/id/members")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.removeMembers("id", {
+                emails: ["emails", "emails"],
+            });
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
     test("list_managers (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
@@ -356,7 +481,7 @@ describe("TeamsClient", () => {
         const page = await client.teams.listManagers("jqfwg345gi25n5ju2yz5iz6m", {
             offset: 0,
             limit: 10,
-            filter: '{"type":"AND","children":[{"column":"email","op":"STRING_CONTAINS","value":"@example.com"}]}',
+            filter: '{"op":"and","values":[{"field":"email","op":"STRING_CONTAINS","value":"@example.com"}]}',
         });
 
         expect(expected.data).toEqual(page.data);
@@ -400,6 +525,227 @@ describe("TeamsClient", () => {
         }).rejects.toThrow(TrueFoundry.NotFoundError);
     });
 
+    test("add_managers (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["alice@example.com", "bob@example.com"] };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/teams/jqfwg345gi25n5ju2yz5iz6m/managers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.teams.addManagers("jqfwg345gi25n5ju2yz5iz6m", {
+            emails: ["alice@example.com", "bob@example.com"],
+        });
+        expect(response).toEqual({});
+    });
+
+    test("add_managers (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["emails", "emails"] };
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/teams/id/managers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.addManagers("id", {
+                emails: ["emails", "emails"],
+            });
+        }).rejects.toThrow(TrueFoundry.ForbiddenError);
+    });
+
+    test("add_managers (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["emails", "emails"] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/teams/id/managers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.addManagers("id", {
+                emails: ["emails", "emails"],
+            });
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("add_managers (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["emails", "emails"] };
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/teams/id/managers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.addManagers("id", {
+                emails: ["emails", "emails"],
+            });
+        }).rejects.toThrow(TrueFoundry.UnprocessableEntityError);
+    });
+
+    test("remove_managers (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["alice@example.com"] };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/api/svc/v1/teams/jqfwg345gi25n5ju2yz5iz6m/managers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.teams.removeManagers("jqfwg345gi25n5ju2yz5iz6m", {
+            emails: ["alice@example.com"],
+        });
+        expect(response).toEqual({});
+    });
+
+    test("remove_managers (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["emails", "emails"] };
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/api/svc/v1/teams/id/managers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.removeManagers("id", {
+                emails: ["emails", "emails"],
+            });
+        }).rejects.toThrow(TrueFoundry.ForbiddenError);
+    });
+
+    test("remove_managers (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { emails: ["emails", "emails"] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/api/svc/v1/teams/id/managers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.removeManagers("id", {
+                emails: ["emails", "emails"],
+            });
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("generate_manifest (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                type: "team",
+                name: "name",
+                displayName: "displayName",
+                description: "description",
+                managers: ["managers"],
+                members: ["members"],
+                ownedBy: { account: "account" },
+                tags: { key: "value" },
+                identity_provider_mapping: [{ identity_provider: "identity_provider" }],
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/teams/jqfwg345gi25n5ju2yz5iz6m/generate-manifest")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.teams.generateManifest("jqfwg345gi25n5ju2yz5iz6m");
+        expect(response).toEqual({
+            data: {
+                type: "team",
+                name: "name",
+                displayName: "displayName",
+                description: "description",
+                managers: ["managers"],
+                members: ["members"],
+                ownedBy: {
+                    account: "account",
+                },
+                tags: {
+                    key: "value",
+                },
+                identityProviderMapping: [
+                    {
+                        identityProvider: "identity_provider",
+                    },
+                ],
+            },
+        });
+    });
+
+    test("generate_manifest (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/api/svc/v1/teams/id/generate-manifest")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.teams.generateManifest("id");
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
@@ -431,7 +777,7 @@ describe("TeamsClient", () => {
                     members: ["members"],
                     ownedBy: { account: "account" },
                     tags: { key: "value" },
-                    identity_provider_mapping: [{ identity_provider: "identity_provider", value: "value" }],
+                    identity_provider_mapping: [{ identity_provider: "identity_provider" }],
                 },
                 metadata: { createdByScim: true, scimExternalId: "scimExternalId" },
                 isEditable: true,
@@ -486,7 +832,6 @@ describe("TeamsClient", () => {
                     identityProviderMapping: [
                         {
                             identityProvider: "identity_provider",
-                            value: "value",
                         },
                     ],
                 },

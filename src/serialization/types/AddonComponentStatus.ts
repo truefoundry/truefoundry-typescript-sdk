@@ -8,15 +8,11 @@ export const AddonComponentStatus: core.serialization.ObjectSchema<
     serializers.AddonComponentStatus.Raw,
     TrueFoundry.AddonComponentStatus
 > = core.serialization.object({
-    healthStatus: core.serialization.string().optionalNullable(),
-    syncStatus: core.serialization.string().optionalNullable(),
     installed: core.serialization.boolean(),
 });
 
 export declare namespace AddonComponentStatus {
     export interface Raw {
-        healthStatus?: (string | null | undefined) | null;
-        syncStatus?: (string | null | undefined) | null;
         installed: boolean;
     }
 }

@@ -9,4 +9,4 @@ export type AzureOpenAiProviderAccountAuthData =
     | TrueFoundry.AzureKeyAuth
     | TrueFoundry.AzureCertificateAuth
     | TrueFoundry.AzureClientSecretAuth
-    | TrueFoundry.AzureWorkloadIdentityAuth;
+    | TrueFoundry.AzureModelWorkloadIdentityAuth;

@@ -5,12 +5,13 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 import { TeamBudgetConfig } from "../../../types/TeamBudgetConfig.js";
 import { TenantBudgetConfig } from "../../../types/TenantBudgetConfig.js";
+import { UserBudgetConfig } from "../../../types/UserBudgetConfig.js";
 
 export const CreateOrUpdateBudgetRequestManifest: core.serialization.Schema<
     serializers.CreateOrUpdateBudgetRequestManifest.Raw,
     TrueFoundry.CreateOrUpdateBudgetRequestManifest
-> = core.serialization.undiscriminatedUnion([TenantBudgetConfig, TeamBudgetConfig]);
+> = core.serialization.undiscriminatedUnion([TenantBudgetConfig, TeamBudgetConfig, UserBudgetConfig]);
 
 export declare namespace CreateOrUpdateBudgetRequestManifest {
-    export type Raw = TenantBudgetConfig.Raw | TeamBudgetConfig.Raw;
+    export type Raw = TenantBudgetConfig.Raw | TeamBudgetConfig.Raw | UserBudgetConfig.Raw;
 }

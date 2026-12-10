@@ -19,6 +19,10 @@ describe("AgentsClient", () => {
                     accountId: "accountId",
                     latestVersion: 1.1,
                     type: "type",
+                    source: "truefoundry",
+                    providerIntegrationId: "providerIntegrationId",
+                    controlMode: "governed",
+                    state: "active",
                     latestVersionDetails: {
                         id: "jqfwg345gi25n5ju2yz5iz6m",
                         agentId: "agentId",
@@ -35,6 +39,18 @@ describe("AgentsClient", () => {
                     manifest: { key: "value" },
                     metadata: { key: "value" },
                     agentIdentityId: "agentIdentityId",
+                    jwtId: "jwtId",
+                    jwts: [
+                        {
+                            id: "id",
+                            subjectType: "subjectType",
+                            subjectId: "subjectId",
+                            expiry: "2024-01-15T09:30:00Z",
+                            tokenType: "jwt",
+                            createdAt: "2024-01-15T09:30:00Z",
+                            updatedAt: "2024-01-15T09:30:00Z",
+                        },
+                    ],
                     createdBy: "createdBy",
                 },
             ],
@@ -53,6 +69,10 @@ describe("AgentsClient", () => {
                     accountId: "accountId",
                     latestVersion: 1.1,
                     type: "type",
+                    source: "truefoundry",
+                    providerIntegrationId: "providerIntegrationId",
+                    controlMode: "governed",
+                    state: "active",
                     latestVersionDetails: {
                         id: "jqfwg345gi25n5ju2yz5iz6m",
                         agentId: "agentId",
@@ -78,6 +98,18 @@ describe("AgentsClient", () => {
                         key: "value",
                     },
                     agentIdentityId: "agentIdentityId",
+                    jwtId: "jwtId",
+                    jwts: [
+                        {
+                            id: "id",
+                            subjectType: "subjectType",
+                            subjectId: "subjectId",
+                            expiry: new Date("2024-01-15T09:30:00.000Z"),
+                            tokenType: "jwt",
+                            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
                     createdBy: "createdBy",
                 },
             ],
@@ -90,6 +122,7 @@ describe("AgentsClient", () => {
         const page = await client.agents.list({
             limit: 10,
             offset: 0,
+            filter: '{"op":"and","values":[{"field":"source","op":"EQUAL","value":"truefoundry"}]}',
         });
 
         expect(expected.data).toEqual(page.data);
@@ -112,7 +145,12 @@ describe("AgentsClient", () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {
-            manifest: { type: "truefoundry-agent", name: "name", description: "description", model: { name: "name" } },
+            manifest: {
+                type: "agent/remote",
+                name: "name",
+                description: "description",
+                proxy_via_gateway: { enabled: true },
+            },
         };
         const rawResponseBody = {
             data: {
@@ -159,11 +197,11 @@ describe("AgentsClient", () => {
 
         const response = await client.agents.createOrUpdate({
             manifest: {
-                type: "truefoundry-agent",
+                type: "agent/remote",
                 name: "name",
                 description: "description",
-                model: {
-                    name: "name",
+                proxyViaGateway: {
+                    enabled: true,
                 },
             },
         });
@@ -237,7 +275,12 @@ describe("AgentsClient", () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {
-            manifest: { type: "truefoundry-agent", name: "name", description: "description", model: { name: "x" } },
+            manifest: {
+                type: "agent/remote",
+                name: "name",
+                description: "description",
+                proxy_via_gateway: { enabled: true },
+            },
         };
         const rawResponseBody = { key: "value" };
 
@@ -253,11 +296,11 @@ describe("AgentsClient", () => {
         await expect(async () => {
             return await client.agents.createOrUpdate({
                 manifest: {
-                    type: "truefoundry-agent",
+                    type: "agent/remote",
                     name: "name",
                     description: "description",
-                    model: {
-                        name: "x",
+                    proxyViaGateway: {
+                        enabled: true,
                     },
                 },
             });
@@ -268,7 +311,12 @@ describe("AgentsClient", () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {
-            manifest: { type: "truefoundry-agent", name: "name", description: "description", model: { name: "x" } },
+            manifest: {
+                type: "agent/remote",
+                name: "name",
+                description: "description",
+                proxy_via_gateway: { enabled: true },
+            },
         };
         const rawResponseBody = { statusCode: 1, message: "message" };
 
@@ -284,11 +332,11 @@ describe("AgentsClient", () => {
         await expect(async () => {
             return await client.agents.createOrUpdate({
                 manifest: {
-                    type: "truefoundry-agent",
+                    type: "agent/remote",
                     name: "name",
                     description: "description",
-                    model: {
-                        name: "x",
+                    proxyViaGateway: {
+                        enabled: true,
                     },
                 },
             });
@@ -299,7 +347,12 @@ describe("AgentsClient", () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {
-            manifest: { type: "truefoundry-agent", name: "name", description: "description", model: { name: "x" } },
+            manifest: {
+                type: "agent/remote",
+                name: "name",
+                description: "description",
+                proxy_via_gateway: { enabled: true },
+            },
         };
         const rawResponseBody = { statusCode: 1, message: "message" };
 
@@ -315,11 +368,11 @@ describe("AgentsClient", () => {
         await expect(async () => {
             return await client.agents.createOrUpdate({
                 manifest: {
-                    type: "truefoundry-agent",
+                    type: "agent/remote",
                     name: "name",
                     description: "description",
-                    model: {
-                        name: "x",
+                    proxyViaGateway: {
+                        enabled: true,
                     },
                 },
             });
@@ -330,7 +383,12 @@ describe("AgentsClient", () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {
-            manifest: { type: "truefoundry-agent", name: "name", description: "description", model: { name: "x" } },
+            manifest: {
+                type: "agent/remote",
+                name: "name",
+                description: "description",
+                proxy_via_gateway: { enabled: true },
+            },
         };
         const rawResponseBody = { key: "value" };
 
@@ -346,11 +404,11 @@ describe("AgentsClient", () => {
         await expect(async () => {
             return await client.agents.createOrUpdate({
                 manifest: {
-                    type: "truefoundry-agent",
+                    type: "agent/remote",
                     name: "name",
                     description: "description",
-                    model: {
-                        name: "x",
+                    proxyViaGateway: {
+                        enabled: true,
                     },
                 },
             });
@@ -361,7 +419,12 @@ describe("AgentsClient", () => {
         const server = mockServerPool.createServer();
         const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {
-            manifest: { type: "truefoundry-agent", name: "name", description: "description", model: { name: "x" } },
+            manifest: {
+                type: "agent/remote",
+                name: "name",
+                description: "description",
+                proxy_via_gateway: { enabled: true },
+            },
         };
         const rawResponseBody = { statusCode: 1, message: "message" };
 
@@ -377,11 +440,11 @@ describe("AgentsClient", () => {
         await expect(async () => {
             return await client.agents.createOrUpdate({
                 manifest: {
-                    type: "truefoundry-agent",
+                    type: "agent/remote",
                     name: "name",
                     description: "description",
-                    model: {
-                        name: "x",
+                    proxyViaGateway: {
+                        enabled: true,
                     },
                 },
             });
@@ -401,6 +464,10 @@ describe("AgentsClient", () => {
                 accountId: "accountId",
                 latestVersion: 1.1,
                 type: "type",
+                source: "truefoundry",
+                providerIntegrationId: "providerIntegrationId",
+                controlMode: "governed",
+                state: "active",
                 latestVersionDetails: {
                     id: "jqfwg345gi25n5ju2yz5iz6m",
                     agentId: "agentId",
@@ -426,6 +493,18 @@ describe("AgentsClient", () => {
                 manifest: { key: "value" },
                 metadata: { key: "value" },
                 agentIdentityId: "agentIdentityId",
+                jwtId: "jwtId",
+                jwts: [
+                    {
+                        id: "id",
+                        subjectType: "subjectType",
+                        subjectId: "subjectId",
+                        expiry: "2024-01-15T09:30:00Z",
+                        tokenType: "jwt",
+                        createdAt: "2024-01-15T09:30:00Z",
+                        updatedAt: "2024-01-15T09:30:00Z",
+                    },
+                ],
                 createdBy: "createdBy",
             },
         };
@@ -448,6 +527,10 @@ describe("AgentsClient", () => {
                 accountId: "accountId",
                 latestVersion: 1.1,
                 type: "type",
+                source: "truefoundry",
+                providerIntegrationId: "providerIntegrationId",
+                controlMode: "governed",
+                state: "active",
                 latestVersionDetails: {
                     id: "jqfwg345gi25n5ju2yz5iz6m",
                     agentId: "agentId",
@@ -482,6 +565,18 @@ describe("AgentsClient", () => {
                     key: "value",
                 },
                 agentIdentityId: "agentIdentityId",
+                jwtId: "jwtId",
+                jwts: [
+                    {
+                        id: "id",
+                        subjectType: "subjectType",
+                        subjectId: "subjectId",
+                        expiry: new Date("2024-01-15T09:30:00.000Z"),
+                        tokenType: "jwt",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
                 createdBy: "createdBy",
             },
         });
@@ -964,5 +1059,249 @@ describe("AgentsClient", () => {
                 gracePeriodInMinutes: 525600,
             });
         }).rejects.toThrow(TrueFoundry.UnprocessableEntityError);
+    });
+
+    test("update_state (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { state: "active" };
+        const rawResponseBody = {
+            data: {
+                id: "jqfwg345gi25n5ju2yz5iz6m",
+                name: "name",
+                fqn: "fqn",
+                tenantName: "tenantName",
+                accountId: "accountId",
+                latestVersion: 1.1,
+                type: "type",
+                source: "truefoundry",
+                providerIntegrationId: "providerIntegrationId",
+                controlMode: "governed",
+                state: "active",
+                latestVersionDetails: {
+                    id: "jqfwg345gi25n5ju2yz5iz6m",
+                    agentId: "agentId",
+                    fqn: "fqn",
+                    manifest: {
+                        type: "truefoundry-agent",
+                        name: "name",
+                        description: "description",
+                        model: { name: "name" },
+                    },
+                    version: 1.1,
+                    createdBySubject: { subjectId: "subjectId", subjectType: "user" },
+                },
+                createdBySubject: {
+                    subjectId: "subjectId",
+                    subjectType: "user",
+                    subjectSlug: "subjectSlug",
+                    subjectDisplayName: "subjectDisplayName",
+                    subjectPatName: "subjectPatName",
+                    subjectControllerName: "subjectControllerName",
+                    subjectExternalIdentitySlug: "subjectExternalIdentitySlug",
+                },
+                manifest: { key: "value" },
+                metadata: { key: "value" },
+                agentIdentityId: "agentIdentityId",
+                jwtId: "jwtId",
+                jwts: [
+                    {
+                        id: "id",
+                        subjectType: "subjectType",
+                        subjectId: "subjectId",
+                        expiry: "2024-01-15T09:30:00Z",
+                        tokenType: "jwt",
+                        createdAt: "2024-01-15T09:30:00Z",
+                        updatedAt: "2024-01-15T09:30:00Z",
+                    },
+                ],
+                createdBy: "createdBy",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/agents/jqfwg345gi25n5ju2yz5iz6m/state")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.agents.updateState("jqfwg345gi25n5ju2yz5iz6m", {
+            state: "active",
+        });
+        expect(response).toEqual({
+            data: {
+                id: "jqfwg345gi25n5ju2yz5iz6m",
+                name: "name",
+                fqn: "fqn",
+                tenantName: "tenantName",
+                accountId: "accountId",
+                latestVersion: 1.1,
+                type: "type",
+                source: "truefoundry",
+                providerIntegrationId: "providerIntegrationId",
+                controlMode: "governed",
+                state: "active",
+                latestVersionDetails: {
+                    id: "jqfwg345gi25n5ju2yz5iz6m",
+                    agentId: "agentId",
+                    fqn: "fqn",
+                    manifest: {
+                        type: "truefoundry-agent",
+                        name: "name",
+                        description: "description",
+                        model: {
+                            name: "name",
+                        },
+                    },
+                    version: 1.1,
+                    createdBySubject: {
+                        subjectId: "subjectId",
+                        subjectType: "user",
+                    },
+                },
+                createdBySubject: {
+                    subjectId: "subjectId",
+                    subjectType: "user",
+                    subjectSlug: "subjectSlug",
+                    subjectDisplayName: "subjectDisplayName",
+                    subjectPatName: "subjectPatName",
+                    subjectControllerName: "subjectControllerName",
+                    subjectExternalIdentitySlug: "subjectExternalIdentitySlug",
+                },
+                manifest: {
+                    key: "value",
+                },
+                metadata: {
+                    key: "value",
+                },
+                agentIdentityId: "agentIdentityId",
+                jwtId: "jwtId",
+                jwts: [
+                    {
+                        id: "id",
+                        subjectType: "subjectType",
+                        subjectId: "subjectId",
+                        expiry: new Date("2024-01-15T09:30:00.000Z"),
+                        tokenType: "jwt",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                createdBy: "createdBy",
+            },
+        });
+    });
+
+    test("update_state (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { state: "active" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/agents/id/state")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.updateState("id", {
+                state: "active",
+            });
+        }).rejects.toThrow(TrueFoundry.BadRequestError);
+    });
+
+    test("update_state (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { state: "active" };
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/agents/id/state")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.updateState("id", {
+                state: "active",
+            });
+        }).rejects.toThrow(TrueFoundry.UnauthorizedError);
+    });
+
+    test("update_state (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { state: "active" };
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/agents/id/state")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.updateState("id", {
+                state: "active",
+            });
+        }).rejects.toThrow(TrueFoundry.ForbiddenError);
+    });
+
+    test("update_state (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { state: "active" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/agents/id/state")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.updateState("id", {
+                state: "active",
+            });
+        }).rejects.toThrow(TrueFoundry.NotFoundError);
+    });
+
+    test("update_state (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new TrueFoundryClient({ maxRetries: 0, apiKey: "test", baseUrl: server.baseUrl });
+        const rawRequestBody = { state: "active" };
+        const rawResponseBody = { statusCode: 1, message: "message" };
+
+        server
+            .mockEndpoint()
+            .put("/api/svc/v1/agents/id/state")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.updateState("id", {
+                state: "active",
+            });
+        }).rejects.toThrow(TrueFoundry.InternalServerError);
     });
 });

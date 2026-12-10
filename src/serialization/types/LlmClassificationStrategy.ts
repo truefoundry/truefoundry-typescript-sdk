@@ -13,6 +13,7 @@ export const LlmClassificationStrategy: core.serialization.ObjectSchema<
     model: core.serialization.string(),
     timeoutMs: core.serialization.property("timeout_ms", core.serialization.number().optional()),
     fallbackStrategy: core.serialization.property("fallback_strategy", LlmClassificationStrategyFallbackStrategy),
+    instructions: core.serialization.string().optional(),
 });
 
 export declare namespace LlmClassificationStrategy {
@@ -21,5 +22,6 @@ export declare namespace LlmClassificationStrategy {
         model: string;
         timeout_ms?: number | null;
         fallback_strategy: LlmClassificationStrategyFallbackStrategy.Raw;
+        instructions?: string | null;
     }
 }

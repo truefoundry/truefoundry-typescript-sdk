@@ -78,7 +78,7 @@ export class MetricsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/metrics/${core.url.encodePathParam(workspaceId)}/charts`,
+                `api/svc/v1/metrics/${core.url.encodePathParam(workspaceId, errors.TrueFoundryError)}/charts`,
             ),
             method: "GET",
             headers: _headers,

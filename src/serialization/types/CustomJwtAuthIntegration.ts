@@ -13,6 +13,7 @@ export const CustomJwtAuthIntegration: core.serialization.ObjectSchema<
     name: core.serialization.string(),
     issuer: core.serialization.string(),
     jwksUri: core.serialization.property("jwks_uri", core.serialization.string()),
+    audiences: core.serialization.list(core.serialization.string()).optional(),
     loginProvider: core.serialization.property("login_provider", OAuth2LoginProvider.optional()),
     authorizedSubjects: core.serialization.property(
         "authorized_subjects",
@@ -26,6 +27,7 @@ export declare namespace CustomJwtAuthIntegration {
         name: string;
         issuer: string;
         jwks_uri: string;
+        audiences?: string[] | null;
         login_provider?: OAuth2LoginProvider.Raw | null;
         authorized_subjects?: string[] | null;
     }

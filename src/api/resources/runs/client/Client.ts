@@ -139,7 +139,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -216,7 +216,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -301,7 +301,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -477,7 +477,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}/metrics/history`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}/metrics/history`,
             ),
             method: "GET",
             headers: _headers,
@@ -563,7 +563,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}/metrics/list`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}/metrics/list`,
             ),
             method: "POST",
             headers: _headers,
@@ -659,7 +659,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}/metrics`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}/metrics`,
             ),
             method: "POST",
             headers: _headers,
@@ -749,7 +749,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}/parameters`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}/parameters`,
             ),
             method: "POST",
             headers: _headers,
@@ -839,7 +839,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}/tags`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}/tags`,
             ),
             method: "PUT",
             headers: _headers,
@@ -923,7 +923,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}/tags/delete`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}/tags/delete`,
             ),
             method: "POST",
             headers: _headers,
@@ -1010,7 +1010,7 @@ export class RunsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `api/svc/v1/runs/${core.url.encodePathParam(id)}/batch`,
+                `api/svc/v1/runs/${core.url.encodePathParam(id, errors.TrueFoundryError)}/batch`,
             ),
             method: "POST",
             headers: _headers,

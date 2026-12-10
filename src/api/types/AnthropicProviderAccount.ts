@@ -10,8 +10,9 @@ export interface AnthropicProviderAccount {
     type: "provider-account/anthropic";
     /** The name of the Anthropic model account */
     name: string;
-    authData?: TrueFoundry.AnthropicKeyAuth;
-    /** Optional custom base URL for the Anthropic API. Must include the version path, e.g. https://my-proxy.example.com/v1. When set, requests are sent here instead of the default https://api.anthropic.com/v1. */
+    /** Authentication data for the Anthropic model account */
+    authData?: TrueFoundry.AnthropicProviderAccountAuthData;
+    /** Optional custom base URL for the Anthropic API. Must include the version path, e.g. https://my-proxy.example.com/v1. When set, requests are sent here instead of the default https://api.anthropic.com/v1. With Workload Identity Federation only the official API host https://api.anthropic.com/v1 is accepted. */
     baseUrl?: string;
     /** List of integrations that are associated with the Anthropic model account */
     integrations?: TrueFoundry.AnthropicIntegrations[];
